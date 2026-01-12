@@ -8,3 +8,16 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+// Configuration
+@use "config/variables";
+@use "config/reset";
+
+// Components
+@use "components/btn";
+@use "components/error_message";
+@use "components/visually_hidden";
+
+// Layouts
+@use "layouts/container";
+@use "layouts/header";
