@@ -1,0 +1,17 @@
+sense1:
+  name: "auditory"
+  description: "related to hearing"
+  color: "red"
+  user: default_user
+
+sense2:
+  name: "visual"
+  description: "related to sight"
+  color: "blue"
+  user: default_user
+
+sense3:
+  name: "tactile"
+  description: "related to touch"
+  color: "green"
+  user: default_user

@@ -1,2 +1,43 @@
+<h1>Dashboard page</h1>
 
-<main>Dashboard page</main>
+<div class="dashboard-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+  <% @senses.each do |sense| %>
+    <div class="sense-card" style="border: 2px solid <%= sense.color %>; border-radius: 12px; padding: 1.5rem; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+
+      <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="margin: 0; color: <%= sense.color %>;"><%= sense.name %></h2>
+        <span style="font-size: 0.9rem; font-weight: bold;">
+          <%= sense.activities.where(occurred_on: Date.today).sum(:duration) %>m
+        </span>
+      </header>
+
+      <div class="extensions-container" style="display: flex; flex-direction: column; gap: 10px;">
+        <% sense.extensions.each do |extension| %>
+          <div class="extension-item" style="padding: 10px; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
+
+            <div class="extension-info">
+              <span style="font-weight: 500;"><%= extension.name %></span>
+              <% if extension.primary_sense == sense %>
+                <small style="display: block; color: #6b7280; font-size: 0.7rem; text-transform: uppercase;">Primary</small>
+              <% end %>
+            </div>
+
+            <%# ACTION: Creates the Activity linking this specific Tool to this specific Sense %>
+            <%= button_to "Log 25m",
+                          activities_path(extension_id: extension.id, sense_id: sense.id, duration: 25),
+                          method: :post,
+                          class: "log-btn",
+                          style: "background: #{sense.color}; color: white; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer;" %>
+          </div>
+        <% end %>
+
+        <% if sense.extensions.empty? %>
+          <p style="color: #9ca3af; font-size: 0.85rem; text-align: center;">No extensions linked yet.</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <% if @senses.empty? %>
+    <p style="color: #9ca3af; font-size: 0.85rem; text-align: center;">No senses yet.</p>
+  <% end %>
+</div>

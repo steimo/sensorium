@@ -1,0 +1,4 @@
+extension1:
+  name: "Writing"
+  description: "A writing extension"
+  user: default_user

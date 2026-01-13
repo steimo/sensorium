@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @sense %>
+
+<div>
+  <%= link_to "Edit this sense", edit_sense_path(@sense) %> |
+  <%= link_to "Back to senses", senses_path %>
+
+  <%= button_to "Destroy this sense", @sense, method: :delete %>
+</div>
