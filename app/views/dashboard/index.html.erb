@@ -1,43 +1,42 @@
-<h1>Dashboard page</h1>
+<% columns =
+     case @senses.size
+     when 1 then '1fr'
+     when 2 then '1fr 1fr'
+     else 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))'
+     end
+%>
 
-<div class="dashboard-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-  <% @senses.each do |sense| %>
-    <div class="sense-card" style="border: 2px solid <%= sense.color %>; border-radius: 12px; padding: 1.5rem; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-
-      <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h2 style="margin: 0; color: <%= sense.color %>;"><%= sense.name %></h2>
-        <span style="font-size: 0.9rem; font-weight: bold;">
-          <%= sense.activities.where(occurred_on: Date.today).sum(:duration) %>m
-        </span>
-      </header>
-
-      <div class="extensions-container" style="display: flex; flex-direction: column; gap: 10px;">
-        <% sense.extensions.each do |extension| %>
-          <div class="extension-item" style="padding: 10px; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
-
-            <div class="extension-info">
-              <span style="font-weight: 500;"><%= extension.name %></span>
-              <% if extension.primary_sense == sense %>
-                <small style="display: block; color: #6b7280; font-size: 0.7rem; text-transform: uppercase;">Primary</small>
-              <% end %>
-            </div>
-
-            <%# ACTION: Creates the Activity linking this specific Tool to this specific Sense %>
-            <%= button_to "Log 25m",
-                          activities_path(extension_id: extension.id, sense_id: sense.id, duration: 25),
-                          method: :post,
-                          class: "log-btn",
-                          style: "background: #{sense.color}; color: white; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer;" %>
-          </div>
-        <% end %>
-
-        <% if sense.extensions.empty? %>
-          <p style="color: #9ca3af; font-size: 0.85rem; text-align: center;">No extensions linked yet.</p>
+<div style="position: relative; min-height: 100vh; width: 100%; max-width: 100%; overflow: hidden;">
+  <!-- Background grid with same columns as main grid -->
+    <!-- Background grid with same columns as main grid -->
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 100%; display: grid; grid-template-columns: <%= columns %>; width: 100%;">
+    <% @senses.each do |sense| %>
+      <%
+        ratio = @impact_ratios[sense.id] || (1.0 / @senses.size)
+        opacity = [ratio * @senses.size, 0.3].max * 0.4
+      %>
+      <div style="background: <%= sense.color || '#ccc' %>; opacity: <%= opacity %>; position: relative; min-width: 0;">
+        <!-- Overflow indicator based on impact ratio -->
+        <% if ratio > (1.0 / @senses.size) %>
+          <%
+            overflow_amount = (ratio - (1.0 / @senses.size)) * 100
+            overflow_size = [overflow_amount * 3, 50].min # Cap at 50% overflow
+          %>
+          <!-- Horizontal overflow for desktop -->
+          <div style="position: absolute; top: 0; bottom: 0; right: -<%= overflow_size %>%; width: <%= overflow_size %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none; border-radius: 0 8px 8px 0;"></div>
+          <!-- Vertical overflow for mobile (when columns stack) -->
+          <div style="position: absolute; left: 0; right: 0; bottom: -<%= overflow_size %>%; height: <%= overflow_size %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none; border-radius: 0 0 8px 8px;"></div>
         <% end %>
       </div>
-    </div>
-  <% end %>
-  <% if @senses.empty? %>
-    <p style="color: #9ca3af; font-size: 0.85rem; text-align: center;">No senses yet.</p>
-  <% end %>
+    <% end %>
+  </div>
+
+  <!-- Main grid -->
+  <div style="position: relative; display: grid; grid-template-columns: <%= columns %>; min-height: 100vh; width: 100%;">
+    <% @senses.each do |sense| %>
+      <div style="border: 1px solid #ccc; min-width: 0;">
+        <h3><%= sense.name %> (<%= ((@impact_ratios[sense.id] || 0) * 100).round %>%)</h3>
+      </div>
+    <% end %>
+  </div>
 </div>

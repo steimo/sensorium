@@ -1,9 +1,29 @@
 class DashboardController < ApplicationController
 
-  # app/controllers/dashboard_controller.rb
   def index
     @senses = current_user.senses.includes(:extensions, :activities)
-    # Get the highest duration of any sense today to use as a baseline
-    @max_duration = @senses.map { |s| s.activities.where(occurred_on: Date.today).sum(:duration) }.max || 1
+
+    # Calculate today's activity duration for each sense
+    @sense_durations = {}
+    @senses.each do |sense|
+      @sense_durations[sense.id] = sense.total_duration_today
+    end
+
+    # Calculate total duration across all senses
+    @total_duration = @sense_durations.values.sum
+
+    # Calculate impact ratios (0-1 scale)
+    @impact_ratios = {}
+    if @total_duration > 0
+      @senses.each do |sense|
+        @impact_ratios[sense.id] = @sense_durations[sense.id].to_f / @total_duration
+      end
+    else
+      # Default to equal distribution if no activities
+      equal_ratio = 1.0 / [@senses.size, 1].max
+      @senses.each do |sense|
+        @impact_ratios[sense.id] = equal_ratio
+      end
+    end
   end
 end
