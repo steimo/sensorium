@@ -1,7 +1,7 @@
 class DashboardController < ApplicationController
 
   def index
-    @senses = current_user.senses.includes(:extensions, :activities)
+    @senses = current_user.senses.includes(:extensions, :activities).limit(2)
 
     # Calculate today's activity duration for each sense
     @sense_durations = {}

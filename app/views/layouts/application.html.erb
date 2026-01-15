@@ -24,9 +24,12 @@
 </head>
 
 <body>
+<%= render "layouts/header" %>
 <%= turbo_frame_tag "flash" do %>
   <%= render "shared/flash" %>
 <% end %>
-<%= yield %>
+<main class="container">
+  <%= yield %>
+</main>
 </body>
 </html>

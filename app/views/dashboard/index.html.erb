@@ -1,19 +1,14 @@
-<% columns =
-     case @senses.size
-     when 1 then '1fr'
-     when 2 then '1fr 1fr'
-     else 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))'
-     end
-%>
-
 <div style="position: relative; min-height: 100vh; width: 100%; max-width: 100%; overflow: hidden;">
   <!-- Background grid with same columns as main grid -->
-    <!-- Background grid with same columns as main grid -->
-    <div style="position: absolute; top: 0; left: 0; right: 0; height: 100%; display: grid; grid-template-columns: <%= columns %>; width: 100%;">
-    <% @senses.each do |sense| %>
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: 100%; display: grid; grid-template-columns: <%= 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' %>; width: 100%;">
+    <% @senses.each_with_index do |sense, index| %>
       <%
         ratio = @impact_ratios[sense.id] || (1.0 / @senses.size)
-        opacity = [ratio * @senses.size, 0.3].max * 0.4
+        opacity = [ratio * @senses.size, 0.3].max * 0.1
+        has_left = index > 0
+        has_right = index < @senses.size - 1
+        has_top = index > 0
+        has_bottom = index < @senses.size - 1
       %>
       <div style="background: <%= sense.color || '#ccc' %>; opacity: <%= opacity %>; position: relative; min-width: 0;">
         <!-- Overflow indicator based on impact ratio -->
@@ -21,18 +16,37 @@
           <%
             overflow_amount = (ratio - (1.0 / @senses.size)) * 100
             overflow_size = [overflow_amount * 3, 50].min # Cap at 50% overflow
+            half_overflow = overflow_size / 2
           %>
+
           <!-- Horizontal overflow for desktop -->
-          <div style="position: absolute; top: 0; bottom: 0; right: -<%= overflow_size %>%; width: <%= overflow_size %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none; border-radius: 0 8px 8px 0;"></div>
+          <!-- Left overflow (if not first column) -->
+          <% if has_left %>
+            <div style="position: absolute; top: 0; bottom: 0; left: -<%= half_overflow %>%; width: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
+          <% end %>
+
+          <!-- Right overflow (if not last column) -->
+          <% if has_right %>
+            <div style="position: absolute; top: 0; bottom: 0; right: -<%= half_overflow %>%; width: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
+          <% end %>
+
           <!-- Vertical overflow for mobile (when columns stack) -->
-          <div style="position: absolute; left: 0; right: 0; bottom: -<%= overflow_size %>%; height: <%= overflow_size %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none; border-radius: 0 0 8px 8px;"></div>
+          <!-- Top overflow (if not first item) -->
+          <% if has_top %>
+            <div style="position: absolute; left: 0; right: 0; top: -<%= half_overflow %>%; height: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
+          <% end %>
+
+          <!-- Bottom overflow (if not last item) -->
+          <% if has_bottom %>
+            <div style="position: absolute; left: 0; right: 0; bottom: -<%= half_overflow %>%; height: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
+          <% end %>
         <% end %>
       </div>
     <% end %>
   </div>
 
   <!-- Main grid -->
-  <div style="position: relative; display: grid; grid-template-columns: <%= columns %>; min-height: 100vh; width: 100%;">
+  <div style="position: relative; display: grid; grid-template-columns: <%= 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' %>; min-height: 100vh; width: 100%;">
     <% @senses.each do |sense| %>
       <div style="border: 1px solid #ccc; min-width: 0;">
         <h3><%= sense.name %> (<%= ((@impact_ratios[sense.id] || 0) * 100).round %>%)</h3>

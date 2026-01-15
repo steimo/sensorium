@@ -1,0 +1,49 @@
+<cds-header aria-label="Sensorium App Name">
+  <cds-header-menu-button button-label-active="Close menu" button-label-inactive="Open menu"></cds-header-menu-button>
+  <cds-header-name href="<%= dashboard_path %>" prefix="Sensorium">[the sensus communis]</cds-header-name>
+  <cds-header-nav menu-bar-label="Sensorium [the sensus communis]">
+
+    <cds-header-nav-item href="javascript:void 0">Link 2</cds-header-nav-item>
+    <cds-header-nav-item href="javascript:void 0">Link 3</cds-header-nav-item>
+    <cds-header-menu menu-label="Link 4" trigger-content="Link 4">
+      <cds-header-menu-item href="javascript:void 0">Sub-link 1</cds-header-menu-item>
+      <cds-header-menu-item href="javascript:void 0">Sub-link 2</cds-header-menu-item>
+      <cds-header-menu-item href="javascript:void 0">Sub-link 3</cds-header-menu-item>
+    </cds-header-menu>
+  </cds-header-nav>
+
+  <div class="cds--header__global">
+    <cds-header-global-action aria-label="Search" tooltip-text="Search">
+      <%= inline_svg_tag "icons/search.svg", size: '20', aria: true, style: "display: block; margin: auto" %>
+    </cds-header-global-action>
+    <cds-header-global-action aria-label="Notification" tooltip-text="Notification">
+      <%= inline_svg_tag "icons/notification.svg", size: '20', aria: true, style: "display: block; margin: auto" %>
+    </cds-header-global-action>
+    <cds-header-global-action button-label-active="Close switcher" button-label-inactive="Open switcher" tooltip-text="Open switcher" panel-id="switcher-panel" tooltip-alignment="right">
+      <%= inline_svg_tag "icons/switcher.svg", size: '20', aria: true, style: "display: block; margin: auto" %>
+    </cds-header-global-action>
+  </div>
+
+  <cds-side-nav aria-label="Side navigation" collapse-mode="rail">
+    <cds-side-nav-items>
+
+      <cds-side-nav-link href="javascript:void(0)">
+        <%= content_tag :span, slot: 'title-icon' do %>
+          <%= inline_svg_tag "icons/fade.svg", size: '16', aria: true %>
+        <% end %>
+        Link
+      </cds-side-nav-link>
+
+    </cds-side-nav-items>
+  </cds-side-nav>
+
+  <cds-header-panel id="switcher-panel" aria-label="Header Panel">
+    <cds-switcher aria-label="Switcher Container">
+      <cds-switcher-item aria-label="Sign Out">
+        <%= link_to destroy_user_session_path, data: { turbo_method: :delete } do %>
+          Sign Out
+        <% end %>
+      </cds-switcher-item>
+    </cds-switcher>
+  </cds-header-panel>
+</cds-header>
