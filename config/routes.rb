@@ -8,7 +8,6 @@ Rails.application.routes.draw do
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
-  get "dashboard" => "dashboard#index", as: :dashboard
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
@@ -19,6 +18,17 @@ Rails.application.routes.draw do
   end
 
   unauthenticated do
-    root to: "pages#home", as: :unauthenticated_root
+    root to: "public/pages#home", as: :unauthenticated_root
+  end
+
+  namespace :public do
+    resource :pages, only: [] do
+      get :home
+      get :about
+    end
+  end
+
+  authenticate :user do
+    get "dashboard" => "dashboard#index", as: :dashboard
   end
 end

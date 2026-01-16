@@ -1,0 +1,26 @@
+<! DOCTYPE html>
+<html>
+<head>
+  <title><%= content_for?(:title) ? yield(:title) : "Sensorium - #{action_name.titleize}" %></title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application" %>
+</head>
+
+<body class="public-layout">
+<header class="public-header">
+  <nav>
+    <%= link_to "Home", unauthenticated_root_path %>
+    <%= link_to "Sign In", new_user_session_path %>
+  </nav>
+</header>
+
+<main>
+  <%= yield %>
+</main>
+
+<footer class="public-footer">
+  <p>&copy; 2026 Sensorium</p>
+</footer>
+</body>
+</html>
