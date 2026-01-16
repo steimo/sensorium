@@ -1,14 +1,7 @@
 @use "../mixins/media";
+@use '@carbon/layout';
 
 .container {
-  width: 100%;
-  padding-top: 48px;
-  padding-left: 48px;
-  margin-left: auto;
-  margin-right: auto;
-
-  @include media.breakpoint(tabletAndUp) {
-    padding-top: 48px;
-    padding-left: 48px;
-  }
+  padding-top: var(--header-height);
+  padding-left: var(--side-nav-width);
 }

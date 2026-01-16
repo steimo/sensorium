@@ -1,0 +1,6 @@
+@use '@carbon/layout';
+
+:root {
+  --header-height: #{layout.$spacing-09};
+  --side-nav-width: #{layout.$spacing-09};
+}

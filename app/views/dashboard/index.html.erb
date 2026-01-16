@@ -1,4 +1,4 @@
-<div style="position: relative; min-height: 100vh; width: 100%; max-width: 100%; overflow: hidden;">
+  <div style="position: relative; min-height: calc(100vh - var(--header-height)); width: 100%; overflow: hidden;">
   <!-- Background grid with same columns as main grid -->
   <div style="position: absolute; top: 0; left: 0; right: 0; height: 100%; display: grid; grid-template-columns: <%= 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' %>; width: 100%;">
     <% @senses.each_with_index do |sense, index| %>
@@ -46,7 +46,7 @@
   </div>
 
   <!-- Main grid -->
-  <div style="position: relative; display: grid; grid-template-columns: <%= 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' %>; min-height: 100vh; width: 100%;">
+    <div style="position: relative; display: grid; grid-template-columns: <%= 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' %>; min-height: calc(100vh - var(--header-height)); width: 100%;">
     <% @senses.each do |sense| %>
       <div style="border: 1px solid #ccc; min-width: 0;">
         <h3><%= sense.name %> (<%= ((@impact_ratios[sense.id] || 0) * 100).round %>%)</h3>

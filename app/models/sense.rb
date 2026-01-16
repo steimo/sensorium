@@ -5,7 +5,7 @@ class Sense < ApplicationRecord
   belongs_to :user
   has_many :impacts, dependent: :destroy
   has_many :extensions, through: :impacts
-  has_many :activities
+  has_many :activities, dependent: :destroy
 
   validate :record_limit, on: :create
 

@@ -14,11 +14,23 @@
 
 // Components
 @use "components/error_message";
+@use "components/header";
 @use "components/visually_hidden";
 
 // Layouts
 @use "layouts/container";
 
 // Third-Party Libraries
-@use "@carbon/styles/scss/reset";
 @use "@carbon/styles";
+@use '@carbon/themes/scss/themes' as *;
+@use '@carbon/themes';
+
+:root {
+  @include themes.theme($g10);
+}
+
+//@media (prefers-color-scheme: dark) {
+//  :root {
+//    @include themes.theme($g100);
+//  }
+//}
