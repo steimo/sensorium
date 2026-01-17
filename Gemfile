@@ -2,8 +2,6 @@ source "https://rubygems.org"
 
 # Authentication gem
 gem "devise", "~> 4.9"
-# Dart Sass for Rails
-gem "dartsass-rails", "~> 0.5.1"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.2"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
@@ -22,6 +20,8 @@ gem "stimulus-rails"
 gem "jbuilder"
 # Get an SVG into your view and then style it with CSS.
 gem 'inline_svg', '~> 1.10'
+# Tailwind CSS
+gem "tailwindcss-rails", "~> 4.4"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"

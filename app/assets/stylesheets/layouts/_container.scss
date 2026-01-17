@@ -1,7 +1,0 @@
-@use "../mixins/media";
-@use '@carbon/layout';
-
-.container {
-  padding-top: var(--header-height);
-  padding-left: var(--side-nav-width);
-}

@@ -1,7 +1,0 @@
-@mixin breakpoint($bp) {
-  @if $bp == tabletAndUp {
-    @media (min-width: 50rem) {
-      @content;
-    }
-  }
-}
