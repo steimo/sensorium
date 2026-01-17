@@ -8,3 +8,12 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+:root {
+    --background-color: #eeeeea;
+}
+
+body {
+    background: linear-gradient(to right, var(--background-color), transparent),
+    url("noise.svg");
+}
