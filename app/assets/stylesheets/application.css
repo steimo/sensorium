@@ -10,10 +10,27 @@
  */
 
 :root {
-    --background-color: #eeeeea;
+    --bg-main: #f2f2f2;
+    --bg-header: #ffffff;
+    --border-header: #d1d5db;
+    --noise-bf90: url("noise-bf90.svg");
+    --noise-bf60: url("noise-bf60.svg");
+    --noise-bf40: url("noise-bf40.svg");
 }
 
 body {
-    background: linear-gradient(to right, var(--background-color), transparent),
-    url("noise.svg");
+    background-color: var(--bg-main);
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--noise-bf60);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: -1;
 }

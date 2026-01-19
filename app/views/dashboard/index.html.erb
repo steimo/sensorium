@@ -1,60 +1,295 @@
+<div class="max-w-7xl mx-auto min-h-screen pt-12 flex flex-col">
+
+  <!-- Header with date selector and new activity button -->
+  <div class="flex justify-between items-center mb-4">
+    <h1 class="text-2xl font-bold">Your Sense Balance</h1>
+    <div class="flex gap-4 items-center">
+      <div class="flex gap-2">
+        <%= link_to "Today", authenticated_root_path(period: 'today'), class: "px-3 py-1 rounded #{params[:period] == 'today' || params[:period].nil? ? 'bg-blue-500 text-white' : 'bg-gray-200'}" %>
+        <%= link_to "Week", authenticated_root_path(period: 'week'), class: "px-3 py-1 rounded #{params[:period] == 'week' ? 'bg-blue-500 text-white' : 'bg-gray-200'}" %>
+        <%= link_to "Month", authenticated_root_path(period: 'month'), class: "px-3 py-1 rounded #{params[:period] == 'month' ? 'bg-blue-500 text-white' : 'bg-gray-200'}" %>
+      </div>
+      <button onclick="document.getElementById('activityModal').classList.remove('hidden')"
+              class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600">
+        + New Activity
+      </button>
+    </div>
+  </div>
+
+  <!-- Dynamic grid based on senses count -->
+  <%
+    senses_count = @senses.size
+    grid_classes = case senses_count
+                   when 1 then "grid-cols-1"
+                   when 2 then "grid-cols-1 md:grid-cols-2"
+                   when 3 then "grid-cols-1 md:grid-cols-3"
+                   when 4 then "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+                   when 5 then "grid-cols-1 md:grid-cols-3 lg:grid-cols-5"
+                   when 6 then "grid-cols-1 md:grid-cols-3 lg:grid-cols-6"
+                   when 7..8 then "grid-cols-1 md:grid-cols-4 lg:grid-cols-#{senses_count}"
+                   else "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-#{[senses_count, 6].min}"
+                   end
+  %>
+
+  <div class="grid <%= grid_classes %> auto-rows-[18rem] gap-0">
 
 
-<% if false %>
-  <div style="position: relative; min-height: calc(100vh); width: 100%; overflow: hidden;">
-  <!-- Background grid with same columns as main grid -->
-  <div style="position: absolute; top: 0; left: 0; right: 0; height: 100%; display: grid; grid-template-columns: <%= 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' %>; width: 100%;">
     <% @senses.each_with_index do |sense, index| %>
       <%
         ratio = @impact_ratios[sense.id] || (1.0 / @senses.size)
         opacity = [ratio * @senses.size, 0.3].max * 0.1
-        has_left = index > 0
-        has_right = index < @senses.size - 1
-        has_top = index > 0
-        has_bottom = index < @senses.size - 1
+        overflow_amount = ratio > (1.0 / @senses.size) ? (ratio - (1.0 / @senses.size)) * 100 : 0
+        overflow_size = [overflow_amount * 3, 50].min
+
+        has_overflow = overflow_amount > 0
+        is_first = index == 0
+        is_last = index == @senses.size - 1
+
+        # Get top extensions for this sense
+        sense_activities = @activities.select { |a| a.sense_id == sense.id }
+        extension_durations = sense_activities.group_by(&:extension_id).transform_values { |acts| acts.sum(&:duration) }
+        top_extensions = extension_durations.sort_by { |_, duration| -duration }.take(3)
+        total_duration = sense_activities.sum(&:duration)
+
+        # Calculate trend (compare to previous period if available)
+        trend = @trends && @trends[sense.id] ? @trends[sense.id] : 'stable'
       %>
-      <div style="background: <%= sense.color || '#ccc' %>; opacity: <%= opacity %>; position: relative; min-width: 0;">
-        <!-- Overflow indicator based on impact ratio -->
-        <% if ratio > (1.0 / @senses.size) %>
-          <%
-            overflow_amount = (ratio - (1.0 / @senses.size)) * 100
-            overflow_size = [overflow_amount * 3, 50].min # Cap at 50% overflow
-            half_overflow = overflow_size / 2
-          %>
+      <div class="relative min-w-0 border border-gray-300"
+           style="--sense-color: <%= sense.color || '#ccc' %>; --bg-opacity: <%= opacity %>; --overflow-size: <%= overflow_size %>%;">
 
-          <!-- Horizontal overflow for desktop -->
-          <!-- Left overflow (if not first column) -->
-          <% if has_left %>
-            <div style="position: absolute; top: 0; bottom: 0; left: -<%= half_overflow %>%; width: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
+        <!-- Background with overflow AND noise -->
+        <!-- Noise layer (full opacity) -->
+        <div class="absolute inset-0 pointer-events-none opacity-30"
+             style="background: var(--noise-bf40); mix-blend-mode: overlay;"></div>
+
+        <!-- Color layer (with opacity) -->
+        <div class="absolute inset-0 pointer-events-none"
+             style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
+
+          <!-- Left/Top overflow (desktop/mobile) -->
+          <% if has_overflow && !is_first %>
+            <div class="absolute hidden md:block top-0 bottom-0 pointer-events-none opacity-60"
+                 style="left: calc(var(--overflow-size) / -2); width: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
+            <div class="absolute md:hidden left-0 right-0 pointer-events-none opacity-60"
+                 style="top: calc(var(--overflow-size) / -2); height: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
           <% end %>
 
-          <!-- Right overflow (if not last column) -->
-          <% if has_right %>
-            <div style="position: absolute; top: 0; bottom: 0; right: -<%= half_overflow %>%; width: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
+          <!-- Right/Bottom overflow (desktop/mobile) -->
+          <% if has_overflow && !is_last %>
+            <div class="absolute hidden md:block top-0 bottom-0 pointer-events-none opacity-60"
+                 style="right: calc(var(--overflow-size) / -2); width: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
+            <div class="absolute md:hidden left-0 right-0 pointer-events-none opacity-60"
+                 style="bottom: calc(var(--overflow-size) / -2); height: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
           <% end %>
+        </div>
 
-          <!-- Vertical overflow for mobile (when columns stack) -->
-          <!-- Top overflow (if not first item) -->
-          <% if has_top %>
-            <div style="position: absolute; left: 0; right: 0; top: -<%= half_overflow %>%; height: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
-          <% end %>
+        <!-- Content -->
+        <div class="relative z-10 p-4 flex flex-col h-full">
+          <!-- Header -->
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="text-lg font-bold"><%= sense.name %></h3>
+            <span class="text-sm">
+              <%= (ratio * 100).round %>%
+              <% if trend == 'up' %>↑
+              <% elsif trend == 'down' %>↓
+              <% else %>→
+              <% end %>
+            </span>
+          </div>
 
-          <!-- Bottom overflow (if not last item) -->
-          <% if has_bottom %>
-            <div style="position: absolute; left: 0; right: 0; bottom: -<%= half_overflow %>%; height: <%= half_overflow %>%; background: <%= sense.color || '#ccc' %>; opacity: 0.6; pointer-events: none;"></div>
-          <% end %>
-        <% end %>
+          <!-- Duration -->
+          <div class="text-sm mb-3 opacity-75">
+            <%= (total_duration / 60.0).round(1) %> hours
+          </div>
+
+          <!-- Progress bar -->
+          <div class="w-full bg-gray-200 bg-opacity-50 rounded-full h-2 mb-4">
+            <div class="h-2 rounded-full"
+                 style="width: <%= [ratio * 100 * @senses.size, 100].min %>%; background-color: var(--sense-color);"></div>
+          </div>
+
+          <!-- Top Extensions -->
+          <div class="flex-1 overflow-y-auto mb-3">
+            <% if top_extensions.any? %>
+              <div class="text-xs font-semibold mb-2 opacity-75">Top Activities:</div>
+              <div class="space-y-1">
+                <% top_extensions.each do |ext_id, duration| %>
+                  <% extension = @extensions.find { |e| e.id == ext_id } %>
+                  <% next unless extension %>
+                  <button onclick="openActivityModal(<%= sense.id %>, <%= extension.id %>)"
+                          class="w-full text-left px-2 py-1 rounded text-sm hover:bg-black hover:bg-opacity-10 transition-colors">
+                    <%= extension.name %> (<%= (duration / 60.0).round(1) %>h)
+                  </button>
+                <% end %>
+              </div>
+            <% else %>
+              <div class="text-xs opacity-50 italic">No activities yet</div>
+            <% end %>
+          </div>
+
+          <!-- Quick add button -->
+          <button onclick="openActivityModal(<%= sense.id %>)"
+                  class="w-full py-2 px-3 rounded text-sm font-semibold hover:bg-black hover:bg-opacity-10 transition-colors border border-gray-400 border-opacity-50">
+            + Quick Add
+          </button>
+        </div>
       </div>
     <% end %>
   </div>
 
-  <!-- Main grid -->
-    <div style="position: relative; display: grid; grid-template-columns: <%= 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' %>; min-height: calc(100vh - var(--header-height)); width: 100%;">
-    <% @senses.each do |sense| %>
-      <div style="border: 1px solid #ccc; min-width: 0;">
-        <h3><%= sense.name %> (<%= ((@impact_ratios[sense.id] || 0) * 100).round %>%)</h3>
+  <!-- Recent Activities Section -->
+  <div class="mt-4 bg-white rounded-lg shadow p-4 max-h-48 overflow-y-auto">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="font-bold">Recent Activities</h2>
+      <%= link_to "View All →", activities_path, class: "text-blue-500 text-sm" if defined?(activities_path) %>
+    </div>
+    <% recent_activities = @activities.sort_by(&:occurred_on).reverse.take(5) %>
+    <% if recent_activities.any? %>
+      <div class="space-y-2">
+        <% recent_activities.each do |activity| %>
+          <% sense = @senses.find { |s| s.id == activity.sense_id } %>
+          <% extension = @extensions.find { |e| e.id == activity.extension_id } %>
+          <div class="flex items-start gap-3 p-2 hover:bg-gray-50 rounded">
+            <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: <%= sense&.color || '#ccc' %>;"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 text-sm">
+                <span class="font-semibold"><%= extension&.name %></span>
+                <span class="text-gray-500">→ <%= sense&.name %></span>
+                <span class="text-gray-400">• <%= (activity.duration / 60.0).round(1) %>h</span>
+              </div>
+              <% if activity.notes.present? %>
+                <div class="text-xs text-gray-600 truncate"><%= activity.notes %></div>
+              <% end %>
+              <div class="text-xs text-gray-400"><%= activity.occurred_on %></div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-sm text-gray-500 italic">No activities yet. Click "+ New Activity" to get started!</div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Activity Modal -->
+<div id="activityModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-bold">Log Activity</h2>
+      <button onclick="document.getElementById('activityModal').classList.add('hidden')"
+              class="text-gray-500 hover:text-gray-700 text-2xl">×
+      </button>
+    </div>
+
+    <%= form_with(model: Activity.new, local: true, class: "space-y-4") do |f| %>
+      <div>
+        <%= f.label :extension_id, "Extension:", class: "block text-sm font-semibold mb-1" %>
+        <%= f.collection_select :extension_id, @extensions, :id, :name,
+                                { prompt: "Select an activity..." },
+                                { class: "w-full border border-gray-300 rounded px-3 py-2",
+                                  onchange: "updateSenseIndicators(this.value)" } %>
+      </div>
+
+      <div id="senseIndicators" class="hidden">
+        <div class="text-sm font-semibold mb-2">Will affect:</div>
+        <div id="senseList" class="space-y-1"></div>
+      </div>
+
+      <%= f.hidden_field :sense_id, id: "primarySenseId" %>
+
+      <div>
+        <%= f.label :duration, "Duration:", class: "block text-sm font-semibold mb-1" %>
+        <div class="flex gap-2">
+          <%= f.number_field :duration, value: 60, class: "flex-1 border border-gray-300 rounded px-3 py-2" %>
+          <select class="border border-gray-300 rounded px-3 py-2" onchange="convertDuration(this.value)">
+            <option value="minutes">minutes</option>
+            <option value="hours">hours</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <%= f.label :occurred_on, "Date:", class: "block text-sm font-semibold mb-1" %>
+        <%= f.date_field :occurred_on, value: Date.today, class: "w-full border border-gray-300 rounded px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= f.label :notes, "Notes (optional):", class: "block text-sm font-semibold mb-1" %>
+        <%= f.text_area :notes, rows: 3, class: "w-full border border-gray-300 rounded px-3 py-2" %>
+      </div>
+
+      <div class="flex gap-3 justify-end">
+        <button type="button"
+                onclick="document.getElementById('activityModal').classList.add('hidden')"
+                class="px-4 py-2 rounded border border-gray-300 hover:bg-gray-50">
+          Cancel
+        </button>
+        <%= f.submit "Save Activity", class: "px-4 py-2 rounded bg-blue-500 text-white hover:bg-blue-600 font-semibold" %>
       </div>
     <% end %>
   </div>
 </div>
-<% end %>
+
+<script>
+    // Extension to senses mapping (populated from backend)
+    const extensionImpacts = <%= raw @extensions.map { |e|
+    {
+      id: e.id,
+      impacts: e.impacts.map { |i| { sense_id: i.sense_id, primary: i.primary, sense_name: @senses.find { |s| s.id == i.sense_id }&.name, sense_color: @senses.find { |s| s.id == i.sense_id }&.color } }
+    }
+  }.to_json %>;
+
+    function openActivityModal(senseId = null, extensionId = null) {
+        const modal = document.getElementById('activityModal');
+        modal.classList.remove('hidden');
+
+        if (extensionId) {
+            const select = modal.querySelector('select[name="activity[extension_id]"]');
+            select.value = extensionId;
+            updateSenseIndicators(extensionId);
+        }
+    }
+
+    function updateSenseIndicators(extensionId) {
+        const indicators = document.getElementById('senseIndicators');
+        const senseList = document.getElementById('senseList');
+        const primarySenseField = document.getElementById('primarySenseId');
+
+        const extension = extensionImpacts.find(e => e.id == extensionId);
+
+        if (!extension || !extension.impacts || extension.impacts.length === 0) {
+            indicators.classList.add('hidden');
+            return;
+        }
+
+        indicators.classList.remove('hidden');
+        senseList.innerHTML = '';
+
+        // Find primary impact
+        const primaryImpact = extension.impacts.find(i => i.primary);
+        if (primaryImpact) {
+            primarySenseField.value = primaryImpact.sense_id;
+        }
+
+        extension.impacts.forEach(impact => {
+            const div = document.createElement('div');
+            div.className = 'flex items-center gap-2 text-sm';
+            div.innerHTML = `
+        <span class="w-3 h-3 rounded-full" style="background-color: ${impact.sense_color || '#ccc'}"></span>
+        <span>${impact.sense_name} ${impact.primary ? '(primary)' : ''}</span>
+      `;
+            senseList.appendChild(div);
+        });
+    }
+
+    function convertDuration(unit) {
+        const input = document.querySelector('input[name="activity[duration]"]');
+        const currentValue = parseInt(input.value) || 0;
+
+        if (unit === 'hours') {
+            input.value = Math.round(currentValue / 60);
+        } else {
+            input.value = currentValue * 60;
+        }
+    }
+</script>

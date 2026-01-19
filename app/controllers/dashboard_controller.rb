@@ -1,7 +1,7 @@
 class DashboardController < ApplicationController
 
   def index
-    @senses = current_user.senses.includes(:extensions, :activities).limit(2)
+    @senses = current_user.senses.includes(:extensions, :activities).limit(5)
 
     # Calculate today's activity duration for each sense
     @sense_durations = {}
@@ -25,5 +25,9 @@ class DashboardController < ApplicationController
         @impact_ratios[sense.id] = equal_ratio
       end
     end
+    # In your controller action
+    @activities = current_user.activities.where(occurred_on: DateTime.now)
+    @extensions = current_user.extensions.includes(:impacts)
+    @trends = {} # Optional: calculate trend comparison
   end
 end
