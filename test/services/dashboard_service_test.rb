@@ -1,0 +1,64 @@
+require "test_helper"
+
+class DashboardServiceTest < ActiveSupport::TestCase
+  def setup
+    @user = users(:default_user)
+    @service = DashboardService.new(@user)
+  end
+
+  test "loads user's senses with associations" do
+    senses = @service.senses
+    assert_not_nil senses
+    assert_kind_of ActiveRecord::Relation, senses
+  end
+
+  test "calculates sense durations" do
+    durations = @service.sense_durations
+    assert_kind_of Hash, durations
+  end
+
+  test "calculates total duration" do
+    total = @service.total_duration
+    assert_kind_of Integer, total
+    assert total >= 0
+  end
+
+  test "calculates impact ratios" do
+    ratios = @service.impact_ratios
+    assert_kind_of Hash, ratios
+    
+    # All ratios should sum to approximately 1.0 (or 0 if no senses)
+    if @service.senses.any?
+      sum = ratios.values.sum
+      assert_in_delta 1.0, sum, 0.01
+    end
+  end
+
+  test "calculates equal distribution when no activities" do
+    # Create a user with no activities
+    user_no_activities = User.create!(email: "test@example.com", password: "password")
+    sense1 = user_no_activities.senses.create!(name: "Sight", color: "#FF0000")
+    sense2 = user_no_activities.senses.create!(name: "Sound", color: "#00FF00")
+    
+    service = DashboardService.new(user_no_activities)
+    ratios = service.impact_ratios
+    
+    # Each sense should have equal ratio
+    assert_in_delta 0.5, ratios[sense1.id], 0.01
+    assert_in_delta 0.5, ratios[sense2.id], 0.01
+  end
+
+  test "gets today's activities" do
+    activities = @service.activities
+    assert_not_nil activities
+    # All activities should be from today
+    activities.each do |activity|
+      assert_equal Date.today, activity.occurred_on
+    end
+  end
+
+  test "gets user extensions with impacts" do
+    extensions = @service.extensions
+    assert_not_nil extensions
+  end
+end
