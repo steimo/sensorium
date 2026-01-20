@@ -8,12 +8,12 @@
        style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
 
     <% if card.has_overflow? %>
-      <% 
+      <%
         overflow_base_style = "absolute pointer-events-none opacity-60"
         overflow_bg_style = "background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"
         overflow_size_calc = "calc(var(--overflow-size) / 2)"
       %>
-      
+
       <% unless card.first? %>
         <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
              style="left: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
@@ -55,8 +55,7 @@
           <% card.top_extensions.each do |ext_id, duration| %>
             <% extension = card.extensions.find { |e| e.id == ext_id } %>
             <% next unless extension %>
-            <button onclick="openActivityModal(<%= card.sense.id %>, <%= extension.id %>)"
-                    class="w-full text-left px-2 py-1 rounded text-sm hover:bg-black hover:bg-opacity-10 transition-colors">
+            <button class="w-full text-left px-2 py-1 rounded text-sm hover:bg-black hover:bg-opacity-10 transition-colors">
               <%= extension.name %> (<%= (duration / 60.0).round(1) %>h)
             </button>
           <% end %>
@@ -66,8 +65,7 @@
       <% end %>
     </div>
 
-    <button onclick="openActivityModal(<%= card.sense.id %>)"
-            class="w-full py-2 px-3 rounded text-sm font-semibold hover:bg-black hover:bg-opacity-10 transition-colors border border-gray-400 border-opacity-50">
+    <button class="w-full py-2 px-3 rounded text-sm font-semibold hover:bg-black hover:bg-opacity-10 transition-colors border border-gray-400 border-opacity-50">
       + Quick Add
     </button>
   </div>

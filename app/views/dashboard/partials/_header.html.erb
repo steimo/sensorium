@@ -1,14 +1,13 @@
-<div class="flex justify-between items-center mb-4">
-  <h1 class="text-2xl font-bold">Your Sense Balance</h1>
-  <div class="flex gap-4 items-center">
-    <div class="flex gap-2">
-      <%= link_to "Today", authenticated_root_path(period: 'today'), class: "px-3 py-1 rounded #{params[:period] == 'today' || params[:period].nil? ? 'bg-blue-500 text-white' : 'bg-gray-200'}" %>
-      <%= link_to "Week", authenticated_root_path(period: 'week'), class: "px-3 py-1 rounded #{params[:period] == 'week' ? 'bg-blue-500 text-white' : 'bg-gray-200'}" %>
-      <%= link_to "Month", authenticated_root_path(period: 'month'), class: "px-3 py-1 rounded #{params[:period] == 'month' ? 'bg-blue-500 text-white' : 'bg-gray-200'}" %>
+<div class="flex justify-between items-center mb-4 gap-2 px-4 sm:px-0">
+  <h1 class="text-base sm:text-2xl font-bold"><%= "#{header_mapping[@period] || @period.humanize} balance" %></h1>
+  <div class="flex gap-1 sm:gap-4 items-center text-sm sm:text-base">
+    <div class="flex">
+      <%= period_link("Today", "today") %>
+      <%= period_link("Week", "week") %>
+      <%= period_link("Month", "month") %>
     </div>
-    <button onclick="document.getElementById('activityModal').classList.remove('hidden')"
-            class="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600">
-      + New Activity
+    <button class="px-2 sm:px-4 py-1 sm:py-2 font-semibold text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors whitespace-nowrap cursor-pointer">
+      + New
     </button>
   </div>
 </div>
