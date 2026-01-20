@@ -12,6 +12,6 @@ class CreateActivities < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :activities, [:user_id, :occurred_on]
+    add_index :activities, [ :user_id, :occurred_on ]
   end
 end

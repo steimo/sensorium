@@ -19,7 +19,7 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 # Get an SVG into your view and then style it with CSS.
-gem 'inline_svg', '~> 1.10'
+gem "inline_svg", "~> 1.10"
 # Tailwind CSS
 gem "tailwindcss-rails", "~> 4.4"
 
@@ -70,4 +70,3 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-

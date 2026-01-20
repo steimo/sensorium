@@ -64,13 +64,14 @@ class ActivitiesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_activity
-      @activity = Activity.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def activity_params
-      params.fetch(:activity, {})
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_activity
+    @activity = Activity.find(params.expect(:id))
+  end
+
+  # Only allow a list of trusted parameters through.
+  def activity_params
+    params.require(:activity).permit(:duration, :occurred_on, :extension_id, :sense_id)
+  end
 end

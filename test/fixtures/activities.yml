@@ -1,0 +1,7 @@
+reading:
+  user: default_user
+  extension: extension1
+  sense: sense1
+  notes: "Finish reading 'The Great Gatsby' by F. Scott Fitzgerald."
+  duration: 180
+  occurred_on: 2024-05-15 10:00:00

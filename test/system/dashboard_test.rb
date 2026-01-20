@@ -5,7 +5,7 @@ class DashboardsTest < ApplicationSystemTestCase
     login_as users(:default_user)
     visit dashboard_url
 
-    assert_selector "h1", text: "Dashboard"
+    assert_selector "h1", text: "Sensorium"
   end
 
   test "guest is redirected to login when visiting the dashboard" do
@@ -15,4 +15,3 @@ class DashboardsTest < ApplicationSystemTestCase
     assert_selector "input[name='user[email]']"
   end
 end
-
