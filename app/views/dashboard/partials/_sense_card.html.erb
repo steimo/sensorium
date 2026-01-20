@@ -1,4 +1,3 @@
-<% trend = 'stable' # TODO: Add trend calculation to presenter %>
 <div class="relative min-w-0 border border-gray-300"
      style="--sense-color: <%= card.sense.color || '#ccc' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
@@ -35,10 +34,7 @@
       <h3 class="text-lg font-bold"><%= card.sense.name %></h3>
       <span class="text-sm">
         <%= card.ratio_percentage %>%
-        <% if trend == 'up' %>↑
-        <% elsif trend == 'down' %>↓
-        <% else %>→
-        <% end %>
+        →
       </span>
     </div>
 
