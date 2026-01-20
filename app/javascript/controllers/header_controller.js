@@ -28,15 +28,17 @@ export default class extends Controller {
         if (isMobile) {
             this.applyMobileScrollEffect(scrolled)
         } else {
-            this.applyDesktopScrollEffect(scrolled)
+            if (scrolled) {
+                this.element.classList.remove('border-transparent')
+                this.element.classList.add('border-[var(--half-way-shade)]')
+            } else {
+                this.element.classList.remove('border-[var(--half-way-shade)]')
+                this.element.classList.add('border-transparent')
+            }
         }
     }
 
     applyMobileScrollEffect(scrolled) {
         this.element.style.transform = scrolled ? "translateY(-100%)" : "translateY(0)"
-    }
-
-    applyDesktopScrollEffect(scrolled) {
-        this.element.style.opacity = scrolled ? "0.9" : "1"
     }
 }
