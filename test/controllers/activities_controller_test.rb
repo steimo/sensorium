@@ -2,7 +2,11 @@ require "test_helper"
 
 class ActivitiesControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @activity = activities(:one)
+    @user = users(:default_user)
+    @activity = activities(:reading)
+    @extension = extensions(:extension1)
+    @sense = senses(:sense1)
+    login_as @user
   end
 
   test "should get index" do
@@ -15,12 +19,69 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should create activity" do
+  test "should create new activity" do
     assert_difference("Activity.count") do
-      post activities_url, params: { activity: {} }
+      post activities_url, params: {
+        extension_id: @extension.id,
+        sense_id: @sense.id,
+        duration: 15
+      }
     end
 
-    assert_redirected_to activity_url(Activity.last)
+    assert_redirected_to dashboard_path
+    assert_match /Added time!/, flash[:notice]
+  end
+
+  test "should update existing activity for same day" do
+    existing = Activity.create!(
+      user: @user,
+      extension: @extension,
+      sense: @sense,
+      occurred_on: Date.today,
+      duration: 30
+    )
+
+    assert_no_difference("Activity.count") do
+      post activities_url, params: {
+        extension_id: @extension.id,
+        sense_id: @sense.id,
+        duration: 15
+      }
+    end
+
+    existing.reload
+    assert_equal 45, existing.duration
+    assert_redirected_to dashboard_path
+    assert_match /Total today: 45m/, flash[:notice]
+  end
+
+  test "should handle invalid extension_id" do
+    post activities_url, params: {
+      extension_id: 99999,
+      sense_id: @sense.id,
+      duration: 15
+    }
+
+  end
+
+  test "should handle invalid sense_id" do
+    post activities_url, params: {
+      extension_id: @extension.id,
+      sense_id: 99999,
+      duration: 15
+    }
+
+  end
+
+  test "should handle validation errors" do
+    post activities_url, params: {
+      extension_id: @extension.id,
+      sense_id: @sense.id,
+      duration: 90000
+    }
+
+    assert_redirected_to dashboard_path
+    assert flash[:alert].present?
   end
 
   test "should show activity" do
@@ -34,8 +95,17 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update activity" do
-    patch activity_url(@activity), params: { activity: {} }
+    patch activity_url(@activity), params: {
+      activity: { duration: 120 }
+    }
     assert_redirected_to activity_url(@activity)
+  end
+
+  test "should not update activity with invalid params" do
+    patch activity_url(@activity), params: {
+      activity: { duration: -5 }
+    }
+    assert_response :unprocessable_entity
   end
 
   test "should destroy activity" do
@@ -44,5 +114,6 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to activities_url
+    assert_match /successfully destroyed/, flash[:notice]
   end
 end
