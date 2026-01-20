@@ -5,8 +5,8 @@
   <!-- Dynamic grid based on senses count -->
   <div class="grid <%= @presenter.grid_classes %> auto-rows-[18rem] gap-0">
 
-    <% @senses.each_with_index do |sense, index| %>
-      <%= render "dashboard/partials/sense_card", sense: sense, index: index %>
+    <% @presenter.sense_cards.each do |card| %>
+      <%= render "dashboard/partials/sense_card", card: card %>
     <% end %>
   </div>
 

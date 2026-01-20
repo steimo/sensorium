@@ -4,10 +4,9 @@
     <h2 class="font-bold">Recent Activities</h2>
     <%= link_to "View All →", activities_path, class: "text-blue-500 text-sm" if defined?(activities_path) %>
   </div>
-  <% recent_activities = @activities.sort_by(&:occurred_on).reverse.take(5) %>
-  <% if recent_activities.any? %>
+  <% if @presenter.recent_activities.any? %>
     <div class="space-y-2">
-      <% recent_activities.each do |activity| %>
+      <% @presenter.recent_activities.each do |activity| %>
         <% sense = @senses.find { |s| s.id == activity.sense_id } %>
         <% extension = @extensions.find { |e| e.id == activity.extension_id } %>
         <div class="flex items-start gap-3 p-2 hover:bg-gray-50 rounded">

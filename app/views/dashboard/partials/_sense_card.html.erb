@@ -1,24 +1,6 @@
-<%
-  ratio = @impact_ratios[sense.id] || (1.0 / @senses.size)
-  opacity = [ratio * @senses.size, 0.3].max * 0.1
-  overflow_amount = ratio > (1.0 / @senses.size) ? (ratio - (1.0 / @senses.size)) * 100 : 0
-  overflow_size = [overflow_amount * 3, 50].min
-
-  has_overflow = overflow_amount > 0
-  is_first = index == 0
-  is_last = index == @senses.size - 1
-
-  # Get top extensions for this sense
-  sense_activities = @activities.select { |a| a.sense_id == sense.id }
-  extension_durations = sense_activities.group_by(&:extension_id).transform_values { |acts| acts.sum(&:duration) }
-  top_extensions = extension_durations.sort_by { |_, duration| -duration }.take(3)
-  total_duration = sense_activities.sum(&:duration)
-
-  # Calculate trend (compare to previous period if available)
-  trend = @trends && @trends[sense.id] ? @trends[sense.id] : 'stable'
-%>
+<% trend = 'stable' # TODO: Add trend calculation to presenter %>
 <div class="relative min-w-0 border border-gray-300"
-     style="--sense-color: <%= sense.color || '#ccc' %>; --bg-opacity: <%= opacity %>; --overflow-size: <%= overflow_size %>%;">
+     style="--sense-color: <%= card.sense.color || '#ccc' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
   <!-- Background with overflow AND noise -->
   <!-- Noise layer (full opacity) -->
@@ -30,7 +12,7 @@
        style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
 
     <!-- Left/Top overflow (desktop/mobile) -->
-    <% if has_overflow && !is_first %>
+    <% if card.has_overflow? && !card.first? %>
       <div class="absolute hidden md:block top-0 bottom-0 pointer-events-none opacity-60"
            style="left: calc(var(--overflow-size) / -2); width: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
       <div class="absolute md:hidden left-0 right-0 pointer-events-none opacity-60"
@@ -38,7 +20,7 @@
     <% end %>
 
     <!-- Right/Bottom overflow (desktop/mobile) -->
-    <% if has_overflow && !is_last %>
+    <% if card.has_overflow? && !card.last? %>
       <div class="absolute hidden md:block top-0 bottom-0 pointer-events-none opacity-60"
            style="right: calc(var(--overflow-size) / -2); width: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
       <div class="absolute md:hidden left-0 right-0 pointer-events-none opacity-60"
@@ -50,9 +32,9 @@
   <div class="relative z-10 p-4 flex flex-col h-full">
     <!-- Header -->
     <div class="flex justify-between items-start mb-3">
-      <h3 class="text-lg font-bold"><%= sense.name %></h3>
+      <h3 class="text-lg font-bold"><%= card.sense.name %></h3>
       <span class="text-sm">
-        <%= (ratio * 100).round %>%
+        <%= card.ratio_percentage %>%
         <% if trend == 'up' %>↑
         <% elsif trend == 'down' %>↓
         <% else %>→
@@ -62,24 +44,24 @@
 
     <!-- Duration -->
     <div class="text-sm mb-3 opacity-75">
-      <%= (total_duration / 60.0).round(1) %> hours
+      <%= card.duration_hours %> hours
     </div>
 
     <!-- Progress bar -->
     <div class="w-full bg-gray-200 bg-opacity-50 rounded-full h-2 mb-4">
       <div class="h-2 rounded-full"
-           style="width: <%= [ratio * 100 * @senses.size, 100].min %>%; background-color: var(--sense-color);"></div>
+           style="width: <%= card.progress_width %>%; background-color: var(--sense-color);"></div>
     </div>
 
     <!-- Top Extensions -->
     <div class="flex-1 overflow-y-auto mb-3">
-      <% if top_extensions.any? %>
+      <% if card.top_extensions.any? %>
         <div class="text-xs font-semibold mb-2 opacity-75">Top Activities:</div>
         <div class="space-y-1">
-          <% top_extensions.each do |ext_id, duration| %>
-            <% extension = @extensions.find { |e| e.id == ext_id } %>
+          <% card.top_extensions.each do |ext_id, duration| %>
+            <% extension = card.extensions.find { |e| e.id == ext_id } %>
             <% next unless extension %>
-            <button onclick="openActivityModal(<%= sense.id %>, <%= extension.id %>)"
+            <button onclick="openActivityModal(<%= card.sense.id %>, <%= extension.id %>)"
                     class="w-full text-left px-2 py-1 rounded text-sm hover:bg-black hover:bg-opacity-10 transition-colors">
               <%= extension.name %> (<%= (duration / 60.0).round(1) %>h)
             </button>
@@ -91,7 +73,7 @@
     </div>
 
     <!-- Quick add button -->
-    <button onclick="openActivityModal(<%= sense.id %>)"
+    <button onclick="openActivityModal(<%= card.sense.id %>)"
             class="w-full py-2 px-3 rounded text-sm font-semibold hover:bg-black hover:bg-opacity-10 transition-colors border border-gray-400 border-opacity-50">
       + Quick Add
     </button>
