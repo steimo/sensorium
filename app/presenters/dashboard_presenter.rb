@@ -1,4 +1,3 @@
-# Presenter to handle dashboard presentation logic
 class DashboardPresenter
   attr_reader :senses, :impact_ratios, :activities, :extensions
 
@@ -9,7 +8,6 @@ class DashboardPresenter
     @extensions = extensions
   end
 
-  # Calculate grid classes based on number of senses
   def grid_classes
     case senses.size
     when 1 then "grid-cols-1"
@@ -23,7 +21,6 @@ class DashboardPresenter
     end
   end
 
-  # Prepare data for each sense card
   def sense_cards
     @sense_cards ||= senses.each_with_index.map do |sense, index|
       SenseCardPresenter.new(
@@ -37,7 +34,6 @@ class DashboardPresenter
     end
   end
 
-  # Get recent activities sorted and limited
   def recent_activities
     @recent_activities ||= activities.sort_by(&:occurred_on).reverse.take(5)
   end

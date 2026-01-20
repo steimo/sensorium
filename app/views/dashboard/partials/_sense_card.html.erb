@@ -1,12 +1,9 @@
 <div class="relative min-w-0 border border-gray-300"
      style="--sense-color: <%= card.sense.color || '#ccc' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
-  <!-- Background with overflow AND noise -->
-  <!-- Noise layer (full opacity) -->
   <div class="absolute inset-0 pointer-events-none opacity-30"
        style="background: var(--noise-bf40); mix-blend-mode: overlay;"></div>
 
-  <!-- Color layer (with opacity) -->
   <div class="absolute inset-0 pointer-events-none"
        style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
 
@@ -17,7 +14,6 @@
         overflow_size_calc = "calc(var(--overflow-size) / 2)"
       %>
       
-      <!-- Left/Top overflow (desktop/mobile) -->
       <% unless card.first? %>
         <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
              style="left: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
@@ -25,7 +21,6 @@
              style="top: calc(var(--overflow-size) / -2); height: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
       <% end %>
 
-      <!-- Right/Bottom overflow (desktop/mobile) -->
       <% unless card.last? %>
         <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
              style="right: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
@@ -35,9 +30,7 @@
     <% end %>
   </div>
 
-  <!-- Content -->
   <div class="relative z-10 p-4 flex flex-col h-full">
-    <!-- Header -->
     <div class="flex justify-between items-start mb-3">
       <h3 class="text-lg font-bold"><%= card.sense.name %></h3>
       <span class="text-sm">
@@ -46,18 +39,15 @@
       </span>
     </div>
 
-    <!-- Duration -->
     <div class="text-sm mb-3 opacity-75">
       <%= card.duration_hours %> hours
     </div>
 
-    <!-- Progress bar -->
     <div class="w-full bg-gray-200 bg-opacity-50 rounded-full h-2 mb-4">
       <div class="h-2 rounded-full"
            style="width: <%= card.progress_width %>%; background-color: var(--sense-color);"></div>
     </div>
 
-    <!-- Top Extensions -->
     <div class="flex-1 overflow-y-auto mb-3">
       <% if card.top_extensions.any? %>
         <div class="text-xs font-semibold mb-2 opacity-75">Top Activities:</div>
@@ -76,7 +66,6 @@
       <% end %>
     </div>
 
-    <!-- Quick add button -->
     <button onclick="openActivityModal(<%= card.sense.id %>)"
             class="w-full py-2 px-3 rounded text-sm font-semibold hover:bg-black hover:bg-opacity-10 transition-colors border border-gray-400 border-opacity-50">
       + Quick Add

@@ -27,7 +27,6 @@ class DashboardServiceTest < ActiveSupport::TestCase
     ratios = @service.impact_ratios
     assert_kind_of Hash, ratios
     
-    # All ratios should sum to approximately 1.0 (or 0 if no senses)
     if @service.senses.any?
       sum = ratios.values.sum
       assert_in_delta 1.0, sum, 0.01
@@ -35,7 +34,6 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "calculates equal distribution when no activities" do
-    # Create a user with no activities
     user_no_activities = User.create!(email: "test@example.com", password: "password")
     sense1 = user_no_activities.senses.create!(name: "Sight", color: "#FF0000")
     sense2 = user_no_activities.senses.create!(name: "Sound", color: "#00FF00")
@@ -43,7 +41,6 @@ class DashboardServiceTest < ActiveSupport::TestCase
     service = DashboardService.new(user_no_activities)
     ratios = service.impact_ratios
     
-    # Each sense should have equal ratio
     assert_in_delta 0.5, ratios[sense1.id], 0.01
     assert_in_delta 0.5, ratios[sense2.id], 0.01
   end
@@ -51,7 +48,6 @@ class DashboardServiceTest < ActiveSupport::TestCase
   test "gets activities for today by default" do
     activities = @service.activities
     assert_not_nil activities
-    # All activities should be from today
     activities.each do |activity|
       assert activity.occurred_on >= Date.today
       assert activity.occurred_on <= Date.today
@@ -62,7 +58,6 @@ class DashboardServiceTest < ActiveSupport::TestCase
     service = DashboardService.new(@user, period: 'week')
     activities = service.activities
     assert_not_nil activities
-    # Activities should be within this week
     activities.each do |activity|
       assert activity.occurred_on >= Date.today.beginning_of_week
       assert activity.occurred_on <= Date.today.end_of_week
@@ -73,7 +68,6 @@ class DashboardServiceTest < ActiveSupport::TestCase
     service = DashboardService.new(@user, period: 'month')
     activities = service.activities
     assert_not_nil activities
-    # Activities should be within this month
     activities.each do |activity|
       assert activity.occurred_on >= Date.today.beginning_of_month
       assert activity.occurred_on <= Date.today.end_of_month

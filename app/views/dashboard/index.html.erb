@@ -2,7 +2,6 @@
 
   <%= render "dashboard/partials/header" %>
 
-  <!-- Dynamic grid based on senses count -->
   <div class="grid <%= @presenter.grid_classes %> auto-rows-[18rem] gap-0">
 
     <% @presenter.sense_cards.each do |card| %>
@@ -12,5 +11,3 @@
 
   <%= render "dashboard/partials/recent_activities" %>
 </div>
-
-<%= render "dashboard/partials/activity_modal" %>

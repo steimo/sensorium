@@ -20,7 +20,6 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
   end
 
   test "checks if has overflow" do
-    # With ratio > equal distribution, should have overflow
     assert @presenter.has_overflow?
   end
 
