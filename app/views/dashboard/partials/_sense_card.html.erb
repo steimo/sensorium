@@ -10,20 +10,28 @@
   <div class="absolute inset-0 pointer-events-none"
        style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
 
-    <!-- Left/Top overflow (desktop/mobile) -->
-    <% if card.has_overflow? && !card.first? %>
-      <div class="absolute hidden md:block top-0 bottom-0 pointer-events-none opacity-60"
-           style="left: calc(var(--overflow-size) / -2); width: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
-      <div class="absolute md:hidden left-0 right-0 pointer-events-none opacity-60"
-           style="top: calc(var(--overflow-size) / -2); height: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
-    <% end %>
+    <% if card.has_overflow? %>
+      <% 
+        overflow_base_style = "absolute pointer-events-none opacity-60"
+        overflow_bg_style = "background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"
+        overflow_size_calc = "calc(var(--overflow-size) / 2)"
+      %>
+      
+      <!-- Left/Top overflow (desktop/mobile) -->
+      <% unless card.first? %>
+        <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
+             style="left: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
+        <div class="<%= overflow_base_style %> md:hidden left-0 right-0"
+             style="top: calc(var(--overflow-size) / -2); height: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
+      <% end %>
 
-    <!-- Right/Bottom overflow (desktop/mobile) -->
-    <% if card.has_overflow? && !card.last? %>
-      <div class="absolute hidden md:block top-0 bottom-0 pointer-events-none opacity-60"
-           style="right: calc(var(--overflow-size) / -2); width: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
-      <div class="absolute md:hidden left-0 right-0 pointer-events-none opacity-60"
-           style="bottom: calc(var(--overflow-size) / -2); height: calc(var(--overflow-size) / 2); background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"></div>
+      <!-- Right/Bottom overflow (desktop/mobile) -->
+      <% unless card.last? %>
+        <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
+             style="right: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
+        <div class="<%= overflow_base_style %> md:hidden left-0 right-0"
+             style="bottom: calc(var(--overflow-size) / -2); height: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
+      <% end %>
     <% end %>
   </div>
 
