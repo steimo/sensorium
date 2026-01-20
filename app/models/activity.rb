@@ -13,5 +13,4 @@ class Activity < ApplicationRecord
   def duration_in_hours
     duration / 3600.0
   end
-
 end

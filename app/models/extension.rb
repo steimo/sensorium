@@ -5,7 +5,7 @@ class Extension < ApplicationRecord
   has_many :senses, through: :impacts
 
   # Shortcut to find the primary impact
-  has_one :primary_impact, -> { where(primary: true) }, class_name: 'Impact'
+  has_one :primary_impact, -> { where(primary: true) }, class_name: "Impact"
   # Shortcut to find the primary sense
   has_one :primary_sense, through: :primary_impact, source: :sense
 

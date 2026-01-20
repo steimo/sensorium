@@ -25,7 +25,7 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
 
   test "checks if first" do
     assert @presenter.first?
-    
+
     presenter = SenseCardPresenter.new(
       sense: @sense, index: 1, total_senses: 3, impact_ratio: 0.5, activities: [], extensions: []
     )
@@ -34,7 +34,7 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
 
   test "checks if last" do
     assert_not @presenter.last?
-    
+
     presenter = SenseCardPresenter.new(
       sense: @sense, index: 2, total_senses: 3, impact_ratio: 0.5, activities: [], extensions: []
     )

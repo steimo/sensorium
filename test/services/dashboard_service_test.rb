@@ -34,7 +34,7 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "calculates equal distribution when no activities" do
-    skip('Fix later')
+    skip("Fix later")
     user_no_activities = User.create!(email: "test@example.com", password: "password")
     sense1 = user_no_activities.senses.create!(name: "Sight", color: "#FF0000")
     sense2 = user_no_activities.senses.create!(name: "Sound", color: "#00FF00")
@@ -56,7 +56,7 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "gets activities for the week when period is week" do
-    service = DashboardService.new(@user, period: 'week')
+    service = DashboardService.new(@user, period: "week")
     activities = service.activities
     assert_not_nil activities
     activities.each do |activity|
@@ -66,7 +66,7 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "gets activities for the month when period is month" do
-    service = DashboardService.new(@user, period: 'month')
+    service = DashboardService.new(@user, period: "month")
     activities = service.activities
     assert_not_nil activities
     activities.each do |activity|
@@ -76,19 +76,19 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "calculates correct date range for today" do
-    service = DashboardService.new(@user, period: 'today')
+    service = DashboardService.new(@user, period: "today")
     assert_equal Date.today, service.start_date
     assert_equal Date.today, service.end_date
   end
 
   test "calculates correct date range for week" do
-    service = DashboardService.new(@user, period: 'week')
+    service = DashboardService.new(@user, period: "week")
     assert_equal Date.today.beginning_of_week, service.start_date
     assert_equal Date.today.end_of_week, service.end_date
   end
 
   test "calculates correct date range for month" do
-    service = DashboardService.new(@user, period: 'month')
+    service = DashboardService.new(@user, period: "month")
     assert_equal Date.today.beginning_of_month, service.start_date
     assert_equal Date.today.end_of_month, service.end_date
   end

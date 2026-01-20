@@ -4,7 +4,7 @@ class DashboardPresenterTest < ActiveSupport::TestCase
   def setup
     @user = users(:default_user)
     service = DashboardService.new(@user)
-    
+
     @presenter = DashboardPresenter.new(
       senses: service.senses,
       impact_ratios: service.impact_ratios,
@@ -14,11 +14,11 @@ class DashboardPresenterTest < ActiveSupport::TestCase
   end
 
   test "calculates grid classes for different sense counts" do
-    senses = [OpenStruct.new(id: 1)]
+    senses = [ OpenStruct.new(id: 1) ]
     presenter = DashboardPresenter.new(senses: senses, impact_ratios: {}, activities: [], extensions: [])
     assert_equal "grid-cols-1", presenter.grid_classes
 
-    senses = [OpenStruct.new(id: 1), OpenStruct.new(id: 2), OpenStruct.new(id: 3)]
+    senses = [ OpenStruct.new(id: 1), OpenStruct.new(id: 2), OpenStruct.new(id: 3) ]
     presenter = DashboardPresenter.new(senses: senses, impact_ratios: {}, activities: [], extensions: [])
     assert_equal "grid-cols-1 md:grid-cols-3", presenter.grid_classes
   end

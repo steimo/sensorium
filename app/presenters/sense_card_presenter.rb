@@ -11,7 +11,7 @@ class SenseCardPresenter
   end
 
   def opacity
-    [impact_ratio * total_senses, 0.3].max * 0.1
+    [ impact_ratio * total_senses, 0.3 ].max * 0.1
   end
 
   def overflow_amount
@@ -19,7 +19,7 @@ class SenseCardPresenter
   end
 
   def overflow_size
-    [overflow_amount * 3, 50].min
+    [ overflow_amount * 3, 50 ].min
   end
 
   def has_overflow?
@@ -58,7 +58,7 @@ class SenseCardPresenter
   end
 
   def progress_width
-    [ratio * 100 * total_senses, 100].min
+    [ ratio * 100 * total_senses, 100 ].min
   end
 
   private

@@ -1,5 +1,4 @@
 class Sense < ApplicationRecord
-
   RECORD_LIMIT = 5 # namely sight, smell, touch, taste, and hearing
 
   belongs_to :user

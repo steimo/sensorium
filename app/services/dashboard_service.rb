@@ -1,7 +1,7 @@
 class DashboardService
   attr_reader :user, :period, :start_date, :end_date
 
-  def initialize(user, period: 'today')
+  def initialize(user, period: "today")
     @user = user
     @period = period
     calculate_date_range
@@ -37,10 +37,10 @@ class DashboardService
 
   def calculate_date_range
     case period
-    when 'week'
+    when "week"
       @start_date = Date.today.beginning_of_week
       @end_date = Date.today.end_of_week
-    when 'month'
+    when "month"
       @start_date = Date.today.beginning_of_month
       @end_date = Date.today.end_of_month
     else
@@ -51,18 +51,18 @@ class DashboardService
 
   def calculate_impact_ratios
     ratios = {}
-    
+
     if total_duration > 0
       senses.each do |sense|
         ratios[sense.id] = sense_durations[sense.id].to_f / total_duration
       end
     else
-      equal_ratio = 1.0 / [senses.size, 1].max
+      equal_ratio = 1.0 / [ senses.size, 1 ].max
       senses.each do |sense|
         ratios[sense.id] = equal_ratio
       end
     end
-    
+
     ratios
   end
 end

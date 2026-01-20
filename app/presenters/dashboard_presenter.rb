@@ -17,7 +17,7 @@ class DashboardPresenter
     when 5 then "grid-cols-1 md:grid-cols-3 lg:grid-cols-5"
     when 6 then "grid-cols-1 md:grid-cols-3 lg:grid-cols-6"
     when 7..8 then "grid-cols-1 md:grid-cols-4 lg:grid-cols-#{senses.size}"
-    else "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-#{[senses.size, 6].min}"
+    else "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-#{[ senses.size, 6 ].min}"
     end
   end
 

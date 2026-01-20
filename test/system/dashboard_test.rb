@@ -15,4 +15,3 @@ class DashboardsTest < ApplicationSystemTestCase
     assert_selector "input[name='user[email]']"
   end
 end
-

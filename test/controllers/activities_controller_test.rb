@@ -61,7 +61,6 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       sense_id: @sense.id,
       duration: 15
     }
-
   end
 
   test "should handle invalid sense_id" do
@@ -70,7 +69,6 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       sense_id: 99999,
       duration: 15
     }
-
   end
 
   test "should handle validation errors" do
