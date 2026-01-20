@@ -9,8 +9,13 @@ class Sense < ApplicationRecord
 
   validate :record_limit, on: :create
 
+  def total_duration_for_period(start_date, end_date = nil)
+    end_date ||= start_date
+    activities.where(occurred_on: start_date..end_date).sum(:duration)
+  end
+
   def total_duration_today
-    activities.where(occurred_on: Date.today).sum(:duration)
+    total_duration_for_period(Date.today)
   end
 
   private

@@ -1,9 +1,11 @@
 # Service object to handle dashboard business logic
 class DashboardService
-  attr_reader :user
+  attr_reader :user, :period, :start_date, :end_date
 
-  def initialize(user)
+  def initialize(user, period: 'today')
     @user = user
+    @period = period
+    calculate_date_range
   end
 
   # Load senses with their associations
@@ -11,10 +13,10 @@ class DashboardService
     @senses ||= user.senses.includes(:extensions, :activities).limit(5)
   end
 
-  # Calculate duration for each sense today
+  # Calculate duration for each sense in the selected period
   def sense_durations
     @sense_durations ||= senses.each_with_object({}) do |sense, hash|
-      hash[sense.id] = sense.total_duration_today
+      hash[sense.id] = sense.total_duration_for_period(start_date, end_date)
     end
   end
 
@@ -28,9 +30,9 @@ class DashboardService
     @impact_ratios ||= calculate_impact_ratios
   end
 
-  # Get today's activities
+  # Get activities for the selected period
   def activities
-    @activities ||= user.activities.where(occurred_on: Date.today)
+    @activities ||= user.activities.where(occurred_on: start_date..end_date)
   end
 
   # Get user extensions with impacts
@@ -39,6 +41,20 @@ class DashboardService
   end
 
   private
+
+  def calculate_date_range
+    case period
+    when 'week'
+      @start_date = Date.today.beginning_of_week
+      @end_date = Date.today.end_of_week
+    when 'month'
+      @start_date = Date.today.beginning_of_month
+      @end_date = Date.today.end_of_month
+    else # 'today' or default
+      @start_date = Date.today
+      @end_date = Date.today
+    end
+  end
 
   def calculate_impact_ratios
     ratios = {}
