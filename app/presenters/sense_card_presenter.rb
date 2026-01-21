@@ -1,13 +1,16 @@
 class SenseCardPresenter
-  attr_reader :sense, :index, :total_senses, :impact_ratio, :activities, :extensions
+  attr_reader :sense, :index, :total_senses, :impact_ratio, :activities, :extensions, :period, :start_date, :end_date
 
-  def initialize(sense:, index:, total_senses:, impact_ratio:, activities:, extensions:)
+  def initialize(sense:, index:, total_senses:, impact_ratio:, activities:, extensions:, period: "today", start_date: nil, end_date: nil)
     @sense = sense
     @index = index
     @total_senses = total_senses
     @impact_ratio = impact_ratio
     @activities = activities
     @extensions = extensions
+    @period = period
+    @start_date = start_date
+    @end_date = end_date
   end
 
   def opacity
@@ -57,13 +60,58 @@ class SenseCardPresenter
     (total_duration / 60.0).round(1)
   end
 
-  def progress_width
-    [ ratio * 100 * total_senses, 100 ].min
+  # Activity frequency indicator - replaces progress_width
+  # Shows different metrics based on the selected time period
+  def activity_frequency_progress
+    case period
+    when "today"
+      # Progress toward daily goal (default 30 minutes)
+      daily_goal_minutes = 30 # TODO: Make this user-configurable in the future
+      current_minutes = total_duration / 60.0
+      [(current_minutes / daily_goal_minutes * 100).round, 100].min
+    when "week"
+      # Days with activities this week
+      unique_days = sense_activities.map(&:occurred_on).uniq.count
+      total_days = 7
+      (unique_days / total_days.to_f * 100).round
+    when "month"
+      # Days with activities this month
+      unique_days = sense_activities.map(&:occurred_on).uniq.count
+      total_days = days_in_period
+      (unique_days / total_days.to_f * 100).round
+    else
+      # Default fallback for unknown periods
+      0
+    end
+  end
+
+  def activity_frequency_label
+    case period
+    when "today"
+      daily_goal_minutes = 30 # TODO: Make this user-configurable in the future
+      current_minutes = (total_duration / 60.0).round
+      "#{current_minutes}/#{daily_goal_minutes} min"
+    when "week"
+      unique_days = sense_activities.map(&:occurred_on).uniq.count
+      "#{unique_days}/7 days active"
+    when "month"
+      unique_days = sense_activities.map(&:occurred_on).uniq.count
+      total_days = days_in_period
+      "#{unique_days}/#{total_days} days"
+    else
+      # Default fallback for unknown periods
+      "No data"
+    end
   end
 
   private
 
   def ratio
     impact_ratio
+  end
+
+  def days_in_period
+    return 0 unless start_date && end_date
+    (end_date - start_date).to_i + 1
   end
 end
