@@ -10,11 +10,39 @@
  */
 
 :root {
+    /* Background colors */
     --bg-main: #131314;
     --bg-container: #1c1c1d;
+    --bg-container-hover: #252526;
+    
+    /* Foreground/text colors */
     --foreground-color: #b6c2cc;
     --foreground-color-titles: #ffffff;
     --half-way-shade: #878787;
+    
+    /* Gray scale (mapped from Tailwind classes) */
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-400: #9ca3af;
+    --color-gray-500: #6b7280;
+    --color-gray-600: #4b5563;
+    
+    /* Accent colors */
+    --color-blue-500: #3b82f6;
+    
+    /* Semantic colors */
+    --color-success: #22c55e;
+    --color-error: #ef4444;
+    --color-warning: #f59e0b;
+    --color-info: #3b82f6;
+    
+    /* Default/fallback colors */
+    --color-default: #cccccc;
+    
+    /* Overlay colors */
+    --bg-hover-overlay: rgba(0, 0, 0, 0.1);
+    
+    /* Noise patterns */
     --noise-bf90: url("noise-bf90.svg");
     --noise-bf60: url("noise-bf60.svg");
     --noise-bf40: url("noise-bf40.svg");
