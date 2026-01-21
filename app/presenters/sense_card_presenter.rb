@@ -60,7 +60,6 @@ class SenseCardPresenter
   end
 
   def progress_width
-    return 0 if DAILY_TARGET_MINUTES.zero?
     [ (today_minutes / DAILY_TARGET_MINUTES * 100).round, 100 ].min
   end
 
@@ -71,7 +70,7 @@ class SenseCardPresenter
   end
 
   def today_progress_label
-    "#{today_minutes.round}/#{DAILY_TARGET_MINUTES} min today"
+    "#{today_minutes.to_i}/#{DAILY_TARGET_MINUTES} min today"
   end
 
   private
