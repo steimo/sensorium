@@ -73,6 +73,7 @@ body {
     background-color: var(--bg-hover-overlay);
 }
 
+/* Activity list items - uses light gray for subtle highlight on dark background */
 .activity-item {
     transition: background-color 0.2s;
 }
