@@ -60,27 +60,21 @@ class SenseCardPresenter
     (total_duration / 60.0).round(1)
   end
 
-  # Activity frequency indicator - replaces progress_width
-  # Shows different metrics based on the selected time period
   def activity_frequency_progress
     case period
     when "today"
-      # Progress toward daily goal (default 30 minutes)
       current_minutes = total_duration / 60.0
       [(current_minutes / daily_goal_minutes * 100).round, 100].min
     when "week"
-      # Days with activities this week
       unique_days = sense_activities.map(&:occurred_on).uniq.count
       total_days = 7
       (unique_days / total_days.to_f * 100).round
     when "month"
-      # Days with activities this month
       unique_days = sense_activities.map(&:occurred_on).uniq.count
       total_days = days_in_period
       return 0 if total_days.zero?
       (unique_days / total_days.to_f * 100).round
     else
-      # Default fallback for unknown periods
       0
     end
   end
@@ -98,7 +92,6 @@ class SenseCardPresenter
       total_days = days_in_period
       "#{unique_days}/#{total_days} days"
     else
-      # Default fallback for unknown periods
       "No data"
     end
   end
@@ -109,15 +102,15 @@ class SenseCardPresenter
     impact_ratio
   end
 
-  # Daily goal in minutes - TODO: Make this user-configurable in the future
-  # 120 minutes (2 hours) represents a fair share of ~10 productive waking hours
-  # distributed across all senses (assuming 5 senses: 600 min ÷ 5 = 120 min/sense)
   def daily_goal_minutes
-    120
+    productive_waking_hours = 10
+    productive_minutes = productive_waking_hours * 60
+    num_senses = [ total_senses, 1 ].max
+    productive_minutes / num_senses
   end
 
   def days_in_period
-    return 1 unless start_date && end_date # Return 1 to avoid division by zero
+    return 1 unless start_date && end_date
     (end_date - start_date).to_i + 1
   end
 end

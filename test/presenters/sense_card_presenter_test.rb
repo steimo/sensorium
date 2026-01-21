@@ -47,22 +47,21 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     assert extensions.size <= 3
   end
 
-  # Activity Frequency Tests - Today Period
   test "activity_frequency_progress for today with 60 minutes of 120 minute goal" do
     activities = [ create_activity(duration: 60 * 60, occurred_on: @today) ]
-    presenter = create_presenter(period: "today", activities: activities)
+    presenter = create_presenter(period: "today", activities: activities, total_senses: 5)
     assert_equal 50, presenter.activity_frequency_progress
   end
 
   test "activity_frequency_progress for today with 120 minutes of 120 minute goal" do
     activities = [ create_activity(duration: 120 * 60, occurred_on: @today) ]
-    presenter = create_presenter(period: "today", activities: activities)
+    presenter = create_presenter(period: "today", activities: activities, total_senses: 5)
     assert_equal 100, presenter.activity_frequency_progress
   end
 
   test "activity_frequency_progress for today with 180 minutes caps at 100" do
     activities = [ create_activity(duration: 180 * 60, occurred_on: @today) ]
-    presenter = create_presenter(period: "today", activities: activities)
+    presenter = create_presenter(period: "today", activities: activities, total_senses: 5)
     assert_equal 100, presenter.activity_frequency_progress
   end
 
@@ -73,11 +72,17 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
 
   test "activity_frequency_label for today with 60 minutes" do
     activities = [ create_activity(duration: 60 * 60, occurred_on: @today) ]
-    presenter = create_presenter(period: "today", activities: activities)
+    presenter = create_presenter(period: "today", activities: activities, total_senses: 5)
     assert_equal "60/120 min", presenter.activity_frequency_label
   end
 
-  # Activity Frequency Tests - Week Period
+  test "daily goal scales with number of senses" do
+    activities = [ create_activity(duration: 200 * 60, occurred_on: @today) ]
+    presenter = create_presenter(period: "today", activities: activities, total_senses: 3)
+    assert_equal 100, presenter.activity_frequency_progress
+    assert_equal "200/200 min", presenter.activity_frequency_label
+  end
+
   test "activity_frequency_progress for week with 4 days active" do
     week_start = @today.beginning_of_week
     activities = [
@@ -108,7 +113,7 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
       start_date: week_start,
       end_date: week_start + 6
     )
-    assert_equal 29, presenter.activity_frequency_progress # 2 unique days / 7
+    assert_equal 29, presenter.activity_frequency_progress
   end
 
   test "activity_frequency_label for week with 4 days active" do
@@ -128,9 +133,8 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     assert_equal "4/7 days active", presenter.activity_frequency_label
   end
 
-  # Activity Frequency Tests - Month Period
   test "activity_frequency_progress for month with 12 days active in 31 day month" do
-    month_start = Date.new(2024, 1, 1) # January has 31 days
+    month_start = Date.new(2024, 1, 1)
     month_end = Date.new(2024, 1, 31)
     activities = (0..11).map { |i| create_activity(occurred_on: month_start + i) }
     presenter = create_presenter(
@@ -139,11 +143,11 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
       start_date: month_start,
       end_date: month_end
     )
-    assert_equal 39, presenter.activity_frequency_progress # 12 / 31 = 0.387... → 39%
+    assert_equal 39, presenter.activity_frequency_progress
   end
 
   test "activity_frequency_progress for month with 14 days active in 28 day month" do
-    month_start = Date.new(2025, 2, 1) # February 2025 has 28 days
+    month_start = Date.new(2025, 2, 1)
     month_end = Date.new(2025, 2, 28)
     activities = (0..13).map { |i| create_activity(occurred_on: month_start + i) }
     presenter = create_presenter(
@@ -152,7 +156,7 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
       start_date: month_start,
       end_date: month_end
     )
-    assert_equal 50, presenter.activity_frequency_progress # 14 / 28 = 0.5 → 50%
+    assert_equal 50, presenter.activity_frequency_progress
   end
 
   test "activity_frequency_label for month with 12 days active in 31 day month" do
@@ -168,7 +172,6 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     assert_equal "12/31 days", presenter.activity_frequency_label
   end
 
-  # Edge cases
   test "handles unknown period gracefully" do
     presenter = create_presenter(period: "quarter", activities: [])
     assert_equal 0, presenter.activity_frequency_progress
