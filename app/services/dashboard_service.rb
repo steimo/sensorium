@@ -8,7 +8,7 @@ class DashboardService
   end
 
   def senses
-    @senses ||= user.senses.includes(:extensions, :activities)
+    @senses ||= user.senses.includes(:extensions, :activities).order(:created_at)
   end
 
   def sense_durations
