@@ -1,30 +1,30 @@
 <div class="mt-4 p-4 max-h-80 overflow-y-auto">
   <div class="flex justify-between items-center mb-3">
     <h2 class="font-bold">Recent Activities</h2>
-    <%= link_to "View All →", activities_path, class: "text-sm", style: "color: var(--color-blue-500);" if defined?(activities_path) %>
+    <%= link_to "View All →", activities_path, class: "text-[var(--color-blue-500)] text-sm" if defined?(activities_path) %>
   </div>
   <% if @presenter.recent_activities.any? %>
     <div class="space-y-2">
       <% @presenter.recent_activities.each do |activity| %>
         <% sense = @senses.find { |s| s.id == activity.sense_id } %>
         <% extension = @extensions.find { |e| e.id == activity.extension_id } %>
-        <div class="activity-item flex items-start gap-3 p-2">
+        <div class="flex items-start gap-3 p-2 hover:bg-[var(--color-gray-100)]">
           <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: <%= sense&.color || 'var(--color-default)' %>;"></div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 text-sm">
               <span class="font-semibold"><%= extension&.name %></span>
-              <span style="color: var(--color-gray-500);">→ <%= sense&.name %></span>
-              <span style="color: var(--color-gray-400);">• <%= (activity.duration / 60.0).round(1) %>h</span>
+              <span class="text-[var(--color-gray-500)]">→ <%= sense&.name %></span>
+              <span class="text-[var(--color-gray-400)]">• <%= (activity.duration / 60.0).round(1) %>h</span>
             </div>
             <% if activity.notes.present? %>
-              <div class="text-xs truncate" style="color: var(--color-gray-600);"><%= activity.notes %></div>
+              <div class="text-xs text-[var(--color-gray-600)] truncate"><%= activity.notes %></div>
             <% end %>
-            <div class="text-xs" style="color: var(--color-gray-400);"><%= activity.occurred_on %></div>
+            <div class="text-xs text-[var(--color-gray-400)]"><%= activity.occurred_on %></div>
           </div>
         </div>
       <% end %>
     </div>
   <% else %>
-    <div class="text-sm italic" style="color: var(--color-gray-500);">No activities yet. Click "+ New Activity" to get started!</div>
+    <div class="text-sm text-[var(--color-gray-500)] italic">No activities yet. Click "+ New Activity" to get started!</div>
   <% end %>
 </div>

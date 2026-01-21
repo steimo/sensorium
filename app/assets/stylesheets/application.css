@@ -53,31 +53,3 @@ body {
     background-color: var(--bg-main);
     color: var(--foreground-color);
 }
-
-/* Button hover state */
-.btn-quick-add {
-    background-color: var(--bg-container);
-    color: var(--foreground-color);
-    border-color: var(--color-gray-400);
-}
-
-.btn-quick-add:hover {
-    background-color: var(--bg-container-hover);
-}
-
-.btn-extension {
-    transition: background-color 0.2s;
-}
-
-.btn-extension:hover {
-    background-color: var(--bg-hover-overlay);
-}
-
-/* Activity list items - uses light gray for subtle highlight on dark background */
-.activity-item {
-    transition: background-color 0.2s;
-}
-
-.activity-item:hover {
-    background-color: var(--color-gray-100);
-}
