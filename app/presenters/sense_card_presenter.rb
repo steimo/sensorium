@@ -1,6 +1,8 @@
 class SenseCardPresenter
   attr_reader :sense, :index, :total_senses, :impact_ratio, :activities, :extensions
 
+  DAILY_TARGET_MINUTES = 30
+
   def initialize(sense:, index:, total_senses:, impact_ratio:, activities:, extensions:)
     @sense = sense
     @index = index
@@ -58,7 +60,18 @@ class SenseCardPresenter
   end
 
   def progress_width
-    [ ratio * 100 * total_senses, 100 ].min
+    return 0 if DAILY_TARGET_MINUTES.zero?
+    [ (today_minutes / DAILY_TARGET_MINUTES * 100).round, 100 ].min
+  end
+
+  def today_minutes
+    today_activities = sense_activities.select { |a| a.occurred_on == Date.today }
+    total_seconds = today_activities.sum(&:duration)
+    total_seconds / 60.0
+  end
+
+  def today_progress_label
+    "#{today_minutes.round}/#{DAILY_TARGET_MINUTES} min today"
   end
 
   private

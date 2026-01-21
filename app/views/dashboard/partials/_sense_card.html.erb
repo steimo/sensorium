@@ -47,6 +47,9 @@
       <div class="h-2 rounded-full"
            style="width: <%= card.progress_width %>%; background-color: var(--sense-color);"></div>
     </div>
+    <div class="text-xs mb-3 opacity-75">
+      <%= card.today_progress_label %>
+    </div>
 
     <div class="flex-1 overflow-y-auto mb-3">
       <% if card.top_extensions.any? %>
