@@ -39,6 +39,9 @@
     /* Default/fallback colors */
     --color-default: #cccccc;
     
+    /* Overlay colors */
+    --bg-hover-overlay: rgba(0, 0, 0, 0.1);
+    
     /* Noise patterns */
     --noise-bf90: url("noise-bf90.svg");
     --noise-bf60: url("noise-bf60.svg");
@@ -67,5 +70,13 @@ body {
 }
 
 .btn-extension:hover {
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-hover-overlay);
+}
+
+.activity-item {
+    transition: background-color 0.2s;
+}
+
+.activity-item:hover {
+    background-color: var(--color-gray-100);
 }

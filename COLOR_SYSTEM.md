@@ -47,6 +47,10 @@ Mapped from Tailwind's default gray palette for consistency:
 
 - `--color-default` (#cccccc) - Default color for sense indicators when no custom color is set
 
+### Overlay Colors
+
+- `--bg-hover-overlay` (rgba(0, 0, 0, 0.1)) - Semi-transparent black overlay for hover states
+
 ### Noise Patterns
 
 - `--noise-bf90` - High opacity noise overlay
@@ -135,6 +139,22 @@ When adding new colors to the system:
 .btn-quick-add:hover {
     background-color: var(--bg-container-hover);
 }
+
+.btn-extension {
+    transition: background-color 0.2s;
+}
+
+.btn-extension:hover {
+    background-color: var(--bg-hover-overlay);
+}
+
+.activity-item {
+    transition: background-color 0.2s;
+}
+
+.activity-item:hover {
+    background-color: var(--color-gray-100);
+}
 ```
 
 ### Form Validation
@@ -152,10 +172,8 @@ When adding new colors to the system:
 ### Activity Indicators
 
 ```erb
-<!-- Hover effect -->
-<div style="transition: background-color 0.2s;" 
-     onmouseover="this.style.backgroundColor='var(--color-gray-100)'" 
-     onmouseout="this.style.backgroundColor='transparent'">
+<!-- Hover effect using CSS class -->
+<div class="activity-item flex items-start gap-3 p-2">
   Content
 </div>
 ```

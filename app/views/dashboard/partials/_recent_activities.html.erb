@@ -8,7 +8,7 @@
       <% @presenter.recent_activities.each do |activity| %>
         <% sense = @senses.find { |s| s.id == activity.sense_id } %>
         <% extension = @extensions.find { |e| e.id == activity.extension_id } %>
-        <div class="flex items-start gap-3 p-2" style="transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='var(--color-gray-100)'" onmouseout="this.style.backgroundColor='transparent'">
+        <div class="activity-item flex items-start gap-3 p-2">
           <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: <%= sense&.color || 'var(--color-default)' %>;"></div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 text-sm">
