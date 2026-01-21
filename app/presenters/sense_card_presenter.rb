@@ -66,7 +66,6 @@ class SenseCardPresenter
     case period
     when "today"
       # Progress toward daily goal (default 30 minutes)
-      daily_goal_minutes = 30 # TODO: Make this user-configurable in the future
       current_minutes = total_duration / 60.0
       [(current_minutes / daily_goal_minutes * 100).round, 100].min
     when "week"
@@ -78,6 +77,7 @@ class SenseCardPresenter
       # Days with activities this month
       unique_days = sense_activities.map(&:occurred_on).uniq.count
       total_days = days_in_period
+      return 0 if total_days.zero?
       (unique_days / total_days.to_f * 100).round
     else
       # Default fallback for unknown periods
@@ -88,7 +88,6 @@ class SenseCardPresenter
   def activity_frequency_label
     case period
     when "today"
-      daily_goal_minutes = 30 # TODO: Make this user-configurable in the future
       current_minutes = (total_duration / 60.0).round
       "#{current_minutes}/#{daily_goal_minutes} min"
     when "week"
@@ -110,8 +109,13 @@ class SenseCardPresenter
     impact_ratio
   end
 
+  # Daily goal in minutes - TODO: Make this user-configurable in the future
+  def daily_goal_minutes
+    30
+  end
+
   def days_in_period
-    return 0 unless start_date && end_date
+    return 1 unless start_date && end_date # Return 1 to avoid division by zero
     (end_date - start_date).to_i + 1
   end
 end
