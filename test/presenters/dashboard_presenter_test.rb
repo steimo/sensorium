@@ -9,17 +9,36 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       senses: service.senses,
       impact_ratios: service.impact_ratios,
       activities: service.activities,
-      extensions: service.extensions
+      extensions: service.extensions,
+      period: service.period,
+      start_date: service.start_date,
+      end_date: service.end_date
     )
   end
 
   test "calculates grid classes for different sense counts" do
     senses = [ OpenStruct.new(id: 1) ]
-    presenter = DashboardPresenter.new(senses: senses, impact_ratios: {}, activities: [], extensions: [])
+    presenter = DashboardPresenter.new(
+      senses: senses,
+      impact_ratios: {},
+      activities: [],
+      extensions: [],
+      period: "today",
+      start_date: Date.today,
+      end_date: Date.today
+    )
     assert_equal "grid-cols-1", presenter.grid_classes
 
     senses = [ OpenStruct.new(id: 1), OpenStruct.new(id: 2), OpenStruct.new(id: 3) ]
-    presenter = DashboardPresenter.new(senses: senses, impact_ratios: {}, activities: [], extensions: [])
+    presenter = DashboardPresenter.new(
+      senses: senses,
+      impact_ratios: {},
+      activities: [],
+      extensions: [],
+      period: "today",
+      start_date: Date.today,
+      end_date: Date.today
+    )
     assert_equal "grid-cols-1 md:grid-cols-3", presenter.grid_classes
   end
 

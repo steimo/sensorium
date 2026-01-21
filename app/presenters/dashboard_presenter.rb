@@ -1,11 +1,14 @@
 class DashboardPresenter
-  attr_reader :senses, :impact_ratios, :activities, :extensions
+  attr_reader :senses, :impact_ratios, :activities, :extensions, :period, :start_date, :end_date
 
-  def initialize(senses:, impact_ratios:, activities:, extensions:)
+  def initialize(senses:, impact_ratios:, activities:, extensions:, period: "today", start_date: nil, end_date: nil)
     @senses = senses
     @impact_ratios = impact_ratios
     @activities = activities
     @extensions = extensions
+    @period = period
+    @start_date = start_date
+    @end_date = end_date
   end
 
   def grid_classes
@@ -29,7 +32,10 @@ class DashboardPresenter
         total_senses: senses.size,
         impact_ratio: impact_ratios[sense.id] || (1.0 / senses.size),
         activities: activities,
-        extensions: extensions
+        extensions: extensions,
+        period: period,
+        start_date: start_date,
+        end_date: end_date
       )
     end
   end
