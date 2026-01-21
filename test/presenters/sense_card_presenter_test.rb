@@ -48,20 +48,20 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
   end
 
   # Activity Frequency Tests - Today Period
-  test "activity_frequency_progress for today with 18 minutes of 30 minute goal" do
-    activities = [ create_activity(duration: 18 * 60, occurred_on: @today) ]
+  test "activity_frequency_progress for today with 60 minutes of 120 minute goal" do
+    activities = [ create_activity(duration: 60 * 60, occurred_on: @today) ]
     presenter = create_presenter(period: "today", activities: activities)
-    assert_equal 60, presenter.activity_frequency_progress
+    assert_equal 50, presenter.activity_frequency_progress
   end
 
-  test "activity_frequency_progress for today with 30 minutes of 30 minute goal" do
-    activities = [ create_activity(duration: 30 * 60, occurred_on: @today) ]
+  test "activity_frequency_progress for today with 120 minutes of 120 minute goal" do
+    activities = [ create_activity(duration: 120 * 60, occurred_on: @today) ]
     presenter = create_presenter(period: "today", activities: activities)
     assert_equal 100, presenter.activity_frequency_progress
   end
 
-  test "activity_frequency_progress for today with 45 minutes caps at 100" do
-    activities = [ create_activity(duration: 45 * 60, occurred_on: @today) ]
+  test "activity_frequency_progress for today with 180 minutes caps at 100" do
+    activities = [ create_activity(duration: 180 * 60, occurred_on: @today) ]
     presenter = create_presenter(period: "today", activities: activities)
     assert_equal 100, presenter.activity_frequency_progress
   end
@@ -71,10 +71,10 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     assert_equal 0, presenter.activity_frequency_progress
   end
 
-  test "activity_frequency_label for today with 18 minutes" do
-    activities = [ create_activity(duration: 18 * 60, occurred_on: @today) ]
+  test "activity_frequency_label for today with 60 minutes" do
+    activities = [ create_activity(duration: 60 * 60, occurred_on: @today) ]
     presenter = create_presenter(period: "today", activities: activities)
-    assert_equal "18/30 min", presenter.activity_frequency_label
+    assert_equal "60/120 min", presenter.activity_frequency_label
   end
 
   # Activity Frequency Tests - Week Period

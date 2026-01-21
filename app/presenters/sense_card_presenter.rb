@@ -110,8 +110,10 @@ class SenseCardPresenter
   end
 
   # Daily goal in minutes - TODO: Make this user-configurable in the future
+  # 120 minutes (2 hours) represents a fair share of ~10 productive waking hours
+  # distributed across all senses (assuming 5 senses: 600 min ÷ 5 = 120 min/sense)
   def daily_goal_minutes
-    30
+    120
   end
 
   def days_in_period
