@@ -69,8 +69,9 @@
       <% end %>
     </div>
 
-    <button class="w-full py-2 px-3 rounded text-sm font-semibold hover:bg-black hover:bg-opacity-10 transition-colors border border-gray-400 border-opacity-50">
+    <%= link_to new_activity_path, class: "w-full py-2 px-3 rounded text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[#252526] transition-colors border border-gray-400 border-opacity-50" do %>
       + Quick Add
-    </button>
+    <% end %>
   </div>
+
 </div>
