@@ -96,7 +96,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     patch activity_url(@activity), params: {
       activity: { duration: 120 }
     }
-    assert_redirected_to activity_url(@activity)
+    assert_redirected_to dashboard_path
   end
 
   test "should not update activity with invalid params" do
@@ -113,5 +113,53 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to activities_url
     assert_match /successfully destroyed/, flash[:notice]
+  end
+
+  test "should get new_inline" do
+    get new_inline_activities_url(sense_id: @sense.id)
+    assert_response :success
+    assert_not_nil assigns(:activity)
+    assert_not_nil assigns(:extensions)
+  end
+
+  test "should create activity via inline form" do
+    assert_difference("Activity.count") do
+      post activities_url, params: {
+        activity: {
+          extension_id: @extension.id,
+          sense_id: @sense.id,
+          duration: 30,
+          occurred_on: Date.today
+        }
+      }
+    end
+
+    assert_redirected_to dashboard_path
+    assert_match /successfully/, flash[:notice]
+  end
+
+  test "should not create activity via inline form with invalid params" do
+    assert_no_difference("Activity.count") do
+      post activities_url, params: {
+        activity: {
+          extension_id: @extension.id,
+          sense_id: @sense.id,
+          duration: -5,
+          occurred_on: Date.today
+        }
+      }
+    end
+
+    assert_response :unprocessable_entity
+  end
+
+  test "should update activity via inline form" do
+    patch activity_url(@activity), params: {
+      activity: { duration: 120, occurred_on: Date.today }
+    }
+    
+    @activity.reload
+    assert_equal 120, @activity.duration
+    assert_redirected_to dashboard_path
   end
 end
