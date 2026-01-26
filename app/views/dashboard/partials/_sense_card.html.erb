@@ -1,4 +1,4 @@
-<%= turbo_frame_tag "sense_card_#{card.sense.id}", data: { controller: "sense-card" } do %>
+<%= turbo_frame_tag "sense_card_#{card.sense.id}" do %>
   <div class="relative min-w-0 border border-[var(--color-gray-600)]"
        style="--sense-color: <%= card.sense.color || 'var(--color-default)' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
@@ -31,7 +31,7 @@
       <% end %>
     </div>
 
-    <div class="relative z-10 p-4 flex flex-col h-full" data-sense-card-target="content">
+    <div class="relative z-10 p-4 flex flex-col h-full">
       <div class="flex justify-between items-start mb-3">
         <h3 class="text-lg font-bold"><%= card.sense.name %></h3>
         <span class="text-sm">
@@ -73,10 +73,6 @@
       <%= link_to new_inline_activity_path(sense_id: card.sense.id), data: { turbo_frame: "sense_card_#{card.sense.id}" }, class: "w-full py-2 px-3 rounded text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50" do %>
         + Quick Add
       <% end %>
-    </div>
-
-    <div class="relative z-10 p-4 flex-col h-full hidden" data-sense-card-target="form">
-      <!-- Inline form will be loaded here via Turbo Frame -->
     </div>
 
   </div>
