@@ -1,5 +1,5 @@
-<%= turbo_frame_tag "sense_card_#{card.sense.id}" do %>
-  <div class="relative min-w-0 border border-[var(--color-gray-600)]"
+<%= turbo_frame_tag "sense_card_#{card.sense.id}", class: "h-full" do %>
+  <div class="relative min-w-0 border border-[var(--color-gray-600)] h-full"
        style="--sense-color: <%= card.sense.color || 'var(--color-default)' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
     <div class="absolute inset-0 pointer-events-none opacity-30"

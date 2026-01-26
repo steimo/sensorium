@@ -1,5 +1,5 @@
-<%= turbo_frame_tag "sense_card_#{@sense.id}" do %>
-  <div class="relative min-w-0 border border-[var(--color-gray-600)]"
+<%= turbo_frame_tag "sense_card_#{@sense.id}", class: "h-full" do %>
+  <div class="relative min-w-0 border border-[var(--color-gray-600)] h-full"
        style="--sense-color: <%= @sense.color || 'var(--color-default)' %>; --bg-opacity: 0.1;">
 
     <div class="absolute inset-0 pointer-events-none opacity-30"
@@ -11,10 +11,10 @@
     <div class="relative z-10 p-4 flex flex-col h-full">
       <div class="flex justify-between items-start mb-3">
         <h3 class="text-lg font-bold"><%= @sense.name %></h3>
-        <%= link_to "✕", dashboard_path(sense_id: @sense.id, refresh_card: true), data: { turbo_frame: "sense_card_#{@sense.id}" }, class: "text-sm hover:opacity-70" %>
+        <%= link_to "✕", dashboard_path, data: { turbo_frame: "_top" }, class: "text-sm hover:opacity-70" %>
       </div>
 
-      <%= form_with(model: @activity, url: mode == :new ? activities_path : activity_path(@activity), method: mode == :new ? :post : :patch) do |form| %>
+      <%= form_with(model: @activity, url: mode == :new ? activities_path : activity_path(@activity), method: mode == :new ? :post : :patch, data: { turbo_frame: "_top" }) do |form| %>
         <% if @activity.errors.any? %>
           <div class="mb-3 p-2 bg-red-100 text-red-700 rounded text-sm">
             <% @activity.errors.full_messages.each do |message| %>
@@ -60,8 +60,8 @@
         <div class="flex gap-2">
           <%= form.submit mode == :new ? "Add Activity" : "Update Activity", 
               class: "flex-1 py-2 px-3 rounded text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50" %>
-          <%= link_to "Cancel", dashboard_path(sense_id: @sense.id, refresh_card: true), 
-              data: { turbo_frame: "sense_card_#{@sense.id}" },
+          <%= link_to "Cancel", dashboard_path, 
+              data: { turbo_frame: "_top" },
               class: "py-2 px-3 rounded text-sm text-center hover:bg-[var(--bg-hover-overlay)] transition-colors" %>
         </div>
       <% end %>
