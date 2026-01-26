@@ -9,3 +9,6 @@ application.register("hello", HelloController)
 
 import HeaderController from "./header_controller";
 application.register("header", HeaderController)
+
+import ModalController from "./modal_controller"
+application.register("modal", ModalController)

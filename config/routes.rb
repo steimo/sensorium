@@ -1,10 +1,6 @@
 Rails.application.routes.draw do
   resources :senses
-  resources :activities do
-    collection do
-      get :new_inline
-    end
-  end
+  resources :activities
   resources :extensions
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

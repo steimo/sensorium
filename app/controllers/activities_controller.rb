@@ -1,6 +1,5 @@
 class ActivitiesController < ApplicationController
   before_action :set_activity, only: %i[ show edit update destroy ]
-  before_action :set_sense, only: %i[ new_inline ]
 
   # GET /activities or /activities.json
   def index
@@ -14,17 +13,14 @@ class ActivitiesController < ApplicationController
   # GET /activities/new
   def new
     @activity = Activity.new
-  end
-
-  # GET /activities/new_inline
-  def new_inline
-    @activity = Activity.new(sense: @sense, occurred_on: Date.today)
-    # Pre-select extension if provided
-    if params[:extension_id].present?
-      @activity.extension_id = params[:extension_id]
+    
+    # Pre-populate sense if provided
+    if params[:sense_id].present?
+      @activity.sense_id = params[:sense_id]
+      @sense = current_user.senses.find(params[:sense_id])
     end
+    
     @extensions = current_user.extensions
-    render :inline_form, locals: { mode: :new }
   end
 
   # GET /activities/1/edit
@@ -33,7 +29,7 @@ class ActivitiesController < ApplicationController
 
   # POST /activities or /activities.json
   def create
-    # Check if this is an inline form submission
+    # Check if this is a form submission with activity params
     if params[:activity].present?
       @activity = current_user.activities.new(activity_params)
       
@@ -42,9 +38,9 @@ class ActivitiesController < ApplicationController
           format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
           format.json { render :show, status: :created, location: @activity }
         else
-          @sense = @activity.sense || current_user.senses.find(params[:activity][:sense_id])
+          @sense = @activity.sense || current_user.senses.find_by(id: params[:activity][:sense_id])
           @extensions = current_user.extensions
-          format.html { render :inline_form, locals: { mode: :new }, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_entity }
           format.json { render json: @activity.errors, status: :unprocessable_entity }
         end
       end
@@ -74,12 +70,10 @@ class ActivitiesController < ApplicationController
   def update
     respond_to do |format|
       if @activity.update(activity_params)
-        format.html { redirect_to dashboard_path, notice: "Activity was successfully updated." }
+        format.html { redirect_to @activity, notice: "Activity was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @activity }
       else
-        @sense = @activity.sense
-        @extensions = current_user.extensions
-        format.html { render :inline_form, locals: { mode: :edit }, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @activity.errors, status: :unprocessable_entity }
       end
     end
@@ -100,10 +94,6 @@ class ActivitiesController < ApplicationController
   # Use callbacks to share common setup or constraints between actions.
   def set_activity
     @activity = Activity.find(params.expect(:id))
-  end
-
-  def set_sense
-    @sense = current_user.senses.find(params[:sense_id])
   end
 
   # Only allow a list of trusted parameters through.

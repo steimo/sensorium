@@ -15,11 +15,3 @@ module ActiveSupport
     # Add more helper methods to be used by all tests here...
   end
 end
-
-class ActionDispatch::IntegrationTest
-  include Warden::Test::Helpers
-
-  def login_as(user)
-    sign_in user
-  end
-end

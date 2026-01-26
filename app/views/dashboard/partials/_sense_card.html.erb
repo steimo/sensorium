@@ -1,79 +1,77 @@
-<%= turbo_frame_tag "sense_card_#{card.sense.id}", class: "h-full" do %>
-  <div class="relative min-w-0 border border-[var(--color-gray-600)] h-full"
-       style="--sense-color: <%= card.sense.color || 'var(--color-default)' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
+<div class="relative min-w-0 border border-[var(--color-gray-600)]"
+     style="--sense-color: <%= card.sense.color || 'var(--color-default)' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
-    <div class="absolute inset-0 pointer-events-none opacity-30"
-         style="background: var(--noise-bf40); mix-blend-mode: overlay;"></div>
+  <div class="absolute inset-0 pointer-events-none opacity-30"
+       style="background: var(--noise-bf40); mix-blend-mode: overlay;"></div>
 
-    <div class="absolute inset-0 pointer-events-none"
-         style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
 
-      <% if card.has_overflow? %>
-        <%
-          overflow_base_style = "absolute pointer-events-none opacity-60"
-          overflow_bg_style = "background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"
-          overflow_size_calc = "calc(var(--overflow-size) / 2)"
-        %>
+    <% if card.has_overflow? %>
+      <%
+        overflow_base_style = "absolute pointer-events-none opacity-60"
+        overflow_bg_style = "background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"
+        overflow_size_calc = "calc(var(--overflow-size) / 2)"
+      %>
 
-        <% unless card.first? %>
-          <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
-               style="left: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
-          <div class="<%= overflow_base_style %> md:hidden left-0 right-0"
-               style="top: calc(var(--overflow-size) / -2); height: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
-        <% end %>
-
-        <% unless card.last? %>
-          <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
-               style="right: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
-          <div class="<%= overflow_base_style %> md:hidden left-0 right-0"
-               style="bottom: calc(var(--overflow-size) / -2); height: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
-        <% end %>
+      <% unless card.first? %>
+        <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
+             style="left: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
+        <div class="<%= overflow_base_style %> md:hidden left-0 right-0"
+             style="top: calc(var(--overflow-size) / -2); height: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
       <% end %>
-    </div>
 
-    <div class="relative z-10 p-4 flex flex-col h-full">
-      <div class="flex justify-between items-start mb-3">
-        <h3 class="text-lg font-bold"><%= card.sense.name %></h3>
-        <span class="text-sm">
-          <%= card.ratio_percentage %>%
-          →
-        </span>
-      </div>
-
-      <div class="text-sm mb-3 opacity-75">
-        <%= card.duration_hours %> hours
-      </div>
-
-      <div class="w-full bg-[var(--color-gray-600)] bg-opacity-50 h-2 mb-2">
-        <div class="h-2"
-             style="width: <%= card.activity_frequency_progress %>%; background-color: var(--sense-color);"></div>
-      </div>
-
-      <div class="text-xs mb-4 opacity-75 text-center">
-        <%= card.activity_frequency_label %>
-      </div>
-
-      <div class="flex-1 overflow-y-auto mb-3">
-        <% if card.top_extensions.any? %>
-          <div class="text-xs font-semibold mb-2 opacity-75">Top Activities:</div>
-          <div class="space-y-1">
-            <% card.top_extensions.each do |ext_id, duration| %>
-              <% extension = card.extensions.find { |e| e.id == ext_id } %>
-              <% next unless extension %>
-              <%= link_to new_inline_activities_path(sense_id: card.sense.id, extension_id: ext_id), data: { turbo_frame: "sense_card_#{card.sense.id}" }, class: "block w-full text-left px-2 py-1 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors" do %>
-                <%= extension.name %> (<%= (duration / 60.0).round(1) %>h)
-              <% end %>
-            <% end %>
-          </div>
-        <% else %>
-          <div class="text-xs opacity-50 italic">No activities yet</div>
-        <% end %>
-      </div>
-
-      <%= link_to new_inline_activities_path(sense_id: card.sense.id), data: { turbo_frame: "sense_card_#{card.sense.id}" }, class: "w-full py-2 px-3 rounded text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50" do %>
-        + Quick Add
+      <% unless card.last? %>
+        <div class="<%= overflow_base_style %> hidden md:block top-0 bottom-0"
+             style="right: calc(var(--overflow-size) / -2); width: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
+        <div class="<%= overflow_base_style %> md:hidden left-0 right-0"
+             style="bottom: calc(var(--overflow-size) / -2); height: <%= overflow_size_calc %>; <%= overflow_bg_style %>"></div>
       <% end %>
-    </div>
-
+    <% end %>
   </div>
-<% end %>
+
+  <div class="relative z-10 p-4 flex flex-col h-full">
+    <div class="flex justify-between items-start mb-3">
+      <h3 class="text-lg font-bold"><%= card.sense.name %></h3>
+      <span class="text-sm">
+        <%= card.ratio_percentage %>%
+        →
+      </span>
+    </div>
+
+    <div class="text-sm mb-3 opacity-75">
+      <%= card.duration_hours %> hours
+    </div>
+
+    <div class="w-full bg-[var(--color-gray-600)] bg-opacity-50 h-2 mb-2">
+      <div class="h-2"
+           style="width: <%= card.activity_frequency_progress %>%; background-color: var(--sense-color);"></div>
+    </div>
+
+    <div class="text-xs mb-4 opacity-75 text-center">
+      <%= card.activity_frequency_label %>
+    </div>
+
+    <div class="flex-1 overflow-y-auto mb-3">
+      <% if card.top_extensions.any? %>
+        <div class="text-xs font-semibold mb-2 opacity-75">Top Activities:</div>
+        <div class="space-y-1">
+          <% card.top_extensions.each do |ext_id, duration| %>
+            <% extension = card.extensions.find { |e| e.id == ext_id } %>
+            <% next unless extension %>
+            <button class="w-full text-left px-2 py-1 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors">
+              <%= extension.name %> (<%= (duration / 60.0).round(1) %>h)
+            </button>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-xs opacity-50 italic">No activities yet</div>
+      <% end %>
+    </div>
+
+    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50" do %>
+      + Quick Add
+    <% end %>
+  </div>
+
+</div>
