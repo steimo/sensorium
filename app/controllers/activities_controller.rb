@@ -39,10 +39,10 @@ class ActivitiesController < ApplicationController
       
       respond_to do |format|
         if @activity.save
-          format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
+          format.html { redirect_to dashboard_path(sense_id: @activity.sense_id, refresh_card: true), notice: "Activity added successfully!" }
           format.json { render :show, status: :created, location: @activity }
         else
-          @sense = @activity.sense
+          @sense = @activity.sense || current_user.senses.find(params[:activity][:sense_id])
           @extensions = current_user.extensions
           format.html { render :inline_form, locals: { mode: :new }, status: :unprocessable_entity }
           format.json { render json: @activity.errors, status: :unprocessable_entity }
@@ -74,7 +74,7 @@ class ActivitiesController < ApplicationController
   def update
     respond_to do |format|
       if @activity.update(activity_params)
-        format.html { redirect_to dashboard_path, notice: "Activity was successfully updated." }
+        format.html { redirect_to dashboard_path(sense_id: @activity.sense_id, refresh_card: true), notice: "Activity was successfully updated." }
         format.json { render :show, status: :ok, location: @activity }
       else
         @sense = @activity.sense

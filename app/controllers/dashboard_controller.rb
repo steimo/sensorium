@@ -17,5 +17,12 @@ class DashboardController < ApplicationController
     @impact_ratios = service.impact_ratios
     @activities = service.activities
     @extensions = service.extensions
+
+    # Handle refresh_card request for Turbo Frame
+    if params[:refresh_card] && params[:sense_id]
+      @sense = current_user.senses.find(params[:sense_id])
+      @card = @presenter.sense_cards.find { |c| c.sense.id == @sense.id }
+      render partial: "dashboard/partials/sense_card", locals: { card: @card }
+    end
   end
 end

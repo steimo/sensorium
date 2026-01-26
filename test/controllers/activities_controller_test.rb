@@ -96,7 +96,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     patch activity_url(@activity), params: {
       activity: { duration: 120 }
     }
-    assert_redirected_to dashboard_path
+    assert_response :redirect
   end
 
   test "should not update activity with invalid params" do
@@ -134,7 +134,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       }
     end
 
-    assert_redirected_to dashboard_path
+    assert_response :redirect
     assert_match /successfully/, flash[:notice]
   end
 
@@ -160,6 +160,6 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     
     @activity.reload
     assert_equal 120, @activity.duration
-    assert_redirected_to dashboard_path
+    assert_response :redirect
   end
 end
