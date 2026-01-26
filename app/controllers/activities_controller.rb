@@ -33,13 +33,16 @@ class ActivitiesController < ApplicationController
     if params[:activity].present?
       @activity = current_user.activities.new(activity_params)
       
-      respond_to do |format|
-        if @activity.save
+      if @activity.save
+        respond_to do |format|
+          format.turbo_stream
           format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
           format.json { render :show, status: :created, location: @activity }
-        else
-          @sense = @activity.sense || current_user.senses.find_by(id: params[:activity][:sense_id])
-          @extensions = current_user.extensions
+        end
+      else
+        @sense = @activity.sense || current_user.senses.find_by(id: params[:activity][:sense_id])
+        @extensions = current_user.extensions
+        respond_to do |format|
           format.html { render :new, status: :unprocessable_entity }
           format.json { render json: @activity.errors, status: :unprocessable_entity }
         end

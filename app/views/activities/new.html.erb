@@ -7,7 +7,7 @@
           <%= link_to "✕", dashboard_path, class: "text-2xl hover:opacity-70", data: { turbo_frame: "_top" } %>
         </div>
 
-        <%= form_with(model: @activity, data: { turbo_frame: "_top" }) do |form| %>
+        <%= form_with(model: @activity) do |form| %>
           <% if @activity.errors.any? %>
             <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
               <h3 class="font-semibold"><%= pluralize(@activity.errors.count, "error") %> prohibited this activity from being saved:</h3>
