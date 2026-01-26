@@ -9,3 +9,6 @@ application.register("hello", HelloController)
 
 import HeaderController from "./header_controller";
 application.register("header", HeaderController)
+
+import SenseCardController from "./sense_card_controller"
+application.register("sense-card", SenseCardController)
