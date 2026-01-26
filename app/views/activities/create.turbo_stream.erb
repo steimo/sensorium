@@ -1,9 +1,8 @@
 <%= turbo_stream.remove "modal" %>
-<%= turbo_stream.append "flash" do %>
-  <div class="p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg" role="alert">
-    Activity added successfully!
-  </div>
-<% end %>
 <script>
-  Turbo.visit("<%= dashboard_path %>", { action: "replace" })
+  // Force a full page reload to show updated dashboard
+  window.location.reload();
 </script>
+
+
+

@@ -35,7 +35,9 @@ class ActivitiesController < ApplicationController
       
       if @activity.save
         respond_to do |format|
-          format.turbo_stream
+          format.turbo_stream do
+            flash[:notice] = "Activity added successfully!"
+          end
           format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
           format.json { render :show, status: :created, location: @activity }
         end
