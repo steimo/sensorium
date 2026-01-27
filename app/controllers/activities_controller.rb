@@ -13,14 +13,15 @@ class ActivitiesController < ApplicationController
   # GET /activities/new
   def new
     @activity = Activity.new
-    
+
     # Pre-populate sense if provided
     if params[:sense_id].present?
       @activity.sense_id = params[:sense_id]
       @sense = current_user.senses.find(params[:sense_id])
     end
-    
+
     @extensions = current_user.extensions
+    render layout: 'modal'
   end
 
   # GET /activities/1/edit
@@ -29,45 +30,18 @@ class ActivitiesController < ApplicationController
 
   # POST /activities or /activities.json
   def create
-    # Check if this is a form submission with activity params
-    if params[:activity].present?
-      @activity = current_user.activities.new(activity_params)
-      
-      if @activity.save
-        respond_to do |format|
-          format.turbo_stream do
-            flash[:notice] = "Activity added successfully!"
-          end
-          format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
-          format.json { render :show, status: :created, location: @activity }
+    @activity = current_user.activities.new(activity_params)
+
+    if @activity.save
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.update('modal', ''), notice: "Activity added successfully!"
         end
-      else
-        @sense = @activity.sense || current_user.senses.find_by(id: params[:activity][:sense_id])
-        @extensions = current_user.extensions
-        respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
-          format.json { render json: @activity.errors, status: :unprocessable_entity }
-        end
+        format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
       end
     else
-      # Legacy create action for backward compatibility
-      @extension = current_user.extensions.find(params[:extension_id])
-      @sense = current_user.senses.find(params[:sense_id])
-
-      @activity = current_user.activities.find_or_initialize_by(
-        extension: @extension,
-        sense: @sense,
-        occurred_on: Date.today
-      )
-
-      @activity.duration ||= 0
-      @activity.duration += params[:duration].to_i
-
-      if @activity.save
-        redirect_to dashboard_path, notice: "Added time! Total today: #{@activity.duration}m"
-      else
-        redirect_to dashboard_path, alert: @activity.errors.full_messages.to_sentence
-      end
+      @extensions = current_user.extensions
+      render :new, status: :unprocessable_entity, layout: "modal"
     end
   end
 

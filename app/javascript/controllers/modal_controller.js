@@ -1,30 +1,36 @@
-import { Controller } from "@hotwired/stimulus"
+import {Controller} from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["container"]
+    static targets = ["backdrop"]
 
-  connect() {
-    // Close modal when clicking outside
-    this.containerTarget.addEventListener("click", (e) => {
-      if (e.target === this.containerTarget) {
-        this.close()
-      }
-    })
-
-    // Close modal on escape key
-    this.escapeHandler = (e) => {
-      if (e.key === "Escape") {
-        this.close()
-      }
+    connect() {
+        if (!this.element.open) this.open()
+        this.applyBackdrop(true)
     }
-    document.addEventListener("keydown", this.escapeHandler)
-  }
 
-  disconnect() {
-    document.removeEventListener("keydown", this.escapeHandler)
-  }
+    disconnect() {
+        this.close()
+    }
 
-  close() {
-    this.element.remove()
-  }
+    open() {
+        setTimeout(() => this.element.show(), 0)
+    }
+
+    close() {
+        this.element.close()
+        this.applyBackdrop(false)
+
+        // Remove the entire turbo frame (which includes both dialog and backdrop)
+        const turboFrame = this.element.closest('turbo-frame')
+        if (turboFrame) {
+            turboFrame.innerHTML = ''
+        }
+    }
+
+    applyBackdrop(value) {
+        const mainContent = document.querySelector('main[role="main"]')
+        if (mainContent) {
+            mainContent.inert = value
+        }
+    }
 }
