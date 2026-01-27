@@ -34,9 +34,7 @@ class ActivitiesController < ApplicationController
 
     if @activity.save
       respond_to do |format|
-        format.turbo_stream do
-          render turbo_stream: turbo_stream.update('modal', ''), notice: "Activity added successfully!"
-        end
+        format.turbo_stream
         format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
       end
     else
