@@ -20,7 +20,6 @@ export default class extends Controller {
         this.element.close()
         this.applyBackdrop(false)
 
-        // Remove the entire turbo frame (which includes both dialog and backdrop)
         const turboFrame = this.element.closest('turbo-frame')
         if (turboFrame) {
             turboFrame.innerHTML = ''

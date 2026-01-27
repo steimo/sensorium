@@ -1,11 +1,12 @@
 <% content_for :modal_header do %>
-  <h2 class="text-xl font-bold text-[var(--foreground-color-titles)]">New Activity</h2>
+  <h2 class="text-xl font-bold text-[var(--foreground-color)]">New Activity</h2>
 <% end %>
 
 <%= form_with(model: @activity) do |form| %>
   <% if @activity.errors.any? %>
     <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
-      <h3 class="font-semibold"><%= pluralize(@activity.errors.count, "error") %> prohibited this activity from being saved:</h3>
+      <h3 class="font-semibold"><%= pluralize(@activity.errors.count, "error") %> prohibited this activity from being
+        saved:</h3>
       <ul class="list-disc list-inside mt-2">
         <% @activity.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -17,10 +18,10 @@
   <%= form.hidden_field :sense_id, value: @activity.sense_id %>
 
   <div class="mb-4">
-    <%= form.label :extension_id, "Activity Type", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
+    <%= form.label :extension_id, "Extension", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
     <%= form.select :extension_id,
                     @extensions.map { |e| [e.name, e.id] },
-                    { prompt: "Select an activity..." },
+                    { prompt: "Select an extension..." },
                     class: "w-full px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
   </div>
 
