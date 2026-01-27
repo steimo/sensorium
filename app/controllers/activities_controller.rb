@@ -13,6 +13,15 @@ class ActivitiesController < ApplicationController
   # GET /activities/new
   def new
     @activity = Activity.new
+
+    # Pre-populate sense if provided
+    if params[:sense_id].present?
+      @activity.sense_id = params[:sense_id]
+      @sense = current_user.senses.find(params[:sense_id])
+    end
+
+    @extensions = current_user.extensions
+    render layout: 'modal'
   end
 
   # GET /activities/1/edit
@@ -21,22 +30,16 @@ class ActivitiesController < ApplicationController
 
   # POST /activities or /activities.json
   def create
-    @extension = current_user.extensions.find(params[:extension_id])
-    @sense = current_user.senses.find(params[:sense_id])
-
-    @activity = current_user.activities.find_or_initialize_by(
-      extension: @extension,
-      sense: @sense,
-      occurred_on: Date.today
-    )
-
-    @activity.duration ||= 0
-    @activity.duration += params[:duration].to_i
+    @activity = current_user.activities.new(activity_params)
 
     if @activity.save
-      redirect_to dashboard_path, notice: "Added time! Total today: #{@activity.duration}m"
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
+      end
     else
-      redirect_to dashboard_path, alert: @activity.errors.full_messages.to_sentence
+      @extensions = current_user.extensions
+      render :new, status: :unprocessable_entity, layout: "modal"
     end
   end
 
@@ -72,6 +75,6 @@ class ActivitiesController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def activity_params
-    params.require(:activity).permit(:duration, :occurred_on, :extension_id, :sense_id)
+    params.require(:activity).permit(:duration, :occurred_on, :extension_id, :sense_id, :notes)
   end
 end

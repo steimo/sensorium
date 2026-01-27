@@ -1,0 +1,33 @@
+<%= turbo_frame_tag 'modal' do %>
+  <!-- Manual backdrop -->
+  <div class="fixed inset-0 bg-black/50 z-40"
+       data-modal-target="backdrop"></div>
+
+  <%= tag.dialog(
+    class: 'modal fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 m-0 p-0 border-0 bg-transparent max-w-none max-h-none z-50',
+    open: true,
+    data: { controller: 'modal' }
+  ) do %>
+    <div class="bg-[var(--bg-container)] rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto text-[var(--foreground-color)]">
+      <!-- header -->
+      <div class="p-6 pb-0">
+        <div class="flex justify-between items-start mb-4">
+          <%= content_for?(:modal_header) ? yield(:modal_header) : content_tag(:h2, 'Modal', class: 'text-xl font-bold text-[var(--foreground-color)]') %>
+          <%= button_tag "✕", class: "text-2xl hover:opacity-70 cursor-pointer text-[var(--foreground-color)]", data: { action: 'modal#close' } %>
+        </div>
+      </div>
+
+      <!-- body -->
+      <div class="p-6">
+        <%= yield %>
+      </div>
+
+      <!-- footer (optional) -->
+      <% if content_for?(:modal_footer) %>
+        <div class="p-6 pt-0">
+          <%= yield :modal_footer %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
