@@ -26,6 +26,8 @@ class ActivitiesController < ApplicationController
 
   # GET /activities/1/edit
   def edit
+    @extensions = current_user.extensions
+    render layout: 'modal'
   end
 
   # POST /activities or /activities.json
@@ -45,14 +47,14 @@ class ActivitiesController < ApplicationController
 
   # PATCH/PUT /activities/1 or /activities/1.json
   def update
-    respond_to do |format|
-      if @activity.update(activity_params)
-        format.html { redirect_to @activity, notice: "Activity was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @activity }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @activity.errors, status: :unprocessable_entity }
+    if @activity.update(activity_params)
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to dashboard_path, notice: "Activity updated successfully!" }
       end
+    else
+      @extensions = current_user.extensions
+      render :edit, status: :unprocessable_entity, layout: "modal"
     end
   end
 

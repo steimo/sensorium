@@ -48,6 +48,15 @@ class SenseCardPresenter
     end
   end
 
+  def top_extension_activities
+    @top_extension_activities ||= begin
+      top_extensions.map do |ext_id, _duration|
+        activity = sense_activities.select { |a| a.extension_id == ext_id }.max_by(&:occurred_on)
+        [ext_id, activity]
+      end.to_h
+    end
+  end
+
   def total_duration
     @total_duration ||= sense_activities.sum(&:duration)
   end

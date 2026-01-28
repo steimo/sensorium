@@ -59,9 +59,10 @@
           <% card.top_extensions.each do |ext_id, duration| %>
             <% extension = card.extensions.find { |e| e.id == ext_id } %>
             <% next unless extension %>
-            <button class="w-full text-left px-2 py-1 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors">
+            <% activity = card.top_extension_activities[ext_id] %>
+            <%= link_to edit_activity_path(activity), data: { turbo_frame: "modal" }, class: "block w-full text-left px-2 py-1 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors" do %>
               <%= extension.name %> (<%= (duration / 60.0).round(1) %>h)
-            </button>
+            <% end %>
           <% end %>
         </div>
       <% else %>
