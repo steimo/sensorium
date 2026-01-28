@@ -96,7 +96,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     patch activity_url(@activity), params: {
       activity: { duration: 120 }
     }
-    assert_redirected_to activity_url(@activity)
+    assert_redirected_to dashboard_path
   end
 
   test "should not update activity with invalid params" do

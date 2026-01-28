@@ -1,12 +1,5 @@
-<% content_for :title, "Editing activity" %>
+<% content_for :modal_header do %>
+  <h2 class="text-xl font-bold text-[var(--foreground-color)]">Edit Activity</h2>
+<% end %>
 
-<h1>Editing activity</h1>
-
-<%= render "form", activity: @activity %>
-
-<br>
-
-<div>
-  <%= link_to "Show this activity", @activity %> |
-  <%= link_to "Back to activities", activities_path %>
-</div>
+<%= render "form", activity: @activity, extensions: @extensions %>
