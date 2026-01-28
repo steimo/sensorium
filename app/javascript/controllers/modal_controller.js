@@ -1,35 +1,17 @@
 import {Controller} from "@hotwired/stimulus"
 
 export default class extends Controller {
-    static targets = ["backdrop"]
-
     connect() {
-        if (!this.element.open) this.open()
-        this.applyBackdrop(true)
+        this.element.showModal()
     }
 
     disconnect() {
-        this.close()
-    }
-
-    open() {
-        setTimeout(() => this.element.show(), 0)
+        if (this.element.open) {
+            this.element.close()
+        }
     }
 
     close() {
         this.element.close()
-        this.applyBackdrop(false)
-
-        const turboFrame = this.element.closest('turbo-frame')
-        if (turboFrame) {
-            turboFrame.innerHTML = ''
-        }
-    }
-
-    applyBackdrop(value) {
-        const mainContent = document.querySelector('main[role="main"]')
-        if (mainContent) {
-            mainContent.inert = value
-        }
     }
 }
