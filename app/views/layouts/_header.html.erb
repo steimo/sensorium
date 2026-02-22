@@ -7,7 +7,7 @@
       <%= link_to "Sensorium", dashboard_path, class: "inline-block no-underline" %>
     </h1>
     <div class="flex items-center gap-4">
-      <%= link_to "settings", settings_root_path, class: "inline-block hover:text-[var(--foreground-color-titles)]" %>
+      <%= link_to "settings", settings_root_path, class: "inline-block #{request.path.start_with?("/settings") ? "text-[var(--foreground-color-titles)] underline decoration-2 underline-offset-4" : "text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)]"}" %>
       <%= link_to "sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
     </div>
   </div>

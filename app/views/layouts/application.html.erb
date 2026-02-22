@@ -4,9 +4,6 @@
 
 <body>
 <%= render "layouts/header" %>
-<%= turbo_frame_tag "flash" do %>
-  <%= render "shared/flash" %>
-<% end %>
 <%= turbo_frame_tag "modal" %>
 <main class="pt-12" role="main">
   <%= yield %>

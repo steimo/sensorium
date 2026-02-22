@@ -30,12 +30,13 @@
               <div class="flex items-center gap-3 shrink-0 mt-0.5">
                 <%= link_to "edit", edit_settings_extension_path(extension),
                     data: { turbo_frame: "modal" },
-                    class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
-                <%= button_to settings_extension_path(extension), method: :delete,
-                    data: { turbo_confirm: "Delete #{extension.name}? This will also remove related activities." },
-                    class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)] transition-colors cursor-pointer bg-transparent border-0 p-0" do %>
-                  delete
-                <% end %>
+                    class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
+                <%= link_to "delete", settings_extension_path(extension),
+                            data: {
+                              turbo_method: :delete,
+                              turbo_confirm: "Delete #{extension.name}? This will also remove related activities."
+                            },
+                            class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)]" %>
               </div>
             </div>
 
@@ -52,15 +53,15 @@
                       <span class="text-[10px] text-[var(--half-way-shade)] px-1 leading-none">primary</span>
                     <% else %>
                       <%= button_to settings_impact_path(impact), method: :patch,
-                          params: { impact: { primary: true } },
-                          title: "Set as primary",
-                          class: "text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] text-xs cursor-pointer bg-transparent border-0 p-0 px-1 leading-none transition-colors" do %>
+                                    params: { impact: { primary: true } },
+                                    title: "Set as primary",
+                                    class: "text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] text-xs cursor-pointer bg-transparent border-0 p-0 px-1 leading-none" do %>
                         ★
                       <% end %>
                     <% end %>
                     <%= button_to settings_impact_path(impact), method: :delete,
-                        data: { turbo_confirm: "Remove this impact?" },
-                        class: "text-[var(--half-way-shade)] hover:text-[var(--color-error)] text-sm cursor-pointer bg-transparent border-0 p-0 pr-1 leading-none transition-colors" do %>
+                                  data: { turbo_confirm: "Remove this impact?" },
+                                  class: "text-[var(--half-way-shade)] hover:text-[var(--color-error)] text-sm cursor-pointer bg-transparent border-0 p-0 pr-1 leading-none" do %>
                       ×
                     <% end %>
                   </span>
@@ -71,10 +72,10 @@
                   <%= form_with url: settings_impacts_path, scope: :impact, class: "inline-flex items-center gap-1.5" do |f| %>
                     <%= f.hidden_field :extension_id, value: extension.id %>
                     <%= f.select :sense_id, available_senses.map { |s| [s.name, s.id] },
-                        { prompt: "+ add" },
-                        class: "h-7 pl-2 pr-1 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-full border-0 cursor-pointer focus:outline-none" %>
+                                 { prompt: "+ add" },
+                                 class: "h-7 pl-2 pr-1 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-full border-0 cursor-pointer focus:outline-none" %>
                     <%= f.submit "Add",
-                        class: "h-7 px-2.5 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-full border border-[var(--color-gray-600)] cursor-pointer hover:opacity-80 transition-opacity" %>
+                                 class: "h-7 px-2.5 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-full border border-[var(--color-gray-600)] cursor-pointer hover:opacity-80 transition-opacity" %>
                   <% end %>
                 <% end %>
               </div>

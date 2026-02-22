@@ -28,13 +28,14 @@
             </div>
             <div class="flex items-center gap-3 shrink-0">
               <%= link_to "edit", edit_settings_sense_path(sense),
-                  data: { turbo_frame: "modal" },
-                  class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
-              <%= button_to settings_sense_path(sense), method: :delete,
-                  data: { turbo_confirm: "Delete #{sense.name}? This will also remove related activities and impacts." },
-                  class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)] transition-colors cursor-pointer bg-transparent border-0 p-0" do %>
-                delete
-              <% end %>
+                          data: { turbo_frame: "modal" },
+                          class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
+              <%= link_to "delete", settings_sense_path(sense),
+                          data: {
+                            turbo_method: :delete,
+                            turbo_confirm: "Delete #{sense.name}? This will also remove related activities and impacts."
+                          },
+                          class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)] cursor-pointer" %>
             </div>
           </div>
         <% end %>
