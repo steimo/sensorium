@@ -1,0 +1,14 @@
+<div>
+  <% tab_base = "pb-2.5 text-sm font-medium border-b-2 transition-colors " %>
+  <% ext_active = controller_name == "extensions" %>
+  <nav class="flex border-b border-[var(--bg-container-hover)]">
+    <%= link_to "Extensions", settings_extensions_path,
+                class: tab_base + "mr-6 " + (ext_active ?
+                                               "border-[var(--foreground-color-titles)] text-[var(--foreground-color-titles)]" :
+                                               "border-transparent text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]") %>
+    <%= link_to "Senses", settings_senses_path,
+                class: tab_base + (controller_name == "senses" ?
+                                     "border-[var(--foreground-color-titles)] text-[var(--foreground-color-titles)]" :
+                                     "border-transparent text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]") %>
+  </nav>
+</div>

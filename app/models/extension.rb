@@ -1,8 +1,10 @@
 class Extension < ApplicationRecord
   belongs_to :user
-  has_many :activities
+  has_many :activities, dependent: :destroy
   has_many :impacts, dependent: :destroy
   has_many :senses, through: :impacts
+
+  validates :name, presence: true
 
   # Shortcut to find the primary impact
   has_one :primary_impact, -> { where(primary: true) }, class_name: "Impact"
