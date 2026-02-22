@@ -6,6 +6,7 @@ class Sense < ApplicationRecord
   has_many :extensions, through: :impacts
   has_many :activities, dependent: :destroy
 
+  validates :name, presence: true
   validate :record_limit, on: :create
 
   def total_duration_for_period(start_date, end_date = nil)

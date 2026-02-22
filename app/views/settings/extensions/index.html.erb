@@ -1,0 +1,123 @@
+<div class="max-w-7xl mx-auto pt-16 px-4 flex flex-col gap-8">
+
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-[var(--foreground-color-titles)]">Settings</h1>
+  </div>
+
+  <!-- Tab navigation -->
+  <nav class="flex gap-6 border-b border-[var(--bg-container)]">
+    <%= link_to "Extensions", settings_extensions_path,
+        class: "pb-2 border-b-2 border-[var(--foreground-color-titles)] text-[var(--foreground-color-titles)] text-sm font-semibold" %>
+    <%= link_to "Senses", settings_senses_path,
+        class: "pb-2 border-b-2 border-transparent text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] text-sm font-semibold transition-colors" %>
+  </nav>
+
+  <% if notice.present? %>
+    <p class="text-[var(--color-success)] text-sm"><%= notice %></p>
+  <% end %>
+  <% if alert.present? %>
+    <p class="text-[var(--color-error)] text-sm"><%= alert %></p>
+  <% end %>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- Extensions list -->
+    <div class="lg:col-span-2 flex flex-col gap-4">
+      <% if @extensions.empty? %>
+        <p class="text-[var(--half-way-shade)] text-sm">No extensions yet.</p>
+      <% else %>
+        <% @extensions.each do |extension| %>
+          <div class="p-4 bg-[var(--bg-container)] rounded-lg">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-semibold text-[var(--foreground-color-titles)]"><%= extension.name %></p>
+                <% if extension.description.present? %>
+                  <p class="text-sm text-[var(--half-way-shade)] mt-0.5"><%= extension.description %></p>
+                <% end %>
+              </div>
+              <%= button_to settings_extension_path(extension), method: :delete,
+                  data: { turbo_confirm: "Delete #{extension.name}? This will also remove related activities." },
+                  class: "text-[var(--color-error)] text-xs hover:opacity-70 transition-opacity cursor-pointer bg-transparent border-0 p-0" do %>
+                delete
+              <% end %>
+            </div>
+
+            <!-- Impacts -->
+            <div class="mt-3 pt-3 border-t border-[var(--bg-container-hover)]">
+              <p class="text-xs text-[var(--half-way-shade)] mb-2 uppercase tracking-wide">Impacts</p>
+
+              <div class="flex flex-wrap gap-2 items-center">
+                <% extension.impacts.each do |impact| %>
+                  <div class="flex items-center gap-1 px-2 py-1 bg-[var(--bg-container-hover)] rounded text-sm">
+                    <% sense_color = impact.sense.color.presence || "var(--foreground-color)" %>
+                    <span style="color: <%= sense_color %>"><%= impact.sense.name %></span>
+                    <% if impact.primary? %>
+                      <span class="text-[10px] text-[var(--half-way-shade)] ml-0.5">(primary)</span>
+                    <% else %>
+                      <%= button_to settings_impact_path(impact), method: :patch,
+                          params: { impact: { primary: true } },
+                          title: "Set as primary",
+                          class: "text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] text-xs cursor-pointer bg-transparent border-0 p-0 ml-0.5" do %>
+                        ★
+                      <% end %>
+                    <% end %>
+                    <%= button_to settings_impact_path(impact), method: :delete,
+                        data: { turbo_confirm: "Remove this impact?" },
+                        class: "text-[var(--half-way-shade)] hover:text-[var(--color-error)] text-xs cursor-pointer bg-transparent border-0 p-0 ml-0.5 transition-colors" do %>
+                      ×
+                    <% end %>
+                  </div>
+                <% end %>
+
+                <% available_senses = @senses - extension.senses %>
+                <% if available_senses.any? %>
+                  <%= form_with url: settings_impacts_path, scope: :impact, class: "flex items-center gap-1" do |f| %>
+                    <%= f.hidden_field :extension_id, value: extension.id %>
+                    <%= f.select :sense_id, available_senses.map { |s| [s.name, s.id] },
+                        { prompt: "＋ add sense" },
+                        class: "px-2 py-1 bg-[var(--bg-container-hover)] text-sm text-[var(--foreground-color)] rounded cursor-pointer border border-[var(--color-gray-600)]" %>
+                    <%= f.submit "Add",
+                        class: "px-2 py-1 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded cursor-pointer hover:bg-[var(--bg-hover-overlay)] border border-[var(--color-gray-600)] transition-colors" %>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- New extension form -->
+    <div class="p-4 bg-[var(--bg-container)] rounded-lg h-fit">
+      <h2 class="font-semibold text-[var(--foreground-color-titles)] mb-4">New Extension</h2>
+
+      <%= form_with model: [:settings, @extension] do |f| %>
+        <% if @extension.errors.any? %>
+          <div class="mb-4 text-[var(--color-error)] text-sm">
+            <% @extension.errors.each do |error| %>
+              <p><%= error.full_message %></p>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= f.label :name, class: "block text-xs font-semibold mb-1 text-[var(--foreground-color)] uppercase tracking-wide" %>
+          <%= f.text_field :name,
+              class: "w-full px-3 py-2 rounded border border-[var(--color-gray-600)] bg-[var(--bg-container-hover)] text-[var(--foreground-color)] text-sm",
+              placeholder: "e.g. Reading" %>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :description, class: "block text-xs font-semibold mb-1 text-[var(--foreground-color)] uppercase tracking-wide" %>
+          <%= f.text_area :description, rows: 2,
+              class: "w-full px-3 py-2 rounded border border-[var(--color-gray-600)] bg-[var(--bg-container-hover)] text-[var(--foreground-color)] text-sm",
+              placeholder: "Optional description" %>
+        </div>
+
+        <%= f.submit "Create Extension",
+            class: "w-full py-2 px-4 rounded text-sm font-semibold bg-[var(--bg-container-hover)] text-[var(--foreground-color)] hover:bg-[var(--bg-hover-overlay)] transition-colors border border-[var(--color-gray-600)] cursor-pointer" %>
+      <% end %>
+    </div>
+
+  </div>
+</div>

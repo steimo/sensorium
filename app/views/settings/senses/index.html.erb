@@ -1,0 +1,94 @@
+<div class="max-w-7xl mx-auto pt-16 px-4 flex flex-col gap-8">
+
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-[var(--foreground-color-titles)]">Settings</h1>
+  </div>
+
+  <!-- Tab navigation -->
+  <nav class="flex gap-6 border-b border-[var(--bg-container)]">
+    <%= link_to "Extensions", settings_extensions_path,
+        class: "pb-2 border-b-2 border-transparent text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] text-sm font-semibold transition-colors" %>
+    <%= link_to "Senses", settings_senses_path,
+        class: "pb-2 border-b-2 border-[var(--foreground-color-titles)] text-[var(--foreground-color-titles)] text-sm font-semibold" %>
+  </nav>
+
+  <% if notice.present? %>
+    <p class="text-[var(--color-success)] text-sm"><%= notice %></p>
+  <% end %>
+  <% if alert.present? %>
+    <p class="text-[var(--color-error)] text-sm"><%= alert %></p>
+  <% end %>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- Senses list -->
+    <div class="lg:col-span-2 flex flex-col gap-4">
+      <% if @senses.empty? %>
+        <p class="text-[var(--half-way-shade)] text-sm">No senses yet.</p>
+      <% else %>
+        <% @senses.each do |sense| %>
+          <div class="p-4 bg-[var(--bg-container)] rounded-lg flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <% if sense.color.present? %>
+                <div class="w-3 h-3 rounded-full flex-shrink-0" style="background-color: <%= sense.color %>"></div>
+              <% end %>
+              <div>
+                <p class="font-semibold text-[var(--foreground-color-titles)]"><%= sense.name %></p>
+                <% if sense.description.present? %>
+                  <p class="text-sm text-[var(--half-way-shade)] mt-0.5"><%= sense.description %></p>
+                <% end %>
+              </div>
+            </div>
+            <%= button_to settings_sense_path(sense), method: :delete,
+                data: { turbo_confirm: "Delete #{sense.name}? This will also remove related activities and impacts." },
+                class: "text-[var(--color-error)] text-xs hover:opacity-70 transition-opacity cursor-pointer bg-transparent border-0 p-0" do %>
+              delete
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- New sense form -->
+    <div class="p-4 bg-[var(--bg-container)] rounded-lg h-fit">
+      <h2 class="font-semibold text-[var(--foreground-color-titles)] mb-4">New Sense</h2>
+
+      <%= form_with model: [:settings, @sense] do |f| %>
+        <% if @sense.errors.any? %>
+          <div class="mb-4 text-[var(--color-error)] text-sm">
+            <% @sense.errors.each do |error| %>
+              <p><%= error.full_message %></p>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= f.label :name, class: "block text-xs font-semibold mb-1 text-[var(--foreground-color)] uppercase tracking-wide" %>
+          <%= f.text_field :name,
+              class: "w-full px-3 py-2 rounded border border-[var(--color-gray-600)] bg-[var(--bg-container-hover)] text-[var(--foreground-color)] text-sm",
+              placeholder: "e.g. Sight" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :color, class: "block text-xs font-semibold mb-1 text-[var(--foreground-color)] uppercase tracking-wide" %>
+          <div class="flex items-center gap-2">
+            <%= f.color_field :color, value: "#3b82f6",
+                class: "h-9 w-12 rounded border border-[var(--color-gray-600)] bg-[var(--bg-container-hover)] cursor-pointer p-0.5" %>
+            <span class="text-xs text-[var(--half-way-shade)]">Pick a color</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :description, class: "block text-xs font-semibold mb-1 text-[var(--foreground-color)] uppercase tracking-wide" %>
+          <%= f.text_area :description, rows: 2,
+              class: "w-full px-3 py-2 rounded border border-[var(--color-gray-600)] bg-[var(--bg-container-hover)] text-[var(--foreground-color)] text-sm",
+              placeholder: "Optional description" %>
+        </div>
+
+        <%= f.submit "Create Sense",
+            class: "w-full py-2 px-4 rounded text-sm font-semibold bg-[var(--bg-container-hover)] text-[var(--foreground-color)] hover:bg-[var(--bg-hover-overlay)] transition-colors border border-[var(--color-gray-600)] cursor-pointer" %>
+      <% end %>
+    </div>
+
+  </div>
+</div>

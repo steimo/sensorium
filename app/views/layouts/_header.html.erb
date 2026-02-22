@@ -6,6 +6,9 @@
     <h1 class="text-2xl font-bold hover:text-[var(--foreground-color-titles)]">
       <%= link_to "Sensorium", dashboard_path, class: "inline-block no-underline" %>
     </h1>
-    <%= link_to "sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
+    <div class="flex items-center gap-4">
+      <%= link_to "settings", settings_root_path, class: "inline-block hover:text-[var(--foreground-color-titles)]" %>
+      <%= link_to "sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
+    </div>
   </div>
 </header>
