@@ -1,26 +1,23 @@
-<! DOCTYPE html>
+<!DOCTYPE html>
 <html>
-<head>
-  <title><%= content_for?(:title) ? yield(:title) : "Sensorium - #{action_name.titleize}" %></title>
-  <%= csrf_meta_tags %>
-  <%= csp_meta_tag %>
-  <%= stylesheet_link_tag "application" %>
-</head>
+<%= render "layouts/head" %>
 
-<body class="public-layout">
-<header class="public-header">
-  <nav>
-    <%= link_to "Home", unauthenticated_root_path %>
-    <%= link_to "Sign In", new_user_session_path %>
-  </nav>
+<body>
+<header class="fixed top-0 inset-x-0 mx-auto h-12 max-w-7xl px-4 z-50 shadow-xs border-b border-transparent"
+        style="backdrop-filter: blur(8px);">
+  <div class="h-full flex items-center justify-between">
+    <h1 class="text-2xl font-bold">
+      <%= link_to "Sensorium", unauthenticated_root_path, class: "inline-block no-underline hover:text-[var(--foreground-color-titles)]" %>
+    </h1>
+    <nav class="flex gap-4 text-sm">
+      <%= link_to "Sign in", new_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
+      <%= link_to "Sign up", new_user_registration_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main class="pt-12" role="main">
   <%= yield %>
 </main>
-
-<footer class="public-footer">
-  <p>&copy; 2026 Sensorium</p>
-</footer>
 </body>
 </html>
