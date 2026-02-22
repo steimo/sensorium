@@ -1,0 +1,5 @@
+<%= content_for :modal_header do %>
+  <h2 class="text-xl font-semibold text-[var(--foreground-color-titles)]">Edit Sense</h2>
+<% end %>
+
+<%= render "settings/senses/form", sense: @sense, show_cancel: true %>

@@ -26,6 +26,22 @@ class Settings::SensesControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "should get edit" do
+    get edit_settings_sense_url(@sense)
+    assert_response :success
+  end
+
+  test "should update sense" do
+    patch settings_sense_url(@sense), params: { sense: { name: "Updated Sense", color: "#ff0000" } }
+    assert_redirected_to settings_senses_url
+    assert_equal "Updated Sense", @sense.reload.name
+  end
+
+  test "should not update sense with blank name" do
+    patch settings_sense_url(@sense), params: { sense: { name: "" } }
+    assert_response :unprocessable_entity
+  end
+
   test "should destroy sense" do
     assert_difference("Sense.count", -1) do
       delete settings_sense_url(@sense)

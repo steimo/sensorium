@@ -1,10 +1,14 @@
 class Settings::ExtensionsController < Settings::BaseController
-  before_action :set_extension, only: [:destroy]
+  before_action :set_extension, only: %i[edit update destroy]
 
   def index
     @extensions = current_user.extensions.includes(:impacts, :senses)
     @senses = current_user.senses
     @extension = Extension.new
+  end
+
+  def edit
+    render layout: "modal"
   end
 
   def create
@@ -16,6 +20,14 @@ class Settings::ExtensionsController < Settings::BaseController
       @extensions = current_user.extensions.reload.includes(:impacts, :senses)
       @senses = current_user.senses
       render :index, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @extension.update(extension_params)
+      redirect_to settings_extensions_path, notice: "Extension updated."
+    else
+      render :edit, status: :unprocessable_entity, layout: "modal"
     end
   end
 

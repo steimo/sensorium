@@ -6,8 +6,8 @@ Rails.application.routes.draw do
 
   namespace :settings do
     root to: "extensions#index"
-    resources :senses, only: %i[index new create destroy]
-    resources :extensions, only: %i[index new create destroy]
+    resources :senses, only: %i[index new create edit update destroy]
+    resources :extensions, only: %i[index new create edit update destroy]
     resources :impacts, only: %i[create update destroy]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

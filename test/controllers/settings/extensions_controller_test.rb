@@ -26,6 +26,22 @@ class Settings::ExtensionsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "should get edit" do
+    get edit_settings_extension_url(@extension)
+    assert_response :success
+  end
+
+  test "should update extension" do
+    patch settings_extension_url(@extension), params: { extension: { name: "Updated Name", description: "New desc" } }
+    assert_redirected_to settings_extensions_url
+    assert_equal "Updated Name", @extension.reload.name
+  end
+
+  test "should not update extension with blank name" do
+    patch settings_extension_url(@extension), params: { extension: { name: "" } }
+    assert_response :unprocessable_entity
+  end
+
   test "should destroy extension" do
     assert_difference("Extension.count", -1) do
       delete settings_extension_url(@extension)

@@ -1,9 +1,13 @@
 class Settings::SensesController < Settings::BaseController
-  before_action :set_sense, only: [:destroy]
+  before_action :set_sense, only: %i[edit update destroy]
 
   def index
     @senses = current_user.senses
     @sense = Sense.new
+  end
+
+  def edit
+    render layout: "modal"
   end
 
   def create
@@ -14,6 +18,14 @@ class Settings::SensesController < Settings::BaseController
     else
       @senses = current_user.senses.reload
       render :index, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @sense.update(sense_params)
+      redirect_to settings_senses_path, notice: "Sense updated."
+    else
+      render :edit, status: :unprocessable_entity, layout: "modal"
     end
   end
 

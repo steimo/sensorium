@@ -1,0 +1,43 @@
+<%= form_with model: [:settings, sense] do |f| %>
+  <% if sense.errors.any? %>
+    <div class="mb-3 text-[var(--color-error)] text-xs">
+      <% sense.errors.each do |error| %>
+        <p><%= error.full_message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :name, class: "block text-xs font-medium mb-1.5 text-[var(--half-way-shade)] uppercase tracking-wide" %>
+    <%= f.text_field :name,
+        class: "w-full px-3 py-2 rounded border border-[var(--bg-container-hover)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-600)] transition-colors",
+        placeholder: "e.g. Sight" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :color, class: "block text-xs font-medium mb-1.5 text-[var(--half-way-shade)] uppercase tracking-wide" %>
+    <div class="flex items-center gap-2.5">
+      <%= f.color_field :color, value: sense.color.presence || "#3b82f6",
+          class: "h-9 w-14 rounded border border-[var(--bg-container-hover)] bg-[var(--bg-main)] cursor-pointer p-0.5" %>
+      <span class="text-xs text-[var(--half-way-shade)]">Pick a color</span>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :description, class: "block text-xs font-medium mb-1.5 text-[var(--half-way-shade)] uppercase tracking-wide" %>
+    <%= f.text_area :description, rows: 2,
+        class: "w-full px-3 py-2 rounded border border-[var(--bg-container-hover)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm resize-none focus:outline-none focus:border-[var(--color-gray-600)] transition-colors",
+        placeholder: "Optional" %>
+  </div>
+
+  <div class="<%= local_assigns[:full_width_submit] ? "" : "flex gap-3 justify-end" %>">
+    <% if local_assigns[:show_cancel] %>
+      <button type="button" data-action="modal#close"
+              class="py-2 px-4 rounded text-sm hover:opacity-70 transition-opacity cursor-pointer text-[var(--foreground-color)]">
+        Cancel
+      </button>
+    <% end %>
+    <%= f.submit sense.persisted? ? "Save Changes" : "Create Sense",
+        class: "#{ local_assigns[:full_width_submit] ? 'w-full' : '' } py-2 px-4 rounded text-sm font-medium text-[var(--foreground-color)] bg-[var(--bg-container-hover)] hover:opacity-80 border border-[var(--color-gray-600)] cursor-pointer transition-opacity" %>
+  </div>
+<% end %>
