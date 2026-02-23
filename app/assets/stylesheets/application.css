@@ -53,3 +53,28 @@ body {
     background-color: var(--bg-main);
     color: var(--foreground-color);
 }
+
+/* Custom scrollbar — WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-container-hover);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--half-way-shade);
+}
+
+/* Custom scrollbar — Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-container-hover) var(--bg-main);
+}
