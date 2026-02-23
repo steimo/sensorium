@@ -11,7 +11,7 @@
     <% end %>
   </div>
   <div class="flex items-center gap-3 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-    <%= link_to "Edit", edit_activity_path(activity), class: "text-xs text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors", data: { turbo_frame: "modal" } %>
-    <%= button_to "Delete", activity_path(activity), method: :delete, class: "text-xs text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors bg-transparent border-0 p-0 cursor-pointer", form: { data: { turbo_confirm: "Delete this activity?" } } %>
+    <%= link_to "edit", edit_activity_path(activity), class: "text-xs text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors", data: { turbo_frame: "modal" } %>
+    <%= button_to "delete", activity_path(activity), method: :delete, class: "text-xs text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors bg-transparent border-0 p-0 cursor-pointer", form: { data: { turbo_confirm: "Delete this activity?" } } %>
   </div>
 </div>

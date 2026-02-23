@@ -3,12 +3,7 @@
 <div class="max-w-7xl mx-auto pt-12 px-4">
   <div class="flex justify-between items-center mb-6 mt-4">
     <h1 class="text-2xl font-bold text-[var(--foreground-color-titles)]">Activities</h1>
-    <%= link_to "← Dashboard", dashboard_path, class: "text-sm text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)]" %>
   </div>
-
-  <% if notice.present? %>
-    <p class="mb-4 text-[var(--color-success)]"><%= notice %></p>
-  <% end %>
 
   <div id="activities" class="space-y-2">
     <% if @activities.any? %>
