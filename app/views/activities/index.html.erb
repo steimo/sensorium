@@ -2,7 +2,7 @@
 
 <div class="max-w-7xl mx-auto pt-12 px-4">
   <div class="flex justify-between items-center mb-6 mt-4">
-    <h1 class="text-2xl font-bold text-[var(--foreground-color-titles)]">Activities</h1>
+    <h1 class="text-2xl font-bold <%= active_nav_classes(request.path.start_with?('/activities')) %> text-[var(--foreground-color)]">Activities</h1>
   </div>
 
   <div id="activities" class="space-y-2">
@@ -20,7 +20,8 @@
       <% if @current_page > 1 %>
         <%= link_to "← Prev", activities_path(page: @current_page - 1), class: "px-3 py-1 text-sm rounded border border-[var(--color-gray-400)] text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors" %>
       <% end %>
-      <span class="text-sm text-[var(--foreground-color)] opacity-60">Page <%= @current_page %> of <%= @total_pages %></span>
+      <span class="text-sm text-[var(--foreground-color)] opacity-60">Page <%= @current_page %>
+        of <%= @total_pages %></span>
       <% if @current_page < @total_pages %>
         <%= link_to "Next →", activities_path(page: @current_page + 1), class: "px-3 py-1 text-sm rounded border border-[var(--color-gray-400)] text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors" %>
       <% end %>
