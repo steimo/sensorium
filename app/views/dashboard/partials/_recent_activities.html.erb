@@ -6,23 +6,7 @@
   <% if @presenter.recent_activities.any? %>
     <div class="space-y-2">
       <% @presenter.recent_activities.each do |activity| %>
-        <% sense = @senses.find { |s| s.id == activity.sense_id } %>
-        <% extension = @extensions.find { |e| e.id == activity.extension_id } %>
-        <%= link_to edit_activity_path(activity), data: { turbo_frame: "modal" }, class: "group flex items-start gap-3 p-2 rounded hover:bg-[var(--bg-hover-overlay)] transition-colors cursor-pointer" do %>
-          <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: <%= sense&.color || 'var(--color-default)' %>;"></div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 text-sm">
-              <span class="font-semibold text-[var(--foreground-color)]"><%= extension&.name %></span>
-              <span class="text-[var(--foreground-color)] opacity-60">→ <%= sense&.name %></span>
-              <span class="text-[var(--foreground-color)] opacity-40">• <%= (activity.duration / 60.0).round(1) %>h</span>
-            </div>
-            <% if activity.notes.present? %>
-              <div class="text-xs text-[var(--foreground-color)] opacity-70 truncate"><%= activity.notes %></div>
-            <% end %>
-            <div class="text-xs text-[var(--foreground-color)] opacity-50"><%= activity.occurred_on %></div>
-          </div>
-          <div class="text-sm opacity-0 group-hover:opacity-60 transition-opacity flex-shrink-0 mt-1">✎</div>
-        <% end %>
+        <%= render activity %>
       <% end %>
     </div>
   <% else %>

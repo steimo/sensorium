@@ -12,8 +12,7 @@ module DashboardHelper
       params[:period] == value ||
       (value == "today" && params[:period].blank?)
 
-    classes = "px-2 py-1 transition-colors " +
-              (active ? "font-semibold text-[var(--foreground-color-titles)] underline decoration-2 underline-offset-4" : "font-semibold text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)]")
+    classes = "px-2 py-1 transition-colors font-semibold " + active_nav_classes(active)
 
     link_to label, authenticated_root_path(period: value), class: classes
   end

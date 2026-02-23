@@ -3,11 +3,11 @@
   class="fixed top-0 inset-x-0 mx-auto h-12 max-w-7xl px-4 z-50 shadow-xs border-b border-transparent transition-all duration-200"
   style="backdrop-filter: blur(8px);">
   <div class="h-full flex items-center justify-between">
-    <h1 class="text-2xl font-bold hover:text-[var(--foreground-color-titles)]">
-      <%= link_to "Sensorium", dashboard_path, class: "inline-block no-underline" %>
+    <h1 class="text-2xl font-bold">
+      <%= link_to "Sensorium", dashboard_path, class: "inline-block no-underline #{active_nav_classes(request.path == dashboard_path || request.path == authenticated_root_path)}" %>
     </h1>
     <div class="flex items-center gap-4">
-      <%= link_to "settings", settings_root_path, class: "inline-block #{request.path.start_with?("/settings") ? "text-[var(--foreground-color-titles)] underline decoration-2 underline-offset-4" : "text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)]"}" %>
+      <%= link_to "settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?("/settings"))}" %>
       <%= link_to "sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
     </div>
   </div>

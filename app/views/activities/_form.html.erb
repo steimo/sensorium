@@ -46,10 +46,10 @@
   </div>
 
   <div class="flex gap-3 justify-end">
-    <%= button_tag "Cancel", type: 'button',
+    <%= button_tag "cancel", type: 'button',
                    data: { action: 'modal#close' },
                    class: "py-2 px-4 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors cursor-pointer text-[var(--foreground-color)]" %>
-    <%= form.submit activity.persisted? ? "Update Activity" : "Add Activity",
+    <%= form.submit activity.persisted? ? "update activity" : "add activity",
                     class: "py-2 px-4 rounded text-sm font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50 cursor-pointer" %>
   </div>
 <% end %>
