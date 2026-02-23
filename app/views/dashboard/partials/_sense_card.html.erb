@@ -62,7 +62,6 @@
             <% activity = card.sense_activities.select { |a| a.extension_id == ext_id }.max_by(&:occurred_on) %>
             <%= link_to edit_activity_path(activity), data: { turbo_frame: "modal" }, class: "group flex items-center justify-between w-full text-left px-2 py-1 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors" do %>
               <span><%= extension.name %> (<%= (duration / 60.0).round(1) %>h)</span>
-              <span class="text-xs opacity-0 group-hover:opacity-60 transition-opacity">✎</span>
             <% end %>
           <% end %>
         </div>
