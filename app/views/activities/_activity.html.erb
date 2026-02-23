@@ -11,7 +11,7 @@
     <% end %>
     <div class="text-xs text-[var(--foreground-color)] opacity-50"><%= activity.occurred_on %></div>
   </div>
-  <div class="flex items-center gap-3 flex-shrink-0 opacity-0 group-hover:opacity-60 transition-opacity mt-1">
+  <div class="flex items-center gap-3 flex-shrink-0 opacity-0 group-hover:opacity-60 [@media(hover:none)]:opacity-60 transition-opacity mt-1">
     <%= link_to "edit", edit_activity_path(activity), class: "text-xs text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors", data: { turbo_frame: "modal" } %>
     <%= link_to "delete", activity_path(activity), data: { turbo_method: :delete, turbo_confirm: "Delete this activity?" }, class: "text-xs text-[var(--foreground-color)] hover:text-[var(--color-error)] transition-colors" %>
   </div>
