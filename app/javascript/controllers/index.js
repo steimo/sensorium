@@ -12,3 +12,6 @@ application.register("header", HeaderController)
 
 import ModalController from "./modal_controller"
 application.register("modal", ModalController)
+
+import DurationController from "./duration_controller"
+application.register("duration", DurationController)
