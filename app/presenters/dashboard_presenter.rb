@@ -43,4 +43,30 @@ class DashboardPresenter
   def recent_activities
     @recent_activities ||= activities.sort_by(&:occurred_on).reverse.take(5)
   end
+
+  def activity_buckets
+    case period
+    when "today"
+      hours = Array.new(24, 0)
+      activities.each { |a| hours[a.created_at.hour] += a.duration if a.created_at }
+      hours.each_with_index.map { |d, i| { value: (d / 60.0).round(1), label: i.to_s } }
+    when "week"
+      (start_date..end_date).map do |day|
+        total = activities.select { |a| a.occurred_on == day }.sum(&:duration)
+        { value: (total / 60.0).round(1), label: day.strftime("%a") }
+      end
+    when "month"
+      (start_date..end_date).map do |day|
+        total = activities.select { |a| a.occurred_on == day }.sum(&:duration)
+        { value: (total / 60.0).round(1), label: day.day.to_s }
+      end
+    else
+      []
+    end
+  end
+
+  def max_bucket_value
+    values = activity_buckets.map { |b| b[:value] }
+    values.max.to_f > 0 ? values.max.to_f : 1.0
+  end
 end

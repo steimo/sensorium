@@ -1,0 +1,39 @@
+<% buckets = @presenter.activity_buckets %>
+<% return if buckets.empty? %>
+<% max_val = @presenter.max_bucket_value %>
+<% is_today = @presenter.period == "today" %>
+<% is_month = @presenter.period == "month" %>
+
+<div class="px-4 sm:px-0 mb-6">
+  <div class="flex gap-px" style="height: 3rem;">
+    <% buckets.each do |bucket| %>
+      <% active = bucket[:value] > 0 %>
+      <% height_pct = if active
+                        [ ((bucket[:value] / max_val) * 100).round, 10 ].max
+                      elsif is_today
+                        5
+                      else
+                        0
+                      end %>
+      <div class="flex-1 flex flex-col justify-end">
+        <div class="w-full rounded-sm"
+             style="height: <%= height_pct %>%; background-color: <%= active ? 'var(--color-blue-500)' : 'var(--color-gray-600)' %>; opacity: <%= active ? '0.7' : '0.2' %>;"></div>
+      </div>
+    <% end %>
+  </div>
+  <div class="flex mt-1 text-xs opacity-40">
+    <% hour_label_interval = 6 %>
+    <% week_label_interval = 7 %>
+    <% buckets.each_with_index do |bucket, i| %>
+      <div class="flex-1 min-w-0 text-center truncate">
+        <% if is_today %>
+          <%= i % hour_label_interval == 0 ? "#{i}h" : "" %>
+        <% elsif is_month %>
+          <%= (i == 0 || (i + 1) % week_label_interval == 0) ? bucket[:label] : "" %>
+        <% else %>
+          <%= bucket[:label] %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -2,6 +2,8 @@
 
   <%= render "dashboard/partials/header" %>
 
+  <%= render "dashboard/partials/consistency_chart" %>
+
   <div class="grid <%= @presenter.grid_classes %> auto-rows-[18rem] gap-0">
 
     <% @presenter.sense_cards.each do |card| %>

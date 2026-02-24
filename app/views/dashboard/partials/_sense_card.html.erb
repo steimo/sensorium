@@ -43,15 +43,6 @@
       <%= card.duration_hours %> hours
     </div>
 
-    <div class="w-full bg-[var(--color-gray-600)] bg-opacity-50 h-2 mb-2">
-      <div class="h-2"
-           style="width: <%= card.activity_frequency_progress %>%; background-color: var(--sense-color);"></div>
-    </div>
-
-    <div class="text-xs mb-4 opacity-75 text-center">
-      <%= card.activity_frequency_label %>
-    </div>
-
     <div class="flex-1 overflow-y-auto mb-3">
       <% if card.top_extensions.any? %>
         <div class="text-xs font-semibold mb-2 opacity-75">Top Activities:</div>
