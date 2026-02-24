@@ -40,7 +40,7 @@
     </div>
 
     <div class="text-sm mb-3 opacity-75">
-      <%= card.duration_hours %> hours
+      <%= format_duration(card.total_duration) %>
     </div>
 
     <div class="flex-1 overflow-y-auto mb-3">
@@ -52,7 +52,7 @@
             <% next unless extension %>
             <% activity = card.sense_activities.select { |a| a.extension_id == ext_id }.max_by(&:occurred_on) %>
             <%= link_to edit_activity_path(activity), data: { turbo_frame: "modal" }, class: "group flex items-center justify-between w-full text-left px-2 py-1 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors" do %>
-              <span><%= extension.name %> (<%= (duration / 60.0).round(1) %>h)</span>
+              <span><%= extension.name %> (<%= format_duration(duration) %>)</span>
             <% end %>
           <% end %>
         </div>

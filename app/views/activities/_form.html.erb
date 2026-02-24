@@ -21,14 +21,22 @@
                     class: "w-full px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
   </div>
 
-  <div class="mb-4">
-    <%= form.label :duration, "Duration (minutes)", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
-    <%= form.number_field :duration,
-                          min: 0,
-                          max: 1440,
-                          step: 5,
-                          value: activity.persisted? ? activity.duration : 30,
-                          class: "w-full px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
+  <div class="mb-4" data-controller="duration">
+    <%= form.label :duration, "Duration", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
+    <div class="flex gap-2">
+      <%= form.number_field :duration,
+                            min: 0,
+                            max: 1440,
+                            step: 5,
+                            value: activity.persisted? ? activity.duration : 30,
+                            data: { duration_target: "input" },
+                            class: "flex-1 px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
+      <%= form.select :duration_unit,
+                      [["min", "minutes"], ["hours", "hours"]],
+                      {},
+                      data: { duration_target: "unit", action: "change->duration#switchUnit" },
+                      class: "px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+    </div>
   </div>
 
   <div class="mb-4">
