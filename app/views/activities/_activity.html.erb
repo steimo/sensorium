@@ -4,7 +4,7 @@
     <div class="flex items-center gap-2 text-sm">
       <span class="font-semibold text-[var(--foreground-color)]"><%= activity.extension&.name %></span>
       <span class="text-[var(--foreground-color)] opacity-60">→ <%= activity.sense&.name %></span>
-      <span class="text-[var(--foreground-color)] opacity-40">• <%= activity.duration_in_hours.round(1) %>h</span>
+      <span class="text-[var(--foreground-color)] opacity-40">• <%= format_duration(activity.duration_in_minutes) %></span>
     </div>
     <% if activity.notes.present? %>
       <div class="text-xs text-[var(--foreground-color)] opacity-70 truncate" title="<%= activity.notes %>"><%= activity.notes %></div>
