@@ -65,10 +65,12 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     presenter = build_presenter(activities: activities, period: "today", start_date: today, end_date: today)
     buckets = presenter.activity_buckets
     assert_equal 24, buckets.size
-    assert_equal 60.0, buckets[9][:value]
-    assert_equal 30.0, buckets[14][:value]
-    assert_equal 0, buckets[0][:value]
+    assert_equal 60.0, buckets[9][:total]
+    assert_equal 30.0, buckets[14][:total]
+    assert_equal 0, buckets[0][:total]
     assert_equal "9", buckets[9][:label]
+    assert_equal 1, buckets[9][:sense_values].size
+    assert_equal 60.0, buckets[9][:sense_values].first[:value]
   end
 
   test "activity_buckets returns 7 daily buckets for week" do
@@ -80,10 +82,11 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     presenter = build_presenter(activities: activities, period: "week", start_date: week_start, end_date: week_start + 6)
     buckets = presenter.activity_buckets
     assert_equal 7, buckets.size
-    assert_equal 60.0, buckets[0][:value]
-    assert_equal 120.0, buckets[2][:value]
-    assert_equal 0, buckets[1][:value]
+    assert_equal 60.0, buckets[0][:total]
+    assert_equal 120.0, buckets[2][:total]
+    assert_equal 0, buckets[1][:total]
     assert_equal week_start.strftime("%a"), buckets[0][:label]
+    assert_equal 1, buckets[0][:sense_values].size
   end
 
   test "activity_buckets returns daily buckets for month" do
@@ -95,9 +98,28 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     presenter = build_presenter(activities: activities, period: "month", start_date: month_start, end_date: month_end)
     buckets = presenter.activity_buckets
     assert_equal 31, buckets.size
-    assert_equal 30.0, buckets[0][:value]
-    assert_equal 0, buckets[1][:value]
+    assert_equal 30.0, buckets[0][:total]
+    assert_equal 0, buckets[1][:total]
     assert_equal "1", buckets[0][:label]
+  end
+
+  test "activity_buckets groups multiple senses per bucket" do
+    week_start = Date.today.beginning_of_week
+    activities = [
+      OpenStruct.new(occurred_on: week_start, duration: 3600, sense_id: 1, extension_id: 1),
+      OpenStruct.new(occurred_on: week_start, duration: 1800, sense_id: 2, extension_id: 2)
+    ]
+    senses = [
+      OpenStruct.new(id: 1, color: "#FF0000"),
+      OpenStruct.new(id: 2, color: "#00FF00")
+    ]
+    presenter = build_presenter(activities: activities, period: "week", start_date: week_start, end_date: week_start + 6, senses: senses)
+    buckets = presenter.activity_buckets
+    assert_equal 90.0, buckets[0][:total]
+    assert_equal 2, buckets[0][:sense_values].size
+    colors = buckets[0][:sense_values].map { |sv| sv[:color] }
+    assert_includes colors, "#FF0000"
+    assert_includes colors, "#00FF00"
   end
 
   test "activity_buckets returns empty array for unknown period" do
@@ -123,9 +145,9 @@ class DashboardPresenterTest < ActiveSupport::TestCase
 
   private
 
-  def build_presenter(activities:, period:, start_date:, end_date:)
+  def build_presenter(activities:, period:, start_date:, end_date:, senses: [])
     DashboardPresenter.new(
-      senses: [],
+      senses: senses,
       impact_ratios: {},
       activities: activities,
       extensions: [],
