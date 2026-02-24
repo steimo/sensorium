@@ -43,4 +43,46 @@ class DashboardPresenter
   def recent_activities
     @recent_activities ||= activities.sort_by(&:occurred_on).reverse.take(5)
   end
+
+  def activity_buckets
+    case period
+    when "today"
+      sense_map_per_slot = Array.new(24) { Hash.new(0) }
+      activities.each do |a|
+        next unless a.created_at
+        sense_map_per_slot[a.created_at.hour][a.sense_id] += a.duration
+      end
+      sense_map_per_slot.each_with_index.map { |sm, i| build_bucket(label: i.to_s, sense_map: sm) }
+    when "week"
+      (start_date..end_date).map do |day|
+        sense_map = Hash.new(0)
+        activities.select { |a| a.occurred_on == day }.each { |a| sense_map[a.sense_id] += a.duration }
+        build_bucket(label: day.strftime("%a"), sense_map: sense_map)
+      end
+    when "month"
+      (start_date..end_date).map do |day|
+        sense_map = Hash.new(0)
+        activities.select { |a| a.occurred_on == day }.each { |a| sense_map[a.sense_id] += a.duration }
+        build_bucket(label: day.day.to_s, sense_map: sense_map)
+      end
+    else
+      []
+    end
+  end
+
+  def max_bucket_value
+    values = activity_buckets.map { |b| b[:total] }
+    values.max.to_f > 0 ? values.max.to_f : 1.0
+  end
+
+  private
+
+  def build_bucket(label:, sense_map:)
+    sense_values = sense_map.map do |sense_id, duration|
+      sense = senses.find { |s| s.id == sense_id }
+      { sense_id: sense_id, color: sense&.color || "#cccccc", value: (duration / 60.0).round(1) }
+    end
+    total = sense_values.sum { |sv| sv[:value] }
+    { label: label, total: total.round(1), sense_values: sense_values }
+  end
 end

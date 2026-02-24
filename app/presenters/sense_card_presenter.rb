@@ -60,57 +60,9 @@ class SenseCardPresenter
     (total_duration / 60.0).round(1)
   end
 
-  def activity_frequency_progress
-    case period
-    when "today"
-      current_minutes = total_duration / 60.0
-      [(current_minutes / daily_goal_minutes * 100).round, 100].min
-    when "week"
-      unique_days = sense_activities.map(&:occurred_on).uniq.count
-      total_days = 7
-      (unique_days / total_days.to_f * 100).round
-    when "month"
-      unique_days = sense_activities.map(&:occurred_on).uniq.count
-      total_days = days_in_period
-      return 0 if total_days.zero?
-      (unique_days / total_days.to_f * 100).round
-    else
-      0
-    end
-  end
-
-  def activity_frequency_label
-    case period
-    when "today"
-      current_minutes = (total_duration / 60.0).round
-      "#{current_minutes}/#{daily_goal_minutes} min"
-    when "week"
-      unique_days = sense_activities.map(&:occurred_on).uniq.count
-      "#{unique_days}/7 days active"
-    when "month"
-      unique_days = sense_activities.map(&:occurred_on).uniq.count
-      total_days = days_in_period
-      "#{unique_days}/#{total_days} days"
-    else
-      "No data"
-    end
-  end
-
   private
 
   def ratio
     impact_ratio
-  end
-
-  def daily_goal_minutes
-    productive_waking_hours = 10
-    productive_minutes = productive_waking_hours * 60
-    num_senses = [ total_senses, 1 ].max
-    productive_minutes / num_senses
-  end
-
-  def days_in_period
-    return 1 unless start_date && end_date
-    (end_date - start_date).to_i + 1
   end
 end
