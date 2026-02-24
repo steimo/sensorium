@@ -9,7 +9,7 @@
   <div class="flex gap-px h-3">
     <% buckets.each do |bucket| %>
       <% dominant_color = bucket[:sense_values].select { |sv| sv[:value] > 0 }.max_by { |sv| sv[:value] }&.dig(:color) %>
-      <div class="flex-1 rounded-sm"
+      <div class="flex-1"
            style="background-color: <%= dominant_color || 'var(--color-gray-600)' %>; opacity: <%= dominant_color ? '0.75' : '0.15' %>;"></div>
     <% end %>
   </div>
