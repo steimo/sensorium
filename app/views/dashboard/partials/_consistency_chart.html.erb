@@ -17,7 +17,7 @@
     <% buckets.each_with_index do |bucket, i| %>
       <div class="flex-1 min-w-0 text-center truncate">
         <% if is_today %>
-          <%= i % hour_label_interval == 0 ? "#{i}h" : "" %>
+          <%= (i % hour_label_interval == 0 || i == buckets.size - 1) ? "#{i}h" : "" %>
         <% elsif is_month %>
           <%= (i == 0 || (i + 1) % week_label_interval == 0) ? bucket[:label] : "" %>
         <% else %>
