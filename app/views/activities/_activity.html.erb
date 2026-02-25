@@ -1,5 +1,5 @@
 <div id="<%= dom_id activity %>" class="group flex items-start gap-3 p-2 rounded-[var(--border-radius)] hover:bg-[var(--bg-hover-overlay)] transition-colors cursor-pointer">
-  <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: <%= activity.sense&.color.presence || 'var(--color-default)' %>;"></div>
+  <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0 opacity-70" style="background-color: <%= activity.sense&.color.presence || 'var(--color-default)' %>;"></div>
   <div class="flex-1 min-w-0">
     <div class="flex items-center gap-2 text-sm">
       <span class="font-semibold text-[var(--foreground-color)]"><%= activity.extension&.name %></span>

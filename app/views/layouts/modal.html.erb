@@ -4,7 +4,7 @@
     data-controller="modal"
   >
     <!-- Header -->
-    <div class="flex items-center justify-between p-6 border-b border-black/10">
+    <div class="flex items-center justify-between p-6 border-b border-[var(--bg-container-hover)]">
       <%= content_for?(:modal_header) ? yield(:modal_header) : tag.h2("Modal", class: "text-xl font-semibold") %>
 
       <button type="button" class="text-2xl opacity-70 hover:opacity-100 cursor-pointer" data-action="modal#close">
@@ -19,7 +19,7 @@
 
     <!-- Footer -->
     <% if content_for?(:modal_footer) %>
-      <div class="p-6 border-t border-black/10">
+      <div class="p-6 border-t border-[var(--bg-container-hover)]">
         <%= yield :modal_footer %>
       </div>
     <% end %>

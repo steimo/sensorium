@@ -10,22 +10,22 @@
  */
 
 :root {
-    /* Background colors */
-    --bg-main: #131314;
-    --bg-container: #1c1c1d;
-    --bg-container-hover: #252526;
+    /* Background colors — near-black with slight cool (blue) saturation */
+    --bg-main: #121318;
+    --bg-container: #1b1c25;
+    --bg-container-hover: #242530;
     
     /* Foreground/text colors */
     --foreground-color: #b6c2cc;
-    --foreground-color-titles: #ffffff;
-    --half-way-shade: #878787;
+    --foreground-color-titles: #f0f0f2;
+    --half-way-shade: #888898;
     
-    /* Gray scale (mapped from Tailwind classes) */
-    --color-gray-100: #f3f4f6;
-    --color-gray-200: #e5e7eb;
-    --color-gray-400: #9ca3af;
-    --color-gray-500: #6b7280;
-    --color-gray-600: #4b5563;
+    /* Gray scale — slightly blue-saturated neutrals */
+    --color-gray-100: #f2f3f8;
+    --color-gray-200: #e4e6f0;
+    --color-gray-400: #9a9db0;
+    --color-gray-500: #696d82;
+    --color-gray-600: #494d60;
     
     /* Accent colors */
     --color-blue-500: #3b82f6;
@@ -80,4 +80,24 @@ body {
 * {
     scrollbar-width: thin;
     scrollbar-color: var(--bg-container-hover) var(--bg-main);
+}
+
+/* Primary button — high contrast CTA */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: var(--color-blue-500);
+    color: #f0f0f2;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.btn-primary:hover {
+    opacity: 0.88;
 }

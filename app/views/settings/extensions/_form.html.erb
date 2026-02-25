@@ -28,6 +28,6 @@
       </button>
     <% end %>
     <%= f.submit extension.persisted? ? "Save changes" : "Create extension",
-        class: "#{ local_assigns[:full_width_submit] ? 'w-full' : '' } py-2 px-4 rounded-[var(--border-radius)] text-sm font-medium text-[var(--foreground-color)] bg-[var(--bg-container-hover)] hover:opacity-80 border border-[var(--color-gray-600)] cursor-pointer transition-opacity" %>
+        class: "#{ local_assigns[:full_width_submit] ? 'w-full' : '' } btn-primary cursor-pointer" %>
   </div>
 <% end %>

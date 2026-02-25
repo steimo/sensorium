@@ -60,7 +60,7 @@
       <% end %>
     </div>
 
-    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded-[var(--border-radius)] text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50" do %>
+    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "btn-primary w-full" do %>
       + Add
     <% end %>
   </div>

@@ -11,7 +11,7 @@
       <% else %>
         <% @senses.each do |sense| %>
           <div class="flex items-center gap-4 px-4 py-3 bg-[var(--bg-container)] rounded-[var(--border-radius)]">
-            <div class="w-3.5 h-3.5 rounded-full shrink-0"
+            <div class="w-3.5 h-3.5 rounded-full shrink-0 opacity-70"
                  style="background-color: <%= sense.color.presence || 'var(--color-default)' %>"></div>
             <div class="flex-1 min-w-0">
               <p class="font-medium text-[var(--foreground-color-titles)]"><%= sense.name %></p>

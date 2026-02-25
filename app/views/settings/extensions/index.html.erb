@@ -40,7 +40,7 @@
                 <% extension.impacts.each do |impact| %>
                   <% sense_color = impact.sense.color.presence || "var(--color-default)" %>
                   <span class="inline-flex items-center gap-1.5 pl-2.5 pr-1 h-7 rounded-[var(--border-radius)] text-xs bg-[var(--bg-container-hover)]">
-                    <span class="w-2 h-2 rounded-full shrink-0" style="background-color: <%= sense_color %>"></span>
+                    <span class="w-2 h-2 rounded-full shrink-0 opacity-70" style="background-color: <%= sense_color %>"></span>
                     <span class="text-[var(--foreground-color)]"><%= impact.sense.name %></span>
                     <% if impact.primary? %>
                       <span class="text-[10px] text-[var(--half-way-shade)] px-1 leading-none">primary</span>
