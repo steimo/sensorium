@@ -57,19 +57,9 @@ class DashboardService
         ratios[sense.id] = sense_durations[sense.id].to_f / total_duration
       end
     else
-      # Fall back to the proportion of extensions impacting each sense
-      impact_counts = senses.each_with_object({}) { |sense, h| h[sense.id] = sense.extensions.size }
-      total_impacts = impact_counts.values.sum
-
-      if total_impacts > 0
-        senses.each do |sense|
-          ratios[sense.id] = impact_counts[sense.id].to_f / total_impacts
-        end
-      else
-        equal_ratio = 1.0 / [ senses.size, 1 ].max
-        senses.each do |sense|
-          ratios[sense.id] = equal_ratio
-        end
+      equal_ratio = 1.0 / [ senses.size, 1 ].max
+      senses.each do |sense|
+        ratios[sense.id] = equal_ratio
       end
     end
 
