@@ -39,7 +39,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <% extension.impacts.each do |impact| %>
                   <% sense_color = impact.sense.color.presence || "var(--color-default)" %>
-                  <span class="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-[var(--border-radius)] text-xs bg-[var(--bg-container-hover)]">
+                  <span class="inline-flex items-center gap-1.5 pl-2.5 pr-1 h-7 rounded-[var(--border-radius)] text-xs bg-[var(--bg-container-hover)]">
                     <span class="w-2 h-2 rounded-full shrink-0" style="background-color: <%= sense_color %>"></span>
                     <span class="text-[var(--foreground-color)]"><%= impact.sense.name %></span>
                     <% if impact.primary? %>
@@ -66,7 +66,7 @@
                     <%= f.hidden_field :extension_id, value: extension.id %>
                     <%= f.select :sense_id, available_senses.map { |s| [s.name, s.id] },
                                  { prompt: "+ Add" },
-                                 class: "h-7 pl-2 pr-6 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer focus:outline-none" %>
+                                 class: "h-7 pl-2 pr-8 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer focus:outline-none" %>
                     <%= f.submit "Add",
                                  class: "h-7 px-2.5 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer hover:opacity-80 transition-opacity" %>
                   <% end %>
