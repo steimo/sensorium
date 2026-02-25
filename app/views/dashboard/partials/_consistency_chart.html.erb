@@ -4,13 +4,15 @@
 <% is_month = @presenter.period == "month" %>
 <% hour_label_interval = 6 %>
 <% week_label_interval = 7 %>
+<% max_duration = @presenter.max_bucket_duration %>
 
 <div class="px-4 sm:px-0 mb-6">
   <div class="flex gap-px h-3">
     <% buckets.each do |bucket| %>
-      <% dominant_color = bucket[:sense_values].select { |sv| sv[:value] > 0 }.max_by { |sv| sv[:value] }&.dig(:color) %>
+      <% dominant_color = bucket[:sense_durations].select { |sd| sd[:duration] > 0 }.max_by { |sd| sd[:duration] }&.dig(:color) %>
+      <% fill_pct = dominant_color ? (bucket[:duration].to_f / max_duration * 100).round(1) : 0 %>
       <div class="flex-1"
-           style="background-color: <%= dominant_color || 'var(--color-gray-600)' %>; opacity: <%= dominant_color ? '0.75' : '0.15' %>;"></div>
+           style="background: linear-gradient(to top, <%= dominant_color || 'var(--color-gray-600)' %> <%= fill_pct %>%, var(--color-gray-600) <%= fill_pct %>%); opacity: <%= dominant_color ? '0.75' : '0.15' %>;"></div>
     <% end %>
   </div>
   <div class="flex mt-1 text-xs opacity-40">

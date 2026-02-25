@@ -77,12 +77,12 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     presenter = build_presenter(activities: activities, period: "today", start_date: today, end_date: today)
     buckets = presenter.activity_buckets
     assert_equal 24, buckets.size
-    assert_equal 60.0, buckets[9][:total]
-    assert_equal 30.0, buckets[14][:total]
-    assert_equal 0, buckets[0][:total]
+    assert_equal 60.0, buckets[9][:duration]
+    assert_equal 30.0, buckets[14][:duration]
+    assert_equal 0, buckets[0][:duration]
     assert_equal "9", buckets[9][:label]
-    assert_equal 1, buckets[9][:sense_values].size
-    assert_equal 60.0, buckets[9][:sense_values].first[:value]
+    assert_equal 1, buckets[9][:sense_durations].size
+    assert_equal 60.0, buckets[9][:sense_durations].first[:duration]
   end
 
   test "activity_buckets returns 7 daily buckets for week" do
@@ -94,11 +94,11 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     presenter = build_presenter(activities: activities, period: "week", start_date: week_start, end_date: week_start + 6)
     buckets = presenter.activity_buckets
     assert_equal 7, buckets.size
-    assert_equal 60.0, buckets[0][:total]
-    assert_equal 120.0, buckets[2][:total]
-    assert_equal 0, buckets[1][:total]
+    assert_equal 60.0, buckets[0][:duration]
+    assert_equal 120.0, buckets[2][:duration]
+    assert_equal 0, buckets[1][:duration]
     assert_equal week_start.strftime("%a"), buckets[0][:label]
-    assert_equal 1, buckets[0][:sense_values].size
+    assert_equal 1, buckets[0][:sense_durations].size
   end
 
   test "activity_buckets returns daily buckets for month" do
@@ -110,8 +110,8 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     presenter = build_presenter(activities: activities, period: "month", start_date: month_start, end_date: month_end)
     buckets = presenter.activity_buckets
     assert_equal 31, buckets.size
-    assert_equal 30.0, buckets[0][:total]
-    assert_equal 0, buckets[1][:total]
+    assert_equal 30.0, buckets[0][:duration]
+    assert_equal 0, buckets[1][:duration]
     assert_equal "1", buckets[0][:label]
   end
 
@@ -127,9 +127,9 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     ]
     presenter = build_presenter(activities: activities, period: "week", start_date: week_start, end_date: week_start + 6, senses: senses)
     buckets = presenter.activity_buckets
-    assert_equal 90.0, buckets[0][:total]
-    assert_equal 2, buckets[0][:sense_values].size
-    colors = buckets[0][:sense_values].map { |sv| sv[:color] }
+    assert_equal 90.0, buckets[0][:duration]
+    assert_equal 2, buckets[0][:sense_durations].size
+    colors = buckets[0][:sense_durations].map { |sd| sd[:color] }
     assert_includes colors, "#FF0000"
     assert_includes colors, "#00FF00"
   end
@@ -139,20 +139,20 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal [], presenter.activity_buckets
   end
 
-  test "max_bucket_value returns the highest bucket value" do
+  test "max_bucket_duration returns the highest bucket duration" do
     week_start = Date.today.beginning_of_week
     activities = [
       OpenStruct.new(occurred_on: week_start, duration: 3600, sense_id: 1, extension_id: 1),
       OpenStruct.new(occurred_on: week_start + 1, duration: 7200, sense_id: 1, extension_id: 1)
     ]
     presenter = build_presenter(activities: activities, period: "week", start_date: week_start, end_date: week_start + 6)
-    assert_equal 120.0, presenter.max_bucket_value
+    assert_equal 120.0, presenter.max_bucket_duration
   end
 
-  test "max_bucket_value returns 1.0 when all buckets are zero" do
+  test "max_bucket_duration returns 1.0 when all buckets are zero" do
     week_start = Date.today.beginning_of_week
     presenter = build_presenter(activities: [], period: "week", start_date: week_start, end_date: week_start + 6)
-    assert_equal 1.0, presenter.max_bucket_value
+    assert_equal 1.0, presenter.max_bucket_duration
   end
 
   private

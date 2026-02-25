@@ -70,19 +70,19 @@ class DashboardPresenter
     end
   end
 
-  def max_bucket_value
-    values = activity_buckets.map { |b| b[:total] }
-    values.max.to_f > 0 ? values.max.to_f : 1.0
+  def max_bucket_duration
+    durations = activity_buckets.map { |b| b[:duration] }
+    durations.max.to_f > 0 ? durations.max.to_f : 1.0
   end
 
   private
 
   def build_bucket(label:, sense_map:)
-    sense_values = sense_map.map do |sense_id, duration|
+    sense_durations = sense_map.map do |sense_id, duration|
       sense = senses.find { |s| s.id == sense_id }
-      { sense_id: sense_id, color: sense&.color || "#cccccc", value: (duration / 60.0).round(1) }
+      { sense_id: sense_id, color: sense&.color || "#cccccc", duration: (duration / 60.0).round(1) }
     end
-    total = sense_values.sum { |sv| sv[:value] }
-    { label: label, total: total.round(1), sense_values: sense_values }
+    total_duration = sense_durations.sum { |sd| sd[:duration] }
+    { label: label, duration: total_duration.round(1), sense_durations: sense_durations }
   end
 end
