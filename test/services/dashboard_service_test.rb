@@ -33,13 +33,32 @@ class DashboardServiceTest < ActiveSupport::TestCase
     end
   end
 
-  test "calculates equal distribution when no activities" do
-    skip("Fix later")
-    user_no_activities = User.create!(email: "test@example.com", password: "password")
-    sense1 = user_no_activities.senses.create!(name: "Sight", color: "#FF0000")
-    sense2 = user_no_activities.senses.create!(name: "Sound", color: "#00FF00")
+  test "uses impact table to weight ratios when no activities" do
+    user_no_activities = User.create!(email: "noact@example.com", password: "password", name: "No Act")
+    sight  = user_no_activities.senses.create!(name: "Sight",  color: "#FF0000")
+    sound  = user_no_activities.senses.create!(name: "Sound",  color: "#00FF00")
+
+    # Two extensions impact Sight, one impacts Sound
+    ext1 = user_no_activities.extensions.create!(name: "Reading")
+    ext2 = user_no_activities.extensions.create!(name: "Drawing")
+    ext3 = user_no_activities.extensions.create!(name: "Music")
+    ext1.impacts.create!(sense: sight)
+    ext2.impacts.create!(sense: sight)
+    ext3.impacts.create!(sense: sound)
 
     service = DashboardService.new(user_no_activities)
+    ratios = service.impact_ratios
+
+    assert_in_delta 2.0 / 3.0, ratios[sight.id], 0.01
+    assert_in_delta 1.0 / 3.0, ratios[sound.id], 0.01
+  end
+
+  test "falls back to equal distribution when no activities and no impacts" do
+    user_no_impacts = User.create!(email: "noimp@example.com", password: "password", name: "No Imp")
+    sense1 = user_no_impacts.senses.create!(name: "Sight", color: "#FF0000")
+    sense2 = user_no_impacts.senses.create!(name: "Sound", color: "#00FF00")
+
+    service = DashboardService.new(user_no_impacts)
     ratios = service.impact_ratios
 
     assert_in_delta 0.5, ratios[sense1.id], 0.01
