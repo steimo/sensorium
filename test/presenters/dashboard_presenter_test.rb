@@ -68,7 +68,40 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal [ 3, 2, 1 ], recent.map(&:id)
   end
 
-  private
+  test "activity_slots returns duration sums per day for the period" do
+    monday = Date.today.beginning_of_week
+    activities = [
+      OpenStruct.new(occurred_on: monday,     duration: 1800),
+      OpenStruct.new(occurred_on: monday,     duration: 600),
+      OpenStruct.new(occurred_on: monday + 2, duration: 3600)
+    ]
+    presenter = build_presenter(activities: activities, period: "week",
+                                start_date: monday, end_date: monday + 6)
+    slots = presenter.activity_slots
+    assert_equal 7, slots.size
+    assert_equal 2400, slots[0]  # monday: 1800 + 600
+    assert_equal 0,    slots[1]  # tuesday: no activity
+    assert_equal 3600, slots[2]  # wednesday: 3600
+    assert_equal 0,    slots[3]  # thursday: no activity
+  end
+
+  test "max_slot_duration returns the largest duration slot" do
+    today = Date.today
+    activities = [
+      OpenStruct.new(occurred_on: today, duration: 900),
+      OpenStruct.new(occurred_on: today, duration: 300)
+    ]
+    presenter = build_presenter(activities: activities, period: "today",
+                                start_date: today, end_date: today)
+    assert_equal 1200, presenter.max_slot_duration
+  end
+
+  test "max_slot_duration returns at least 1 when there are no activities" do
+    today = Date.today
+    presenter = build_presenter(activities: [], period: "today",
+                                start_date: today, end_date: today)
+    assert_equal 1, presenter.max_slot_duration
+  end
 
   def build_presenter(activities:, period:, start_date:, end_date:, senses: [])
     DashboardPresenter.new(

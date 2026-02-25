@@ -3,6 +3,7 @@
     <h2 class="font-bold text-[var(--foreground-color-titles)]">Recent activities</h2>
     <%= link_to "View all →", activities_path, class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" if defined?(activities_path) %>
   </div>
+  <%= render "dashboard/partials/consistency_graph" %>
   <% if @presenter.recent_activities.any? %>
     <div class="space-y-2">
       <% @presenter.recent_activities.each do |activity| %>

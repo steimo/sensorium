@@ -43,4 +43,15 @@ class DashboardPresenter
   def recent_activities
     @recent_activities ||= activities.sort_by { |a| [ a.occurred_on, a.id ] }.reverse.take(5)
   end
+
+  def activity_slots
+    @activity_slots ||= begin
+      grouped = activities.group_by(&:occurred_on)
+      (start_date..end_date).map { |date| (grouped[date] || []).sum(&:duration) }
+    end
+  end
+
+  def max_slot_duration
+    @max_slot_duration ||= [ activity_slots.max || 0, 1 ].max
+  end
 end
