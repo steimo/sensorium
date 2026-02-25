@@ -1,7 +1,5 @@
 Rails.application.routes.draw do
-  resources :senses
   resources :activities
-  resources :extensions
   devise_for :users
 
   namespace :settings do
