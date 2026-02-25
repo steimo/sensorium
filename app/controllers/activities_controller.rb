@@ -103,13 +103,11 @@ class ActivitiesController < ApplicationController
 
     redirect_to(dashboard_path) and return unless extension && sense
 
-    activity = current_user.activities.find_or_initialize_by(
-      extension: extension, sense: sense, occurred_on: Date.today
+    current_user.activities.create!(
+      extension: extension, sense: sense,
+      duration: params[:duration].to_i, occurred_on: Date.today
     )
-    activity.duration = activity.duration.to_i + params[:duration].to_i
-    activity.save!
-
-    flash[:notice] = activity.previously_new_record? ? "Added time!" : "Total today: #{activity.duration}m"
+    flash[:notice] = "Added time!"
 
     respond_to do |format|
       format.turbo_stream
