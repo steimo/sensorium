@@ -1,10 +1,6 @@
 <%= form_with model: [:settings, sense] do |f| %>
-  <% if sense.errors.any? %>
-    <div class="mb-3 text-[var(--color-error)] text-xs">
-      <% sense.errors.each do |error| %>
-        <p><%= error.full_message %></p>
-      <% end %>
-    </div>
+  <% if sense.errors[:base].any? %>
+    <p class="mb-3 text-xs text-[var(--color-error)]"><%= sense.errors[:base].first %></p>
   <% end %>
 
   <div class="mb-3">
@@ -12,6 +8,9 @@
     <%= f.text_field :name,
         class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--bg-container-hover)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-600)]",
         placeholder: "e.g. Sight" %>
+    <% if sense.errors[:name].any? %>
+      <p class="mt-1 text-xs text-[var(--color-error)]"><%= sense.errors[:name].first %></p>
+    <% end %>
   </div>
 
   <div class="mb-3">
