@@ -1,16 +1,22 @@
-<% buckets = @presenter.activity_buckets %>
+<% buckets = @presenter.duration_buckets %>
 <% return if buckets.empty? %>
+<% max_val = @presenter.max_bucket_value %>
+<% total = @presenter.total_duration %>
 <% is_today = @presenter.period == "today" %>
 <% is_month = @presenter.period == "month" %>
 <% hour_label_interval = 6 %>
 <% week_label_interval = 7 %>
 
 <div class="px-4 sm:px-0 mb-6">
-  <div class="flex gap-px h-3">
+  <% if total > 0 %>
+    <div class="text-sm opacity-60 mb-2"><%= format_duration(total) %> tracked</div>
+  <% end %>
+  <div class="flex gap-px items-end h-12">
     <% buckets.each do |bucket| %>
+      <% height_pct = max_val > 0 ? (bucket[:total] / max_val * 100).round : 0 %>
       <% dominant_color = bucket[:sense_values].select { |sv| sv[:value] > 0 }.max_by { |sv| sv[:value] }&.dig(:color) %>
-      <div class="flex-1"
-           style="background-color: <%= dominant_color || 'var(--color-gray-600)' %>; opacity: <%= dominant_color ? '0.75' : '0.15' %>;"></div>
+      <div class="flex-1 min-h-px"
+           style="height: <%= height_pct %>%; background-color: <%= dominant_color || 'var(--color-gray-600)' %>; opacity: <%= dominant_color ? '0.75' : '0.15' %>;"></div>
     <% end %>
   </div>
   <div class="flex mt-1 text-xs opacity-40">

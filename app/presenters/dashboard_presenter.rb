@@ -44,7 +44,11 @@ class DashboardPresenter
     @recent_activities ||= activities.sort_by { |a| [ a.occurred_on, a.id ] }.reverse.take(5)
   end
 
-  def activity_buckets
+  def total_duration
+    activities.sum(&:duration)
+  end
+
+  def duration_buckets
     case period
     when "today"
       sense_map_per_slot = Array.new(24) { Hash.new(0) }
@@ -71,7 +75,7 @@ class DashboardPresenter
   end
 
   def max_bucket_value
-    values = activity_buckets.map { |b| b[:total] }
+    values = duration_buckets.map { |b| b[:total] }
     values.max.to_f > 0 ? values.max.to_f : 1.0
   end
 
