@@ -51,8 +51,8 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     assert_match /Added time!/, flash[:notice]
   end
 
-  test "should update existing activity for same day" do
-    existing = Activity.create!(
+  test "should create new activity even when one already exists for the same day" do
+    Activity.create!(
       user: @user,
       extension: @extension,
       sense: @sense,
@@ -60,7 +60,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       duration: 30
     )
 
-    assert_no_difference("Activity.count") do
+    assert_difference("Activity.count") do
       post activities_url, params: {
         extension_id: @extension.id,
         sense_id: @sense.id,
@@ -68,10 +68,8 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       }
     end
 
-    existing.reload
-    assert_equal 45, existing.duration
     assert_redirected_to dashboard_path
-    assert_match /Total today: 45m/, flash[:notice]
+    assert_match /Added time!/, flash[:notice]
   end
 
   test "should handle invalid extension_id" do

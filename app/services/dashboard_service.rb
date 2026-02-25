@@ -30,7 +30,7 @@ class DashboardService
   end
 
   def extensions
-    @extensions ||= user.extensions.includes(:impacts)
+    @extensions ||= user.extensions.includes(:impacts, primary_impact: :sense)
   end
 
   private

@@ -39,17 +39,21 @@ class ActivitiesController < ApplicationController
 
   # POST /activities or /activities.json
   def create
-    @activity = current_user.activities.new(activity_params)
-
-    if @activity.save
-      flash[:notice] = "Activity added successfully!"
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to dashboard_path }
-      end
+    if params[:extension_id].present? && params[:activity].blank?
+      quick_add_activity
     else
-      @extensions = extensions_for_sense(@activity.sense_id)
-      render :new, status: :unprocessable_entity, layout: "modal"
+      @activity = current_user.activities.new(activity_params)
+
+      if @activity.save
+        flash[:notice] = "Activity added successfully!"
+        respond_to do |format|
+          format.turbo_stream
+          format.html { redirect_to dashboard_path }
+        end
+      else
+        @extensions = extensions_for_sense(@activity.sense_id)
+        render :new, status: :unprocessable_entity, layout: "modal"
+      end
     end
   end
 
@@ -91,6 +95,24 @@ class ActivitiesController < ApplicationController
       permitted[:duration] = (permitted[:duration].to_f * 60).round
     end
     permitted.except(:duration_unit)
+  end
+
+  def quick_add_activity
+    extension = current_user.extensions.find_by(id: params[:extension_id])
+    sense = current_user.senses.find_by(id: params[:sense_id])
+
+    redirect_to(dashboard_path) and return unless extension && sense
+
+    current_user.activities.create!(
+      extension: extension, sense: sense,
+      duration: params[:duration].to_i, occurred_on: Date.today
+    )
+    flash[:notice] = "Added time!"
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to dashboard_path }
+    end
   end
 
   def extensions_for_sense(sense_id)
