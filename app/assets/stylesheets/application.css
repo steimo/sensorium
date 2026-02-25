@@ -39,6 +39,9 @@
     /* Default/fallback colors */
     --color-default: #cccccc;
     
+    /* Border radius */
+    --border-radius: 0.375rem;
+
     /* Overlay colors */
     --bg-hover-overlay: rgba(0, 0, 0, 0.1);
     

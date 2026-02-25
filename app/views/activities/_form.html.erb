@@ -1,6 +1,6 @@
 <%= form_with(model: activity) do |form| %>
   <% if activity.errors.any? %>
-    <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
+    <div class="mb-4 p-3 bg-red-100 text-red-700 rounded-[var(--border-radius)]">
       <h3 class="font-semibold"><%= pluralize(activity.errors.count, "error") %> prohibited this activity from being
         saved:</h3>
       <ul class="list-disc list-inside mt-2">
@@ -18,7 +18,7 @@
     <%= form.select :extension_id,
                     extensions.map { |e| [e.name, e.id] },
                     { prompt: "Select an extension..." },
-                    class: "w-full px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                    class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
   </div>
 
   <div class="mb-4" data-controller="duration">
@@ -30,12 +30,12 @@
                             step: 5,
                             value: activity.persisted? ? activity.duration : 30,
                             data: { duration_target: "input" },
-                            class: "flex-1 px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
+                            class: "flex-1 px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
       <%= form.select :duration_unit,
                       [["min", "minutes"], ["hours", "hours"]],
                       {},
                       data: { duration_target: "unit", action: "change->duration#switchUnit" },
-                      class: "px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                      class: "px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
     </div>
   </div>
 
@@ -43,21 +43,21 @@
     <%= form.label :occurred_on, "Date", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
     <%= form.date_field :occurred_on,
                         value: activity.persisted? ? activity.occurred_on : Date.today,
-                        class: "w-full px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
   </div>
 
   <div class="mb-4">
     <%= form.label :notes, "Notes (optional)", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
     <%= form.text_area :notes,
                        rows: 3,
-                       class: "w-full px-3 py-2 rounded border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
+                       class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
   </div>
 
   <div class="flex gap-3 justify-end">
     <%= button_tag "cancel", type: 'button',
                    data: { action: 'modal#close' },
-                   class: "py-2 px-4 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors cursor-pointer text-[var(--foreground-color)]" %>
+                   class: "py-2 px-4 rounded-[var(--border-radius)] text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors cursor-pointer text-[var(--foreground-color)]" %>
     <%= form.submit activity.persisted? ? "update activity" : "add activity",
-                    class: "py-2 px-4 rounded text-sm font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50 cursor-pointer" %>
+                    class: "py-2 px-4 rounded-[var(--border-radius)] text-sm font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50 cursor-pointer" %>
   </div>
 <% end %>

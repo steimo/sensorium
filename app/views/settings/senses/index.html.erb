@@ -10,7 +10,7 @@
         <p class="text-[var(--half-way-shade)] text-sm">No senses yet.</p>
       <% else %>
         <% @senses.each do |sense| %>
-          <div class="flex items-center gap-4 px-4 py-3 bg-[var(--bg-container)] rounded-lg">
+          <div class="flex items-center gap-4 px-4 py-3 bg-[var(--bg-container)] rounded-[var(--border-radius)]">
             <div class="w-3.5 h-3.5 rounded-full shrink-0"
                  style="background-color: <%= sense.color.presence || 'var(--color-default)' %>"></div>
             <div class="flex-1 min-w-0">
@@ -36,7 +36,7 @@
     </div>
 
     <!-- New sense form -->
-    <div class="bg-[var(--bg-container)] rounded-lg p-4 h-fit">
+    <div class="bg-[var(--bg-container)] rounded-[var(--border-radius)] p-4 h-fit">
       <h2 class="text-sm font-semibold text-[var(--foreground-color-titles)] mb-4">New Sense</h2>
       <%= render "settings/senses/form", sense: @sense, full_width_submit: true %>
     </div>

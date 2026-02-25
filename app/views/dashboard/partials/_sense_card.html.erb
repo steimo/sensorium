@@ -50,7 +50,7 @@
             <% extension = card.extensions.find { |e| e.id == ext_id } %>
             <% next unless extension %>
             <% activity = card.sense_activities.select { |a| a.extension_id == ext_id }.max_by(&:occurred_on) %>
-            <%= link_to edit_activity_path(activity), data: { turbo_frame: "modal" }, class: "group flex items-center justify-between w-full text-left px-2 py-1 rounded text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors" do %>
+            <%= link_to edit_activity_path(activity), data: { turbo_frame: "modal" }, class: "group flex items-center justify-between w-full text-left px-2 py-1 rounded-[var(--border-radius)] text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors" do %>
               <span><%= extension.name %> (<%= format_duration(duration) %>)</span>
             <% end %>
           <% end %>
@@ -60,7 +60,7 @@
       <% end %>
     </div>
 
-    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50" do %>
+    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded-[var(--border-radius)] text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] border-opacity-50" do %>
       + Add
     <% end %>
   </div>
