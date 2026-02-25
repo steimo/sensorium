@@ -7,8 +7,8 @@
       <%= link_to "Sensorium", dashboard_path, class: "inline-block no-underline #{active_nav_classes(request.path == dashboard_path || request.path == authenticated_root_path)}" %>
     </h1>
     <div class="flex items-center gap-4">
-      <%= link_to "settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?("/settings"))}" %>
-      <%= link_to "sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
+      <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?("/settings"))}" %>
+      <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
     </div>
   </div>
 </header>

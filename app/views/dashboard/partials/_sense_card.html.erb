@@ -44,7 +44,7 @@
 
     <div class="flex-1 overflow-y-auto mb-3">
       <% if card.top_extensions.any? %>
-        <div class="text-xs font-semibold mb-2 opacity-75">Top Activities:</div>
+        <div class="text-xs font-semibold mb-2 opacity-75">Top activities:</div>
         <div class="space-y-1">
           <% card.top_extensions.each do |ext_id, duration| %>
             <% extension = card.extensions.find { |e| e.id == ext_id } %>

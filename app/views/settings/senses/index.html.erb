@@ -20,10 +20,10 @@
               <% end %>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-              <%= link_to "edit", edit_settings_sense_path(sense),
+              <%= link_to "Edit", edit_settings_sense_path(sense),
                           data: { turbo_frame: "modal" },
                           class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
-              <%= link_to "delete", settings_sense_path(sense),
+              <%= link_to "Delete", settings_sense_path(sense),
                           data: {
                             turbo_method: :delete,
                             turbo_confirm: "Delete #{sense.name}? This will also remove related activities and impacts."
@@ -37,7 +37,7 @@
 
     <!-- New sense form -->
     <div class="bg-[var(--bg-container)] rounded-[var(--border-radius)] p-4 h-fit">
-      <h2 class="text-sm font-semibold text-[var(--foreground-color-titles)] mb-4">New Sense</h2>
+      <h2 class="text-sm font-semibold text-[var(--foreground-color-titles)] mb-4">New sense</h2>
       <%= render "settings/senses/form", sense: @sense, full_width_submit: true %>
     </div>
 
