@@ -7,8 +7,8 @@
                     extensions.map { |e| [e.name, e.id] },
                     { prompt: "Select an extension..." },
                     class: "w-full pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
-    <% if activity.errors[:extension_id].any? %>
-      <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:extension_id].first %></p>
+    <% if activity.errors[:extension].any? %>
+      <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:extension].first %></p>
     <% end %>
   </div>
 
