@@ -1,0 +1,14 @@
+<% segments = @presenter.timeline_segments %>
+<% if segments.any? %>
+  <div class="mt-4 p-2">
+    <h2 class="font-bold text-[var(--foreground-color-titles)] mb-3">Consistency</h2>
+    <div class="flex w-full gap-px">
+      <% segments.each_with_index do |segment, i| %>
+        <div class="flex flex-col flex-1 items-center gap-0.5" title="<%= segment[:label] %>">
+          <div class="w-full h-5 <%= segment[:active] ? 'bg-[var(--half-way-shade)]' : 'bg-[var(--bg-container-hover)]' %>"></div>
+          <span class="text-[0.55rem] text-[var(--half-way-shade)] <%= (i % @presenter.timeline_label_step).zero? ? '' : 'invisible' %>"><%= segment[:label] %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -43,4 +43,35 @@ class DashboardPresenter
   def recent_activities
     @recent_activities ||= activities.sort_by { |a| [ a.occurred_on, a.id ] }.reverse.take(5)
   end
+
+  def timeline_segments
+    case period
+    when "today"
+      # Activities only have date precision; fill segments proportional to total tracked duration
+      total_secs = activities.sum(&:duration).to_i
+      active_count = [ (total_secs.to_f / 3600).ceil, 24 ].min
+      (0..23).map { |h| { label: format("%02d", h), active: h < active_count } }
+    when "week"
+      active_dates = activities.map(&:occurred_on).to_set
+      day_names = %w[Mon Tue Wed Thu Fri Sat Sun]
+      (0..6).map do |i|
+        date = start_date + i
+        wday = date.wday == 0 ? 6 : date.wday - 1
+        { label: day_names[wday], active: active_dates.include?(date) }
+      end
+    when "month"
+      active_dates = activities.map(&:occurred_on).to_set
+      (start_date..end_date).map { |date| { label: date.day.to_s, active: active_dates.include?(date) } }
+    else
+      []
+    end
+  end
+
+  def timeline_label_step
+    case period
+    when "today"  then 6  # labels at 00, 06, 12, 18 across 24 segments
+    when "month"  then 7  # labels at 1, 8, 15, 22 across 28–31 segments
+    else               1  # all labels visible (7 segments for week)
+    end
+  end
 end
