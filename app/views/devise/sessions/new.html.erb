@@ -4,7 +4,7 @@
 
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <% if flash[:alert] %>
-        <div class="mb-4 p-3 rounded text-sm" style="color: var(--color-error);">
+        <div class="mb-4 p-3 rounded-[var(--border-radius)] text-sm" style="color: var(--color-error);">
           <%= flash[:alert] %>
         </div>
       <% end %>
@@ -12,18 +12,18 @@
       <div class="mb-4">
         <%= f.label :email, class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
         <%= f.email_field :email, autofocus: true, autocomplete: "email",
-            class: "w-full px-3 py-2 rounded border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
+            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
       </div>
 
       <div class="mb-4">
         <%= f.label :password, class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
         <%= f.password_field :password, autocomplete: "current-password",
-            class: "w-full px-3 py-2 rounded border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
+            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
       </div>
 
       <% if devise_mapping.rememberable? %>
         <div class="mb-6 flex items-center gap-2">
-          <%= f.check_box :remember_me, class: "rounded border-[var(--color-gray-600)] bg-[var(--bg-container)] cursor-pointer" %>
+          <%= f.check_box :remember_me, class: "rounded-[var(--border-radius)] border-[var(--color-gray-600)] bg-[var(--bg-container)] cursor-pointer" %>
           <%= f.label :remember_me, class: "text-sm text-[var(--foreground-color)] cursor-pointer" %>
         </div>
       <% end %>

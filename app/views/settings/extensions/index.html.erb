@@ -10,7 +10,7 @@
         <p class="text-[var(--half-way-shade)] text-sm">No extensions yet.</p>
       <% else %>
         <% @extensions.each do |extension| %>
-          <div class="bg-[var(--bg-container)] rounded-lg">
+          <div class="bg-[var(--bg-container)] rounded-[var(--border-radius)]">
 
             <!-- Card header -->
             <div class="flex items-start justify-between gap-3 px-4 py-3">
@@ -21,10 +21,10 @@
                 <% end %>
               </div>
               <div class="flex items-center gap-3 shrink-0 mt-0.5">
-                <%= link_to "edit", edit_settings_extension_path(extension),
-                    data: { turbo_frame: "modal" },
-                    class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
-                <%= link_to "delete", settings_extension_path(extension),
+                <%= link_to "Edit", edit_settings_extension_path(extension),
+                            data: { turbo_frame: "modal" },
+                            class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
+                <%= link_to "Delete", settings_extension_path(extension),
                             data: {
                               turbo_method: :delete,
                               turbo_confirm: "Delete #{extension.name}? This will also remove related activities."
@@ -39,7 +39,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <% extension.impacts.each do |impact| %>
                   <% sense_color = impact.sense.color.presence || "var(--color-default)" %>
-                  <span class="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-full text-xs bg-[var(--bg-container-hover)]">
+                  <span class="inline-flex items-center gap-1.5 pl-2.5 pr-1 h-7 rounded-[var(--border-radius)] text-xs bg-[var(--bg-container-hover)]">
                     <span class="w-2 h-2 rounded-full shrink-0" style="background-color: <%= sense_color %>"></span>
                     <span class="text-[var(--foreground-color)]"><%= impact.sense.name %></span>
                     <% if impact.primary? %>
@@ -65,10 +65,10 @@
                   <%= form_with url: settings_impacts_path, scope: :impact, class: "inline-flex items-center gap-1.5" do |f| %>
                     <%= f.hidden_field :extension_id, value: extension.id %>
                     <%= f.select :sense_id, available_senses.map { |s| [s.name, s.id] },
-                                 { prompt: "+ add" },
-                                 class: "h-7 pl-2 pr-1 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-full border-0 cursor-pointer focus:outline-none" %>
+                                 { prompt: "+ Add" },
+                                 class: "h-7 pl-2 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer focus:outline-none" %>
                     <%= f.submit "Add",
-                                 class: "h-7 px-2.5 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-full border border-[var(--color-gray-600)] cursor-pointer hover:opacity-80 transition-opacity" %>
+                                 class: "h-7 px-2.5 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer hover:opacity-80 transition-opacity" %>
                   <% end %>
                 <% end %>
               </div>
@@ -80,8 +80,8 @@
     </div>
 
     <!-- New extension form -->
-    <div class="bg-[var(--bg-container)] rounded-lg p-4 h-fit">
-      <h2 class="text-sm font-semibold text-[var(--foreground-color-titles)] mb-4">New Extension</h2>
+    <div class="bg-[var(--bg-container)] rounded-[var(--border-radius)] p-4 h-fit">
+      <h2 class="text-sm font-semibold text-[var(--foreground-color-titles)] mb-4">New extension</h2>
       <%= render "settings/extensions/form", extension: @extension, full_width_submit: true %>
     </div>
 

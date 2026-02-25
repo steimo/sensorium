@@ -1,7 +1,7 @@
 <div class="mt-4 p-4 max-h-100 overflow-y-auto">
   <div class="flex justify-between items-center mb-3">
-    <h2 class="font-bold text-[var(--foreground-color)]">Recent Activities</h2>
-    <%= link_to "View All →", activities_path, class: "text-[var(--color-blue-500)] text-sm hover:opacity-80 transition-opacity" if defined?(activities_path) %>
+    <h2 class="font-bold text-[var(--foreground-color-titles)]">Recent activities</h2>
+    <%= link_to "View all →", activities_path, class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" if defined?(activities_path) %>
   </div>
   <% if @presenter.recent_activities.any? %>
     <div class="space-y-2">
