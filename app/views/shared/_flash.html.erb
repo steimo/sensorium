@@ -1,3 +1,16 @@
 <% flash.each do |type, message| %>
-  <div class="flash <%= type %>"><%= message %></div>
+  <div
+    class="flash flash-<%= type %>"
+    role="alert"
+    data-controller="flash"
+    data-flash-auto-dismiss-value="4000">
+    <span class="flash-message"><%= message %></span>
+    <button
+      type="button"
+      class="flash-dismiss"
+      aria-label="Dismiss"
+      data-action="flash#dismiss">
+      &times;
+    </button>
+  </div>
 <% end %>

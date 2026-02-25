@@ -15,7 +15,9 @@
     </nav>
   </div>
 </header>
-
+<div class="flash-container" aria-live="polite">
+  <%= render "shared/flash" %>
+</div>
 <main role="main">
   <%= yield %>
 </main>

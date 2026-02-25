@@ -5,6 +5,9 @@
 <body>
 <%= render "layouts/header" %>
 <%= turbo_frame_tag "modal" %>
+<div class="flash-container" aria-live="polite">
+  <%= render "shared/flash" %>
+</div>
 <main class="pt-12" role="main">
   <%= yield %>
 </main>
