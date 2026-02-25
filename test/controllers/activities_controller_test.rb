@@ -19,6 +19,25 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "should show only extensions impacting the given sense" do
+    get new_activity_url(sense_id: @sense.id)
+    assert_response :success
+    assert_select "option", text: @extension.name
+  end
+
+  test "should not show extensions that do not impact the given sense" do
+    other_sense = senses(:sense2)
+    get new_activity_url(sense_id: other_sense.id)
+    assert_response :success
+    assert_select "option", text: @extension.name, count: 0
+  end
+
+  test "should show sense-filtered extensions when editing activity" do
+    get edit_activity_url(@activity)
+    assert_response :success
+    assert_select "option", text: @extension.name
+  end
+
   test "should create new activity" do
     assert_difference("Activity.count") do
       post activities_url, params: {

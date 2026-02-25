@@ -27,13 +27,13 @@ class ActivitiesController < ApplicationController
       @sense = current_user.senses.find(params[:sense_id])
     end
 
-    @extensions = current_user.extensions
+    @extensions = extensions_for_sense(@activity.sense_id)
     render layout: 'modal'
   end
 
   # GET /activities/1/edit
   def edit
-    @extensions = current_user.extensions
+    @extensions = extensions_for_sense(@activity.sense_id)
     render layout: 'modal'
   end
 
@@ -47,7 +47,7 @@ class ActivitiesController < ApplicationController
         format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
       end
     else
-      @extensions = current_user.extensions
+      @extensions = extensions_for_sense(@activity.sense_id)
       render :new, status: :unprocessable_entity, layout: "modal"
     end
   end
@@ -60,7 +60,7 @@ class ActivitiesController < ApplicationController
         format.html { redirect_to dashboard_path, notice: "Activity updated successfully!" }
       end
     else
-      @extensions = current_user.extensions
+      @extensions = extensions_for_sense(@activity.sense_id)
       render :edit, status: :unprocessable_entity, layout: "modal"
     end
   end
@@ -89,5 +89,13 @@ class ActivitiesController < ApplicationController
       permitted[:duration] = (permitted[:duration].to_f * 60).round
     end
     permitted.except(:duration_unit)
+  end
+
+  def extensions_for_sense(sense_id)
+    if sense_id.present?
+      current_user.extensions.joins(:impacts).where(impacts: { sense_id: sense_id })
+    else
+      current_user.extensions
+    end
   end
 end
