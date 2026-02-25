@@ -7,7 +7,7 @@ class ActivitiesController < ApplicationController
     @current_page = (params[:page] || 1).to_i
     @current_page = 1 if @current_page < 1
     @activities = current_user.activities
-                               .order(occurred_on: :desc)
+                               .order(occurred_on: :desc, id: :desc)
                                .offset((@current_page - 1) * per_page)
                                .limit(per_page)
     @total_pages = (current_user.activities.count / per_page.to_f).ceil

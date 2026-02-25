@@ -56,6 +56,18 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert recent.size <= 5
   end
 
+  test "recent_activities orders by occurred_on then id descending for consistent tiebreaking" do
+    today = Date.today
+    activities = [
+      OpenStruct.new(occurred_on: today, id: 1, duration: 30),
+      OpenStruct.new(occurred_on: today, id: 3, duration: 0),
+      OpenStruct.new(occurred_on: today, id: 2, duration: 60)
+    ]
+    presenter = build_presenter(activities: activities, period: "today", start_date: today, end_date: today)
+    recent = presenter.recent_activities
+    assert_equal [ 3, 2, 1 ], recent.map(&:id)
+  end
+
   test "activity_buckets returns 24 hourly buckets for today" do
     today = Date.today
     activities = [

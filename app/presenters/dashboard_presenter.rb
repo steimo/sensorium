@@ -41,7 +41,7 @@ class DashboardPresenter
   end
 
   def recent_activities
-    @recent_activities ||= activities.sort_by(&:occurred_on).reverse.take(5)
+    @recent_activities ||= activities.sort_by { |a| [ a.occurred_on, a.id ] }.reverse.take(5)
   end
 
   def activity_buckets
