@@ -98,34 +98,18 @@ class ActivitiesController < ApplicationController
   end
 
   def quick_add_activity
-    extension_id = params[:extension_id].to_i
-    sense_id = params[:sense_id].to_i
-    duration = params[:duration].to_i
+    extension = current_user.extensions.find_by(id: params[:extension_id])
+    sense = current_user.senses.find_by(id: params[:sense_id])
 
-    extension = current_user.extensions.find_by(id: extension_id)
-    sense = current_user.senses.find_by(id: sense_id)
+    redirect_to(dashboard_path) and return unless extension && sense
 
-    unless extension && sense
-      redirect_to dashboard_path
-      return
-    end
+    activity = current_user.activities.find_or_initialize_by(
+      extension: extension, sense: sense, occurred_on: Date.today
+    )
+    activity.duration = activity.duration.to_i + params[:duration].to_i
+    activity.save!
 
-    today = Date.today
-    existing = current_user.activities.find_by(extension_id: extension_id, sense_id: sense_id, occurred_on: today)
-
-    if existing
-      new_duration = existing.duration + duration
-      existing.update!(duration: new_duration)
-      flash[:notice] = "Total today: #{new_duration}m"
-    else
-      current_user.activities.create!(
-        extension: extension,
-        sense: sense,
-        duration: duration,
-        occurred_on: today
-      )
-      flash[:notice] = "Added time!"
-    end
+    flash[:notice] = activity.previously_new_record? ? "Added time!" : "Total today: #{activity.duration}m"
 
     respond_to do |format|
       format.turbo_stream
