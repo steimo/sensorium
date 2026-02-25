@@ -1,14 +1,6 @@
 <%= form_with(model: extension) do |form| %>
-  <% if extension.errors.any? %>
-    <div style="color: var(--color-error);">
-      <h2><%= pluralize(extension.errors.count, "error") %> prohibited this extension from being saved:</h2>
-
-      <ul>
-        <% extension.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
+  <% extension.errors.each do |error| %>
+    <p class="mb-1 text-xs text-[var(--color-error)]"><%= error.full_message %></p>
   <% end %>
 
   <div>

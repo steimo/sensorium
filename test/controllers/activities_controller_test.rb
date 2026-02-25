@@ -92,13 +92,27 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
 
   test "should handle validation errors" do
     post activities_url, params: {
-      extension_id: @extension.id,
-      sense_id: @sense.id,
-      duration: 90000
+      activity: {
+        extension_id: @extension.id,
+        sense_id: @sense.id,
+        duration: 90000
+      }
     }
 
-    assert_redirected_to dashboard_path
-    assert flash[:alert].present?
+    assert_response :unprocessable_entity
+  end
+
+  test "should show extension error when no extension selected" do
+    post activities_url, params: {
+      activity: {
+        sense_id: @sense.id,
+        duration: 30,
+        occurred_on: Date.today
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_select "p", text: /must exist/
   end
 
   test "should show activity" do

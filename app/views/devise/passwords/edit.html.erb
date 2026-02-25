@@ -3,16 +3,6 @@
     <h2 class="text-2xl font-bold text-[var(--foreground-color-titles)] mb-8 text-center">Reset your password</h2>
 
     <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
-      <% if resource.errors.any? %>
-        <div class="mb-4 p-3 rounded-[var(--border-radius)] text-sm" style="color: var(--color-error);">
-          <ul class="list-disc list-inside space-y-1">
-            <% resource.errors.full_messages.each do |msg| %>
-              <li><%= msg %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-
       <%= f.hidden_field :reset_password_token %>
 
       <div class="mb-4">
@@ -22,12 +12,18 @@
         <% end %>
         <%= f.password_field :password, autofocus: true, autocomplete: "new-password",
             class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
+        <% if resource.errors[:password].any? %>
+          <p class="mt-1 text-xs text-[var(--color-error)]"><%= resource.errors[:password].first %></p>
+        <% end %>
       </div>
 
       <div class="mb-6">
         <%= f.label :password_confirmation, "Confirm new password", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password",
             class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
+        <% if resource.errors[:password_confirmation].any? %>
+          <p class="mt-1 text-xs text-[var(--color-error)]"><%= resource.errors[:password_confirmation].first %></p>
+        <% end %>
       </div>
 
       <div class="flex justify-end">

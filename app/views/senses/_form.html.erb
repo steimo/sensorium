@@ -1,14 +1,6 @@
 <%= form_with(model: sense) do |form| %>
-  <% if sense.errors.any? %>
-    <div style="color: var(--color-error);">
-      <h2><%= pluralize(sense.errors.count, "error") %> prohibited this sense from being saved:</h2>
-
-      <ul>
-        <% sense.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
+  <% sense.errors.each do |error| %>
+    <p class="mb-1 text-xs text-[var(--color-error)]"><%= error.full_message %></p>
   <% end %>
 
   <div>
