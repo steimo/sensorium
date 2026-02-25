@@ -18,13 +18,13 @@
       <%= form.number_field :duration,
                             min: 0,
                             max: 1440,
-                            step: 5,
-                            value: activity.persisted? ? activity.duration : 30,
+                            step: 1,
+                            value: activity.persisted? ? activity.duration_display_value : 30,
                             data: { duration_target: "input" },
                             class: "flex-1 px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
       <%= form.select :duration_unit,
-                      [["min", "minutes"], ["hours", "hours"]],
-                      {},
+                      [["sec", "seconds"], ["min", "minutes"], ["hr", "hours"]],
+                      { selected: activity.persisted? ? activity.duration_display_unit : "minutes" },
                       data: { duration_target: "unit", action: "change->duration#switchUnit" },
                       class: "pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
     </div>

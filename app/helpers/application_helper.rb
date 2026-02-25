@@ -7,19 +7,18 @@ module ApplicationHelper
     end
   end
 
-  def format_duration(minutes)
-    minutes = minutes.to_i
-    return "0 min" if minutes <= 0
+  def format_duration(seconds)
+    seconds = seconds.to_i
+    return "0 sec" if seconds <= 0
 
-    hours = minutes / 60
-    mins  = minutes % 60
+    hours = seconds / 3600
+    mins  = (seconds % 3600) / 60
+    secs  = seconds % 60
 
-    if hours > 0 && mins > 0
-      "#{hours} hr #{mins} min"
-    elsif hours > 0
-      "#{hours} hr"
-    else
-      "#{mins} min"
-    end
+    parts = []
+    parts << "#{hours} hr"  if hours > 0
+    parts << "#{mins} min"  if mins > 0
+    parts << "#{secs} sec"  if secs > 0
+    parts.join(" ")
   end
 end

@@ -57,7 +57,7 @@ class SenseCardPresenter
   end
 
   def duration_hours
-    (total_duration / 60.0).round(1)
+    (total_duration / 3600.0).round(1)
   end
 
   private

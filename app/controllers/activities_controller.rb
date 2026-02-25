@@ -91,9 +91,11 @@ class ActivitiesController < ApplicationController
   # Only allow a list of trusted parameters through.
   def activity_params
     permitted = params.require(:activity).permit(:duration, :duration_unit, :occurred_on, :extension_id, :sense_id, :notes)
-    if permitted[:duration_unit] == "hours"
-      permitted[:duration] = (permitted[:duration].to_f * 60).round
-    end
+    permitted[:duration] = case permitted[:duration_unit]
+                           when "hours"   then (permitted[:duration].to_f * 3600).round
+                           when "minutes" then (permitted[:duration].to_f * 60).round
+                           else                permitted[:duration].to_i
+                           end
     permitted.except(:duration_unit)
   end
 

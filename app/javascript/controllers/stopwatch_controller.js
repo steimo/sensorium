@@ -31,7 +31,7 @@ export default class extends Controller {
         if (!raw) return
 
         const state = JSON.parse(raw)
-        const elapsedMinutes = Math.max(1, Math.round((Date.now() - state.startedAt) / 60000))
+        const elapsedSeconds = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000))
 
         this.clearTimer()
         localStorage.removeItem(this.storageKeyValue)
@@ -40,7 +40,7 @@ export default class extends Controller {
 
         this.extensionInputTarget.value = state.extensionId
         this.senseInputTarget.value = state.senseId
-        this.durationInputTarget.value = elapsedMinutes
+        this.durationInputTarget.value = elapsedSeconds
         this.formTarget.requestSubmit()
     }
 
