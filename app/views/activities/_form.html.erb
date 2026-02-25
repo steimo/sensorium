@@ -18,7 +18,7 @@
     <%= form.select :extension_id,
                     extensions.map { |e| [e.name, e.id] },
                     { prompt: "Select an extension..." },
-                    class: "w-full pl-3 pr-10 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                    class: "w-full pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
   </div>
 
   <div class="mb-4" data-controller="duration">
@@ -35,7 +35,7 @@
                       [["min", "minutes"], ["hours", "hours"]],
                       {},
                       data: { duration_target: "unit", action: "change->duration#switchUnit" },
-                      class: "pl-3 pr-10 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                      class: "pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
     </div>
   </div>
 

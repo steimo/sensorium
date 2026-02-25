@@ -7,17 +7,6 @@
  * depending on specificity.
  *
  * Consider organizing styles into separate files for maintainability.
- *
- * UI Text Casing Convention
- * ─────────────────────────
- * Sentence case (capitalise first word only) is used throughout the application:
- *   • Navigation links  — "Settings", "Sign out"
- *   • Buttons           — "Add activity", "Save changes", "Cancel"
- *   • Action links      — "Edit", "Delete", "View all →"
- *   • Modal headings    — "Edit activity", "New sense"
- *   • Section labels    — "Recent activities", "Top activities"
- * Single proper nouns and page-level headings (h1) keep their natural capitalisation,
- * e.g. "Activities" or "Sensorium".
  */
 
 :root {

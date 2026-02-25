@@ -22,8 +22,8 @@
               </div>
               <div class="flex items-center gap-3 shrink-0 mt-0.5">
                 <%= link_to "Edit", edit_settings_extension_path(extension),
-                    data: { turbo_frame: "modal" },
-                    class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
+                            data: { turbo_frame: "modal" },
+                            class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
                 <%= link_to "Delete", settings_extension_path(extension),
                             data: {
                               turbo_method: :delete,
@@ -66,7 +66,7 @@
                     <%= f.hidden_field :extension_id, value: extension.id %>
                     <%= f.select :sense_id, available_senses.map { |s| [s.name, s.id] },
                                  { prompt: "+ Add" },
-                                 class: "h-7 pl-2 pr-8 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer focus:outline-none" %>
+                                 class: "h-7 pl-2 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer focus:outline-none" %>
                     <%= f.submit "Add",
                                  class: "h-7 px-2.5 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer hover:opacity-80 transition-opacity" %>
                   <% end %>
