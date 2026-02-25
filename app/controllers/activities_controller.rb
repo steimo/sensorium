@@ -39,17 +39,21 @@ class ActivitiesController < ApplicationController
 
   # POST /activities or /activities.json
   def create
-    @activity = current_user.activities.new(activity_params)
-
-    if @activity.save
-      flash[:notice] = "Activity added successfully!"
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to dashboard_path }
-      end
+    if params[:extension_id].present? && params[:activity].blank?
+      quick_add_activity
     else
-      @extensions = extensions_for_sense(@activity.sense_id)
-      render :new, status: :unprocessable_entity, layout: "modal"
+      @activity = current_user.activities.new(activity_params)
+
+      if @activity.save
+        flash[:notice] = "Activity added successfully!"
+        respond_to do |format|
+          format.turbo_stream
+          format.html { redirect_to dashboard_path }
+        end
+      else
+        @extensions = extensions_for_sense(@activity.sense_id)
+        render :new, status: :unprocessable_entity, layout: "modal"
+      end
     end
   end
 
@@ -91,6 +95,42 @@ class ActivitiesController < ApplicationController
       permitted[:duration] = (permitted[:duration].to_f * 60).round
     end
     permitted.except(:duration_unit)
+  end
+
+  def quick_add_activity
+    extension_id = params[:extension_id].to_i
+    sense_id = params[:sense_id].to_i
+    duration = params[:duration].to_i
+
+    extension = current_user.extensions.find_by(id: extension_id)
+    sense = current_user.senses.find_by(id: sense_id)
+
+    unless extension && sense
+      redirect_to dashboard_path
+      return
+    end
+
+    today = Date.today
+    existing = current_user.activities.find_by(extension_id: extension_id, sense_id: sense_id, occurred_on: today)
+
+    if existing
+      new_duration = existing.duration + duration
+      existing.update!(duration: new_duration)
+      flash[:notice] = "Total today: #{new_duration}m"
+    else
+      current_user.activities.create!(
+        extension: extension,
+        sense: sense,
+        duration: duration,
+        occurred_on: today
+      )
+      flash[:notice] = "Added time!"
+    end
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to dashboard_path }
+    end
   end
 
   def extensions_for_sense(sense_id)

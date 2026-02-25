@@ -18,3 +18,6 @@ application.register("duration", DurationController)
 
 import FlashController from "./flash_controller"
 application.register("flash", FlashController)
+
+import StopwatchController from "./stopwatch_controller"
+application.register("stopwatch", StopwatchController)
