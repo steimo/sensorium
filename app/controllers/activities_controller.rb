@@ -42,9 +42,10 @@ class ActivitiesController < ApplicationController
     @activity = current_user.activities.new(activity_params)
 
     if @activity.save
+      flash[:notice] = "Activity added successfully!"
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to dashboard_path, notice: "Activity added successfully!" }
+        format.html { redirect_to dashboard_path }
       end
     else
       @extensions = extensions_for_sense(@activity.sense_id)
@@ -55,9 +56,10 @@ class ActivitiesController < ApplicationController
   # PATCH/PUT /activities/1 or /activities/1.json
   def update
     if @activity.update(activity_params)
+      flash[:notice] = "Activity updated successfully!"
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to dashboard_path, notice: "Activity updated successfully!" }
+        format.html { redirect_to dashboard_path }
       end
     else
       @extensions = extensions_for_sense(@activity.sense_id)

@@ -1,3 +1,25 @@
 <% flash.each do |type, message| %>
-  <div class="flash <%= type %>"><%= message %></div>
+  <%
+    type_classes = case type
+    when "notice", "success" then "border-[var(--color-success)] text-[var(--color-success)]"
+    when "alert", "error"    then "border-[var(--color-error)] text-[var(--color-error)]"
+    when "warning"           then "border-[var(--color-warning)] text-[var(--color-warning)]"
+    when "info"              then "border-[var(--color-info)] text-[var(--color-info)]"
+    else                          "border-[var(--half-way-shade)] text-[var(--foreground-color)]"
+    end
+  %>
+  <div
+    class="flex items-center justify-between gap-3 px-4 py-3 rounded-[var(--border-radius)] bg-[var(--bg-container)] border text-sm pointer-events-auto min-w-60 max-w-sm <%= type_classes %>"
+    role="alert"
+    data-controller="flash"
+    data-flash-auto-dismiss-value="4000">
+    <span><%= message %></span>
+    <button
+      type="button"
+      class="bg-transparent border-0 cursor-pointer text-xl leading-none opacity-60 p-0 shrink-0 hover:opacity-100 text-inherit"
+      aria-label="Dismiss"
+      data-action="flash#dismiss">
+      &times;
+    </button>
+  </div>
 <% end %>

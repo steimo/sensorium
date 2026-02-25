@@ -15,3 +15,6 @@ application.register("modal", ModalController)
 
 import DurationController from "./duration_controller"
 application.register("duration", DurationController)
+
+import FlashController from "./flash_controller"
+application.register("flash", FlashController)
