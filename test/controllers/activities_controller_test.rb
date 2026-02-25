@@ -147,4 +147,13 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to activities_url
     assert_match /successfully destroyed/, flash[:notice]
   end
+
+  test "should redirect to dashboard after destroying activity from dashboard" do
+    assert_difference("Activity.count", -1) do
+      delete activity_url(@activity), headers: { "HTTP_REFERER" => dashboard_url }
+    end
+
+    assert_redirected_to dashboard_url
+    assert_match /successfully destroyed/, flash[:notice]
+  end
 end
