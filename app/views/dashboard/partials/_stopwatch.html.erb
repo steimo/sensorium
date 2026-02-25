@@ -1,41 +1,34 @@
 <% stopwatch_extensions = @presenter.extensions.select { |e| e.primary_sense.present? } %>
 <% if stopwatch_extensions.any? %>
-  <div class="px-4 sm:px-0 mb-4" data-controller="stopwatch">
-    <div class="p-4 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)]">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="font-mono text-2xl font-bold tabular-nums text-[var(--foreground-color)]"
-              data-stopwatch-target="display">00:00:00</span>
+  <div class="px-4 sm:px-0 mb-3 flex items-center gap-2 text-xs text-[var(--foreground-color)] opacity-70 hover:opacity-100 transition-opacity" data-controller="stopwatch">
+    <button type="button"
+            class="shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            data-stopwatch-target="startBtn"
+            data-action="stopwatch#start"
+            title="Start stopwatch">▶</button>
 
-        <select class="flex-1 min-w-0 pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer text-sm"
-                data-stopwatch-target="extensionSelect">
-          <option value="">Select activity to track...</option>
-          <% stopwatch_extensions.each do |extension| %>
-            <option value="<%= extension.id %>" data-sense-id="<%= extension.primary_sense.id %>">
-              <%= extension.name %>
-            </option>
-          <% end %>
-        </select>
+    <button type="button"
+            class="hidden shrink-0 cursor-pointer text-[var(--color-error)] hover:opacity-80 transition-opacity"
+            data-stopwatch-target="stopBtn"
+            data-action="stopwatch#stop"
+            title="Stop &amp; save">■</button>
 
-        <button type="button"
-                class="py-2 px-4 rounded-[var(--border-radius)] text-sm font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-400)] cursor-pointer"
-                data-stopwatch-target="startBtn"
-                data-action="stopwatch#start">
-          ▶ Start
-        </button>
-
-        <button type="button"
-                class="hidden py-2 px-4 rounded-[var(--border-radius)] text-sm font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-error)] cursor-pointer"
-                data-stopwatch-target="stopBtn"
-                data-action="stopwatch#stop">
-          ■ Stop & Save
-        </button>
-      </div>
-
-      <%= form_with url: activities_path, data: { "stopwatch-target": "form" } do %>
-        <input type="hidden" name="extension_id" data-stopwatch-target="extensionInput" value="">
-        <input type="hidden" name="sense_id"     data-stopwatch-target="senseInput"     value="">
-        <input type="hidden" name="duration"     data-stopwatch-target="durationInput"  value="">
+    <select class="bg-transparent border-0 text-xs text-[var(--foreground-color)] cursor-pointer p-0 max-w-[12rem] truncate"
+            data-stopwatch-target="extensionSelect">
+      <option value="">Track activity…</option>
+      <% stopwatch_extensions.each do |extension| %>
+        <option value="<%= extension.id %>" data-sense-id="<%= extension.primary_sense.id %>">
+          <%= extension.name %>
+        </option>
       <% end %>
-    </div>
+    </select>
+
+    <span class="font-mono tabular-nums ml-auto" data-stopwatch-target="display">00:00:00</span>
+
+    <%= form_with url: activities_path, data: { "stopwatch-target": "form" } do %>
+      <input type="hidden" name="extension_id" data-stopwatch-target="extensionInput" value="">
+      <input type="hidden" name="sense_id"     data-stopwatch-target="senseInput"     value="">
+      <input type="hidden" name="duration"     data-stopwatch-target="durationInput"  value="">
+    <% end %>
   </div>
 <% end %>
