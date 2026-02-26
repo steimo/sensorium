@@ -1,0 +1,23 @@
+<% segments = @presenter.timeline_segments %>
+<div class="mt-4 p-2">
+  <h2 class="font-bold text-[var(--foreground-color-titles)] mb-3">Timeline</h2>
+  <div class="flex w-full h-2 gap-px">
+    <% segments.each do |segment| %>
+      <div class="flex-1 relative overflow-hidden bg-[var(--bg-container-hover)]">
+        <% if segment[:fill_percentage] > 0 %>
+          <div class="absolute inset-y-0 left-0 bg-[var(--foreground-color)]"
+               style="width: <%= segment[:fill_percentage] %>%;"></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <div class="flex w-full mt-1">
+    <% segments.each do |segment| %>
+      <div class="flex-1 text-center min-w-0">
+        <% if segment[:show_label] %>
+          <span class="text-[9px] text-[var(--half-way-shade)] leading-none"><%= segment[:label] %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

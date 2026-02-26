@@ -43,4 +43,41 @@ class DashboardPresenter
   def recent_activities
     @recent_activities ||= activities.sort_by { |a| [ a.occurred_on, a.id ] }.reverse.take(5)
   end
+
+  def timeline_segments
+    @timeline_segments ||= case period
+    when "week"  then date_segments(start_date..end_date, format: :short_day)
+    when "month" then date_segments(start_date..end_date, format: :day_number)
+    else              hour_segments
+    end
+  end
+
+  private
+
+  def hour_segments
+    total_seconds = activities.sum { |a| a.duration }.clamp(0, 86400)
+    (0..23).map do |hour|
+      hour_start   = hour * 3600
+      hour_filled  = [ total_seconds - hour_start, 3600 ].min.clamp(0, 3600)
+      {
+        label: "#{hour}h",
+        fill_percentage: (hour_filled / 3600.0 * 100).round,
+        show_label: (hour % 6).zero?
+      }
+    end
+  end
+
+  def date_segments(range, format:)
+    by_date = activities.group_by(&:occurred_on)
+    range.map do |date|
+      day_total = (by_date[date] || []).sum { |a| a.duration }
+      label     = format == :short_day ? date.strftime("%a") : date.day.to_s
+      show_label = format == :short_day || (date.day % 7 == 1)
+      {
+        label: label,
+        fill_percentage: (day_total / 86400.0 * 100).round.clamp(0, 100),
+        show_label: show_label
+      }
+    end
+  end
 end
