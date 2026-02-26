@@ -68,6 +68,88 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal [ 3, 2, 1 ], recent.map(&:id)
   end
 
+  test "timeline_segments returns 24 segments for today period" do
+    today = Date.today
+    presenter = build_presenter(activities: [], period: "today", start_date: today, end_date: today)
+    segments = presenter.timeline_segments
+    assert_equal 24, segments.size
+    assert_equal "0", segments.first[:label]
+    assert_equal "23", segments.last[:label]
+    segments.each do |s|
+      assert s[:fill] >= 0.0
+      assert s[:fill] <= 1.0
+      assert s[:opacity] >= 0.1
+      assert s[:opacity] <= 1.0
+    end
+  end
+
+  test "timeline_segments buckets activity duration by hour for today period" do
+    today = Date.today
+    activity = OpenStruct.new(occurred_on: today, duration: 1800, created_at: Time.now.change(hour: 9))
+    presenter = build_presenter(activities: [ activity ], period: "today", start_date: today, end_date: today)
+    segments = presenter.timeline_segments
+    hour_9 = segments[9]
+    assert_equal 1800, hour_9[:duration]
+    assert_in_delta 0.5, hour_9[:fill], 0.01
+  end
+
+  test "timeline_segments caps fill at 1.0 for today period" do
+    today = Date.today
+    activity = OpenStruct.new(occurred_on: today, duration: 7200, created_at: Time.now.change(hour: 10))
+    presenter = build_presenter(activities: [ activity ], period: "today", start_date: today, end_date: today)
+    segments = presenter.timeline_segments
+    assert_equal 1.0, segments[10][:fill]
+  end
+
+  test "timeline_segments returns 7 segments for week period" do
+    week_start = Date.today.beginning_of_week
+    week_end = Date.today.end_of_week
+    presenter = build_presenter(activities: [], period: "week", start_date: week_start, end_date: week_end)
+    segments = presenter.timeline_segments
+    assert_equal 7, segments.size
+    assert_equal "Mon", segments.first[:label]
+    assert_equal "Sun", segments.last[:label]
+  end
+
+  test "timeline_segments fills week segments relative to max duration" do
+    week_start = Date.today.beginning_of_week
+    week_end = Date.today.end_of_week
+    monday = week_start
+    tuesday = week_start + 1
+    activities = [
+      OpenStruct.new(occurred_on: monday, duration: 3600, created_at: monday.to_time),
+      OpenStruct.new(occurred_on: tuesday, duration: 1800, created_at: tuesday.to_time)
+    ]
+    presenter = build_presenter(activities: activities, period: "week", start_date: week_start, end_date: week_end)
+    segments = presenter.timeline_segments
+    assert_equal 1.0, segments[0][:fill]
+    assert_in_delta 0.5, segments[1][:fill], 0.01
+  end
+
+  test "timeline_segments returns correct number of segments for month period" do
+    month_start = Date.today.beginning_of_month
+    month_end = Date.today.end_of_month
+    presenter = build_presenter(activities: [], period: "month", start_date: month_start, end_date: month_end)
+    segments = presenter.timeline_segments
+    assert_equal month_end.day, segments.size
+    assert_equal "1", segments.first[:label]
+  end
+
+  test "timeline_segments fills month segments relative to max duration" do
+    month_start = Date.today.beginning_of_month
+    month_end = Date.today.end_of_month
+    day1 = month_start
+    day2 = month_start + 1
+    activities = [
+      OpenStruct.new(occurred_on: day1, duration: 7200, created_at: day1.to_time),
+      OpenStruct.new(occurred_on: day2, duration: 3600, created_at: day2.to_time)
+    ]
+    presenter = build_presenter(activities: activities, period: "month", start_date: month_start, end_date: month_end)
+    segments = presenter.timeline_segments
+    assert_equal 1.0, segments[0][:fill]
+    assert_in_delta 0.5, segments[1][:fill], 0.01
+  end
+
   private
 
   def build_presenter(activities:, period:, start_date:, end_date:, senses: [])

@@ -43,4 +43,48 @@ class DashboardPresenter
   def recent_activities
     @recent_activities ||= activities.sort_by { |a| [ a.occurred_on, a.id ] }.reverse.take(5)
   end
+
+  def timeline_segments
+    @timeline_segments ||= case period
+    when "week"  then build_weekday_segments
+    when "month" then build_month_day_segments
+    else              build_hour_segments
+    end
+  end
+
+  private
+
+  def build_hour_segments
+    totals = Array.new(24, 0)
+    activities.each { |a| totals[a.created_at.in_time_zone.hour] += a.duration }
+    max = 3600.0
+    (0..23).map do |h|
+      duration = totals[h]
+      fill = [ duration / max, 1.0 ].min
+      { label: h.to_s, duration: duration, fill: fill, opacity: fill > 0 ? (0.15 + fill * 0.85).round(2) : 0.1 }
+    end
+  end
+
+  def build_weekday_segments
+    week_start = start_date.beginning_of_week
+    days = (0..6).map { |i| week_start + i.days }
+    totals = days.each_with_object({}) { |d, h| h[d] = 0 }
+    activities.each { |a| totals[a.occurred_on] += a.duration if totals.key?(a.occurred_on) }
+    max = [ totals.values.max.to_f, 1.0 ].max
+    days.map do |d|
+      fill = totals[d] / max
+      { label: d.strftime("%a"), duration: totals[d], fill: fill, opacity: fill > 0 ? (0.15 + fill * 0.85).round(2) : 0.1 }
+    end
+  end
+
+  def build_month_day_segments
+    days = (start_date..end_date).to_a
+    totals = days.each_with_object({}) { |d, h| h[d] = 0 }
+    activities.each { |a| totals[a.occurred_on] += a.duration if totals.key?(a.occurred_on) }
+    max = [ totals.values.max.to_f, 1.0 ].max
+    days.map do |d|
+      fill = totals[d] / max
+      { label: d.day.to_s, duration: totals[d], fill: fill, opacity: fill > 0 ? (0.15 + fill * 0.85).round(2) : 0.1 }
+    end
+  end
 end
