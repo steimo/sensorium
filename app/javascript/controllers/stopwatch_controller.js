@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-    static targets = ["display", "extensionSelect", "extensionInput", "senseInput", "durationInput", "startBtn", "stopBtn", "form"]
+    static targets = ["display", "extensionSelect", "extensionInput", "senseInput", "durationInput", "startBtn", "pauseBtn", "resumeBtn", "stopBtn", "discardBtn", "form"]
     static values = { storageKey: { type: String, default: "sensorium_stopwatch" } }
 
     connect() {
@@ -20,23 +20,46 @@ export default class extends Controller {
         const senseId = selectedOption?.dataset.senseId
         if (!senseId) return
 
-        const state = { startedAt: Date.now(), extensionId, senseId }
-        localStorage.setItem(this.storageKeyValue, JSON.stringify(state))
-        this.beginTicking(state.startedAt)
-        this.setRunning(true)
+        const state = { startedAt: Date.now(), extensionId, senseId, elapsedMs: 0, status: "running" }
+        this.saveState(state)
+        this.beginTicking(state)
+        this.setState("running")
+    }
+
+    pause() {
+        const state = this.loadState()
+        if (!state || state.status !== "running") return
+
+        state.elapsedMs += Date.now() - state.startedAt
+        state.startedAt = null
+        state.status = "paused"
+        this.saveState(state)
+        this.clearTimer()
+        this.updateDisplay(state.elapsedMs)
+        this.setState("paused")
+    }
+
+    resume() {
+        const state = this.loadState()
+        if (!state || state.status !== "paused") return
+
+        state.startedAt = Date.now()
+        state.status = "running"
+        this.saveState(state)
+        this.beginTicking(state)
+        this.setState("running")
     }
 
     stop() {
-        const raw = localStorage.getItem(this.storageKeyValue)
-        if (!raw) return
+        const state = this.loadState()
+        if (!state) return
 
-        const state = JSON.parse(raw)
-        const elapsedSeconds = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000))
+        const elapsedSeconds = Math.max(1, Math.round(this.totalElapsedMs(state) / 1000))
 
         this.clearTimer()
         localStorage.removeItem(this.storageKeyValue)
         this.displayTarget.textContent = "00:00:00"
-        this.setRunning(false)
+        this.setState("idle")
 
         this.extensionInputTarget.value = state.extensionId
         this.senseInputTarget.value = state.senseId
@@ -44,30 +67,58 @@ export default class extends Controller {
         this.formTarget.requestSubmit()
     }
 
-    restore() {
-        const raw = localStorage.getItem(this.storageKeyValue)
-        if (!raw) return
+    discard() {
+        this.clearTimer()
+        localStorage.removeItem(this.storageKeyValue)
+        this.displayTarget.textContent = "00:00:00"
+        this.setState("idle")
+    }
 
-        let state
-        try {
-            state = JSON.parse(raw)
-        } catch (_e) {
-            localStorage.removeItem(this.storageKeyValue)
-            return
-        }
+    restore() {
+        const state = this.loadState()
+        if (!state) return
 
         this.extensionSelectTarget.value = state.extensionId
-        this.beginTicking(state.startedAt)
-        this.setRunning(true)
+
+        if (state.status === "running") {
+            this.beginTicking(state)
+            this.setState("running")
+        } else if (state.status === "paused") {
+            this.updateDisplay(state.elapsedMs)
+            this.setState("paused")
+        }
     }
 
-    beginTicking(startedAt) {
-        this.tick(startedAt)
-        this.timer = setInterval(() => this.tick(startedAt), 1000)
+    loadState() {
+        const raw = localStorage.getItem(this.storageKeyValue)
+        if (!raw) return null
+        try {
+            return JSON.parse(raw)
+        } catch (_e) {
+            localStorage.removeItem(this.storageKeyValue)
+            return null
+        }
     }
 
-    tick(startedAt) {
-        const totalSeconds = Math.floor((Date.now() - startedAt) / 1000)
+    saveState(state) {
+        localStorage.setItem(this.storageKeyValue, JSON.stringify(state))
+    }
+
+    totalElapsedMs(state) {
+        const base = state.elapsedMs || 0
+        if (state.status === "running" && state.startedAt) {
+            return base + (Date.now() - state.startedAt)
+        }
+        return base
+    }
+
+    beginTicking(state) {
+        this.updateDisplay(this.totalElapsedMs(state))
+        this.timer = setInterval(() => this.updateDisplay(this.totalElapsedMs(state)), 1000)
+    }
+
+    updateDisplay(elapsedMs) {
+        const totalSeconds = Math.floor(elapsedMs / 1000)
         const hours = Math.floor(totalSeconds / 3600)
         const minutes = Math.floor((totalSeconds % 3600) / 60)
         const seconds = totalSeconds % 60
@@ -83,9 +134,16 @@ export default class extends Controller {
         }
     }
 
-    setRunning(running) {
-        this.startBtnTarget.classList.toggle("hidden", running)
-        this.stopBtnTarget.classList.toggle("hidden", !running)
-        this.extensionSelectTarget.disabled = running
+    setState(status) {
+        const idle = status === "idle"
+        const running = status === "running"
+        const paused = status === "paused"
+
+        this.startBtnTarget.classList.toggle("hidden", !idle)
+        this.pauseBtnTarget.classList.toggle("hidden", !running)
+        this.resumeBtnTarget.classList.toggle("hidden", !paused)
+        this.stopBtnTarget.classList.toggle("hidden", idle)
+        this.discardBtnTarget.classList.toggle("hidden", idle)
+        this.extensionSelectTarget.disabled = !idle
     }
 }
