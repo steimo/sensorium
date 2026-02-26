@@ -1,7 +1,8 @@
 class DashboardController < ApplicationController
   def index
     @period = params[:period] || "today"
-    service = DashboardService.new(current_user, period: @period)
+    @date = params[:date].present? ? (Date.parse(params[:date]) rescue Date.today) : Date.today
+    service = DashboardService.new(current_user, period: @period, date: @date)
 
     @presenter = DashboardPresenter.new(
       senses: service.senses,

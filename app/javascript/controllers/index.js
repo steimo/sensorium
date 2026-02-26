@@ -21,3 +21,6 @@ application.register("flash", FlashController)
 
 import StopwatchController from "./stopwatch_controller"
 application.register("stopwatch", StopwatchController)
+
+import DateNavController from "./date_nav_controller"
+application.register("date-nav", DateNavController)

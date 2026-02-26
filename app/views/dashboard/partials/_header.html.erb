@@ -1,10 +1,35 @@
 <div class="flex justify-between items-center mb-4 gap-2 px-4 sm:px-0">
   <h1 class="text-base sm:text-2xl font-bold"><%= "#{header_mapping[@period] || @period.humanize} balance" %></h1>
-  <div class="flex gap-1 sm:gap-4 items-center text-sm sm:text-base">
+  <div class="flex gap-2 sm:gap-4 items-center text-sm sm:text-base">
+    <div class="flex items-center gap-1" data-controller="date-nav">
+      <%= link_to authenticated_root_path(period: @period, date: prev_period_date(@date, @period).to_s),
+                  class: "px-1 py-1 transition-colors hover:text-[var(--foreground-color-titles)]",
+                  aria: { label: "Previous" } do %>
+        &#8592;
+      <% end %>
+
+      <span class="relative cursor-pointer font-medium">
+        <span class="pointer-events-none select-none"><%= period_date_label(@date, @period, @presenter.start_date, @presenter.end_date) %></span>
+        <input type="date"
+               class="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+               data-date-nav-target="picker"
+               data-action="change->date-nav#navigate"
+               data-period="<%= @period %>"
+               aria-label="Select date to view"
+               value="<%= @date.to_s %>">
+      </span>
+
+      <%= link_to authenticated_root_path(period: @period, date: next_period_date(@date, @period).to_s),
+                  class: "px-1 py-1 transition-colors hover:text-[var(--foreground-color-titles)]",
+                  aria: { label: "Next" } do %>
+        &#8594;
+      <% end %>
+    </div>
+
     <div class="flex">
-      <%= period_link("Today", "today") %>
-      <%= period_link("Week", "week") %>
-      <%= period_link("Month", "month") %>
+      <%= period_link("Today", "today", @date) %>
+      <%= period_link("Week", "week", @date) %>
+      <%= period_link("Month", "month", @date) %>
     </div>
   </div>
 </div>
