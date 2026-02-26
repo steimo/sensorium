@@ -1,37 +1,38 @@
 <% stopwatch_extensions = @presenter.extensions.select { |e| e.primary_sense.present? } %>
 <% if stopwatch_extensions.any? %>
-  <div class="p-2 flex items-center gap-1 text-xs text-[var(--foreground-color)] opacity-70" data-controller="stopwatch">
+  <div class="px-4 py-1 mb-2 flex items-center gap-1 text-sm text-[var(--foreground-color)] border-b border-[var(--bg-container-hover)]" data-controller="stopwatch">
+
     <button type="button"
-            class="shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            class="shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="startBtn"
             data-action="stopwatch#start"
             title="Start stopwatch">▶</button>
 
     <button type="button"
-            class="hidden shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="pauseBtn"
             data-action="stopwatch#pause"
             title="Pause">⏸</button>
 
     <button type="button"
-            class="hidden shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="resumeBtn"
             data-action="stopwatch#resume"
             title="Resume">▶</button>
 
     <button type="button"
-            class="hidden shrink-0 cursor-pointer text-[var(--color-error)] hover:opacity-80 transition-opacity"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer text-[var(--color-error)] hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="stopBtn"
             data-action="stopwatch#stop"
             title="Stop &amp; save">■</button>
 
     <button type="button"
-            class="hidden shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="discardBtn"
             data-action="stopwatch#discard"
             title="Discard">✕</button>
 
-    <select class="bg-transparent border-0 text-xs text-[var(--foreground-color)] cursor-pointer p-0 max-w-[12rem] truncate"
+    <select class="bg-transparent border-0 text-sm text-[var(--foreground-color)] cursor-pointer p-1 max-w-[14rem] truncate rounded-md hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="extensionSelect">
       <option value="">Track activity…</option>
       <% stopwatch_extensions.each do |extension| %>
@@ -41,7 +42,7 @@
       <% end %>
     </select>
 
-    <span class="font-mono tabular-nums ml-auto" data-stopwatch-target="display">00:00:00</span>
+    <span class="font-mono tabular-nums text-sm ml-auto opacity-70" data-stopwatch-target="display">00:00:00</span>
 
     <%= form_with url: activities_path, data: { "stopwatch-target": "form" } do %>
       <input type="hidden" name="extension_id" data-stopwatch-target="extensionInput" value="">
