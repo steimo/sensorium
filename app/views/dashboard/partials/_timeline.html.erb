@@ -5,9 +5,11 @@
   <div class="flex gap-px">
     <% @presenter.timeline_segments.each do |segment| %>
       <% tooltip = segment[:duration] > 0 ? "#{segment[:label]}: #{format_duration(segment[:duration])}" : segment[:label] %>
-      <div class="flex-1 h-0.5"
-           style="background-color: var(--foreground-color); opacity: <%= segment[:opacity] %>;"
-           title="<%= tooltip %>"></div>
+      <div class="flex-1 h-1 bg-[var(--bg-container)]" title="<%= tooltip %>">
+        <% if segment[:fill] > 0 %>
+          <div class="h-full bg-[var(--foreground-color)]" style="width: <%= (segment[:fill] * 100).round(2) %>%;"></div>
+        <% end %>
+      </div>
     <% end %>
   </div>
   <div class="flex gap-px mt-1">

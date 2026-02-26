@@ -78,8 +78,6 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     segments.each do |s|
       assert s[:fill] >= 0.0
       assert s[:fill] <= 1.0
-      assert s[:opacity] >= 0.1
-      assert s[:opacity] <= 1.0
     end
   end
 
@@ -101,6 +99,16 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal 1.0, segments[10][:fill]
   end
 
+  test "timeline_segments excludes activities from other dates in hour buckets" do
+    today = Date.today
+    yesterday = today - 1
+    activity_yesterday = OpenStruct.new(occurred_on: yesterday, duration: 3600, created_at: Time.now.change(hour: 9))
+    presenter = build_presenter(activities: [ activity_yesterday ], period: "today", start_date: today, end_date: today)
+    segments = presenter.timeline_segments
+    assert_equal 0, segments[9][:duration]
+    assert_equal 0.0, segments[9][:fill]
+  end
+
   test "timeline_segments returns 7 segments for week period" do
     week_start = Date.today.beginning_of_week
     week_end = Date.today.end_of_week
@@ -111,19 +119,28 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal "Sun", segments.last[:label]
   end
 
-  test "timeline_segments fills week segments relative to max duration" do
+  test "timeline_segments fills week segments against 86400s ceiling" do
     week_start = Date.today.beginning_of_week
     week_end = Date.today.end_of_week
     monday = week_start
     tuesday = week_start + 1
     activities = [
-      OpenStruct.new(occurred_on: monday, duration: 3600, created_at: monday.to_time),
-      OpenStruct.new(occurred_on: tuesday, duration: 1800, created_at: tuesday.to_time)
+      OpenStruct.new(occurred_on: monday, duration: 43200, created_at: monday.to_time),
+      OpenStruct.new(occurred_on: tuesday, duration: 21600, created_at: tuesday.to_time)
     ]
     presenter = build_presenter(activities: activities, period: "week", start_date: week_start, end_date: week_end)
     segments = presenter.timeline_segments
+    assert_in_delta 0.5, segments[0][:fill], 0.01
+    assert_in_delta 0.25, segments[1][:fill], 0.01
+  end
+
+  test "timeline_segments caps week fill at 1.0 when duration exceeds 86400s" do
+    week_start = Date.today.beginning_of_week
+    week_end = Date.today.end_of_week
+    activity = OpenStruct.new(occurred_on: week_start, duration: 90000, created_at: week_start.to_time)
+    presenter = build_presenter(activities: [ activity ], period: "week", start_date: week_start, end_date: week_end)
+    segments = presenter.timeline_segments
     assert_equal 1.0, segments[0][:fill]
-    assert_in_delta 0.5, segments[1][:fill], 0.01
   end
 
   test "timeline_segments returns correct number of segments for month period" do
@@ -135,19 +152,19 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal "1", segments.first[:label]
   end
 
-  test "timeline_segments fills month segments relative to max duration" do
+  test "timeline_segments fills month segments against 86400s ceiling" do
     month_start = Date.today.beginning_of_month
     month_end = Date.today.end_of_month
     day1 = month_start
     day2 = month_start + 1
     activities = [
-      OpenStruct.new(occurred_on: day1, duration: 7200, created_at: day1.to_time),
-      OpenStruct.new(occurred_on: day2, duration: 3600, created_at: day2.to_time)
+      OpenStruct.new(occurred_on: day1, duration: 43200, created_at: day1.to_time),
+      OpenStruct.new(occurred_on: day2, duration: 21600, created_at: day2.to_time)
     ]
     presenter = build_presenter(activities: activities, period: "month", start_date: month_start, end_date: month_end)
     segments = presenter.timeline_segments
-    assert_equal 1.0, segments[0][:fill]
-    assert_in_delta 0.5, segments[1][:fill], 0.01
+    assert_in_delta 0.5, segments[0][:fill], 0.01
+    assert_in_delta 0.25, segments[1][:fill], 0.01
   end
 
   private
