@@ -1,6 +1,6 @@
 <% stopwatch_extensions = @presenter.extensions.select { |e| e.primary_sense.present? } %>
 <% if stopwatch_extensions.any? %>
-  <div class="p-2 flex items-center text-xs text-[var(--foreground-color)] opacity-70" data-controller="stopwatch">
+  <div class="p-2 flex items-center gap-1 text-xs text-[var(--foreground-color)] opacity-70" data-controller="stopwatch">
     <button type="button"
             class="shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
             data-stopwatch-target="startBtn"
@@ -8,10 +8,28 @@
             title="Start stopwatch">▶</button>
 
     <button type="button"
+            class="hidden shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            data-stopwatch-target="pauseBtn"
+            data-action="stopwatch#pause"
+            title="Pause">⏸</button>
+
+    <button type="button"
+            class="hidden shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            data-stopwatch-target="resumeBtn"
+            data-action="stopwatch#resume"
+            title="Resume">▶</button>
+
+    <button type="button"
             class="hidden shrink-0 cursor-pointer text-[var(--color-error)] hover:opacity-80 transition-opacity"
             data-stopwatch-target="stopBtn"
             data-action="stopwatch#stop"
             title="Stop &amp; save">■</button>
+
+    <button type="button"
+            class="hidden shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+            data-stopwatch-target="discardBtn"
+            data-action="stopwatch#discard"
+            title="Discard">✕</button>
 
     <select class="bg-transparent border-0 text-xs text-[var(--foreground-color)] cursor-pointer p-0 max-w-[12rem] truncate"
             data-stopwatch-target="extensionSelect">
