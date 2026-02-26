@@ -1,8 +1,8 @@
-import { Controller } from "@hotwired/stimulus"
+import {Controller} from "@hotwired/stimulus"
 
 export default class extends Controller {
     static targets = ["display", "extensionSelect", "extensionInput", "senseInput", "durationInput", "startBtn", "pauseBtn", "resumeBtn", "stopBtn", "discardBtn", "form"]
-    static values = { storageKey: { type: String, default: "sensorium_stopwatch" } }
+    static values = {storageKey: {type: String, default: "sensorium_stopwatch"}}
 
     connect() {
         this.restore()
@@ -20,7 +20,7 @@ export default class extends Controller {
         const senseId = selectedOption?.dataset.senseId
         if (!senseId) return
 
-        const state = { startedAt: Date.now(), extensionId, senseId, elapsedMs: 0, status: "running" }
+        const state = {startedAt: Date.now(), extensionId, senseId, elapsedMs: 0, status: "running"}
         this.saveState(state)
         this.beginTicking(state)
         this.setState("running")

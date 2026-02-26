@@ -1,40 +1,45 @@
 <% stopwatch_extensions = @presenter.extensions.select { |e| e.primary_sense.present? } %>
 <% if stopwatch_extensions.any? %>
-  <div class="px-4 py-1 mb-2 flex items-center gap-1 text-sm text-[var(--foreground-color)] border-b border-[var(--bg-container-hover)]" data-controller="stopwatch">
+  <div class="p-2 flex items-center gap-1 text-[var(--foreground-color)]" data-controller="stopwatch">
 
     <button type="button"
-            class="shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
+            class="shrink-0 size-8 flex items-center justify-center rounded-[var(--border-radius)] cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="startBtn"
             data-action="stopwatch#start"
-            title="Start stopwatch">▶</button>
+            title="Start stopwatch">▶
+    </button>
 
     <button type="button"
-            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-[var(--border-radius)] cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="pauseBtn"
             data-action="stopwatch#pause"
-            title="Pause">⏸</button>
+            title="Pause">⏸
+    </button>
 
     <button type="button"
-            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-[var(--border-radius)] cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="resumeBtn"
             data-action="stopwatch#resume"
-            title="Resume">▶</button>
+            title="Resume">▶
+    </button>
 
     <button type="button"
-            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer text-[var(--color-error)] hover:bg-[var(--bg-container-hover)] transition-colors"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-[var(--border-radius)] cursor-pointer text-[var(--color-error)] hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="stopBtn"
             data-action="stopwatch#stop"
-            title="Stop &amp; save">■</button>
+            title="Stop &amp; save">■
+    </button>
 
     <button type="button"
-            class="hidden shrink-0 size-8 flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
+            class="hidden shrink-0 size-8 flex items-center justify-center rounded-[var(--border-radius)] cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="discardBtn"
             data-action="stopwatch#discard"
-            title="Discard">✕</button>
+            title="Discard">✕
+    </button>
 
-    <select class="bg-transparent border-0 text-sm text-[var(--foreground-color)] cursor-pointer p-1 max-w-[14rem] truncate rounded-md hover:bg-[var(--bg-container-hover)] transition-colors"
+    <select class="bg-transparent border-0 text-sm text-[var(--foreground-color)] cursor-pointer p-1 max-w-[14rem] truncate rounded-[var(--border-radius)] hover:bg-[var(--bg-container-hover)] transition-colors"
             data-stopwatch-target="extensionSelect">
-      <option value="">Track activity…</option>
+      <option value="">Track activity...</option>
       <% stopwatch_extensions.each do |extension| %>
         <option value="<%= extension.id %>" data-sense-id="<%= extension.primary_sense.id %>">
           <%= extension.name %>
@@ -46,8 +51,8 @@
 
     <%= form_with url: activities_path, data: { "stopwatch-target": "form" } do %>
       <input type="hidden" name="extension_id" data-stopwatch-target="extensionInput" value="">
-      <input type="hidden" name="sense_id"     data-stopwatch-target="senseInput"     value="">
-      <input type="hidden" name="duration"     data-stopwatch-target="durationInput"  value="">
+      <input type="hidden" name="sense_id" data-stopwatch-target="senseInput" value="">
+      <input type="hidden" name="duration" data-stopwatch-target="durationInput" value="">
     <% end %>
   </div>
 <% end %>
