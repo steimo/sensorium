@@ -1,9 +1,10 @@
 class DashboardService
-  attr_reader :user, :period, :start_date, :end_date
+  attr_reader :user, :period, :date, :start_date, :end_date
 
-  def initialize(user, period: "today")
+  def initialize(user, period: "today", date: Date.today)
     @user = user
     @period = period
+    @date = date
     calculate_date_range
   end
 
@@ -38,14 +39,14 @@ class DashboardService
   def calculate_date_range
     case period
     when "week"
-      @start_date = Date.today.beginning_of_week
-      @end_date = Date.today.end_of_week
+      @start_date = date.beginning_of_week
+      @end_date = date.end_of_week
     when "month"
-      @start_date = Date.today.beginning_of_month
-      @end_date = Date.today.end_of_month
+      @start_date = date.beginning_of_month
+      @end_date = date.end_of_month
     else
-      @start_date = Date.today
-      @end_date = Date.today
+      @start_date = date
+      @end_date = date
     end
   end
 

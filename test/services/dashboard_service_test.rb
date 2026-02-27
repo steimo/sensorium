@@ -93,6 +93,28 @@ class DashboardServiceTest < ActiveSupport::TestCase
     assert_equal Date.today.end_of_month, service.end_date
   end
 
+  test "uses arbitrary date for today period" do
+    specific_date = Date.new(2024, 6, 15)
+    service = DashboardService.new(@user, period: "today", date: specific_date)
+    assert_equal specific_date, service.start_date
+    assert_equal specific_date, service.end_date
+    assert_equal specific_date, service.date
+  end
+
+  test "uses arbitrary date anchor for week period" do
+    specific_date = Date.new(2024, 6, 15)
+    service = DashboardService.new(@user, period: "week", date: specific_date)
+    assert_equal specific_date.beginning_of_week, service.start_date
+    assert_equal specific_date.end_of_week, service.end_date
+  end
+
+  test "uses arbitrary date anchor for month period" do
+    specific_date = Date.new(2024, 6, 15)
+    service = DashboardService.new(@user, period: "month", date: specific_date)
+    assert_equal specific_date.beginning_of_month, service.start_date
+    assert_equal specific_date.end_of_month, service.end_date
+  end
+
   test "gets user extensions with impacts" do
     extensions = @service.extensions
     assert_not_nil extensions
