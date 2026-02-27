@@ -2,18 +2,20 @@
      data-controller="date-nav"
      data-date-nav-period-value="<%= @period %>"
      data-date-nav-base-path-value="<%= authenticated_root_path %>">
+  <% parts = date_nav_title_parts(@period, @presenter.anchor_date) %>
   <h1 class="text-base sm:text-2xl font-bold">
+    <%= parts[:before] %>
     <button type="button"
             class="font-bold cursor-pointer hover:underline decoration-2 underline-offset-4 transition-colors"
             data-action="click->date-nav#pick">
-      <%= date_nav_label(@period, @presenter.anchor_date) %>
+      <%= parts[:label] %>
     </button>
     <input type="date"
            class="sr-only"
            value="<%= @presenter.anchor_date.to_s %>"
            data-date-nav-target="input"
            data-action="change->date-nav#navigate">
-    balance
+    <%= parts[:after] %>
   </h1>
   <div class="flex gap-1 sm:gap-4 items-center text-sm sm:text-base">
     <div class="flex">
