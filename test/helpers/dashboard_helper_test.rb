@@ -26,46 +26,34 @@ class DashboardHelperTest < ActionView::TestCase
     assert_equal "Mar 15, 2024", date_nav_label("unknown", date)
   end
 
-  # date_nav_title_parts – current periods
+  # date_nav_title – current periods
 
-  test "date_nav_title_parts returns Today's Balance for current day" do
-    parts = date_nav_title_parts("today", Date.current)
-    assert_equal({before: "", label: "Today's", after: "Balance"}, parts)
+  test "date_nav_title returns Today's Balance for current day" do
+    assert_equal "Today's Balance", date_nav_title("today", Date.current)
   end
 
-  test "date_nav_title_parts returns This Week's Balance for current week" do
-    parts = date_nav_title_parts("week", Date.current)
-    assert_equal({before: "", label: "This Week's", after: "Balance"}, parts)
+  test "date_nav_title returns This Week's Balance for current week" do
+    assert_equal "This Week's Balance", date_nav_title("week", Date.current)
   end
 
-  test "date_nav_title_parts returns This Month's Balance for current month" do
-    parts = date_nav_title_parts("month", Date.current)
-    assert_equal({before: "", label: "This Month's", after: "Balance"}, parts)
+  test "date_nav_title returns This Month's Balance for current month" do
+    assert_equal "This Month's Balance", date_nav_title("month", Date.current)
   end
 
-  # date_nav_title_parts – non-current periods
+  # date_nav_title – non-current periods
 
-  test "date_nav_title_parts returns Balance for with formatted date for past day" do
+  test "date_nav_title returns Balance with date for past day" do
     date = Date.new(2024, 3, 15)
-    parts = date_nav_title_parts("today", date)
-    assert_equal "Balance for", parts[:before]
-    assert_equal "Mar 15, 2024", parts[:label]
-    assert_equal "", parts[:after]
+    assert_equal "Balance for Mar 15, 2024", date_nav_title("today", date)
   end
 
-  test "date_nav_title_parts returns Balance for with date range for non-current week" do
+  test "date_nav_title returns Balance with range for non-current week" do
     date = Date.new(2024, 3, 15)
-    parts = date_nav_title_parts("week", date)
-    assert_equal "Balance for", parts[:before]
-    assert_equal date_nav_label("week", date), parts[:label]
-    assert_equal "", parts[:after]
+    assert_equal "Balance for #{date_nav_label("week", date)}", date_nav_title("week", date)
   end
 
-  test "date_nav_title_parts returns Balance for with month year for non-current month" do
+  test "date_nav_title returns Balance with month year for non-current month" do
     date = Date.new(2024, 3, 15)
-    parts = date_nav_title_parts("month", date)
-    assert_equal "Balance for", parts[:before]
-    assert_equal "March 2024", parts[:label]
-    assert_equal "", parts[:after]
+    assert_equal "Balance for March 2024", date_nav_title("month", date)
   end
 end

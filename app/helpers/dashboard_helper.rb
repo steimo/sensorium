@@ -22,24 +22,16 @@ module DashboardHelper
     end
   end
 
-  def date_nav_title_parts(period, date)
+  def date_nav_title(period, date)
     today = Date.current
-    current =
-      case period
-      when "week"  then today.beginning_of_week == date.beginning_of_week
-      when "month" then today.year == date.year && today.month == date.month
-      else              date == today
-      end
+    current_day   = date == today
+    current_week  = today.beginning_of_week == date.beginning_of_week
+    current_month = today.year == date.year && today.month == date.month
 
-    if current
-      label = case period
-              when "week"  then "This Week's"
-              when "month" then "This Month's"
-              else              "Today's"
-              end
-      {before: "", label: label, after: "Balance"}
-    else
-      {before: "Balance for", label: date_nav_label(period, date), after: ""}
+    case period
+    when "week"  then current_week  ? "This Week's Balance" : "Balance for #{date_nav_label(period, date)}"
+    when "month" then current_month ? "This Month's Balance" : "Balance for #{date_nav_label(period, date)}"
+    else              current_day   ? "Today's Balance"      : "Balance for #{date_nav_label(period, date)}"
     end
   end
 end
