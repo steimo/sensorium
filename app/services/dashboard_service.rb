@@ -1,11 +1,10 @@
 class DashboardService
-  attr_reader :user, :period, :start_date, :end_date
+  attr_reader :user, :start_date, :end_date
 
-  def initialize(user, period: "today", date: nil)
+  def initialize(user, date: nil)
     @user = user
-    @period = period
-    @anchor_date = date || Date.today
-    calculate_date_range
+    @start_date = date || Date.today
+    @end_date = @start_date
   end
 
   def senses
@@ -35,20 +34,6 @@ class DashboardService
   end
 
   private
-
-  def calculate_date_range
-    case period
-    when "week"
-      @start_date = @anchor_date.beginning_of_week
-      @end_date = @anchor_date.end_of_week
-    when "month"
-      @start_date = @anchor_date.beginning_of_month
-      @end_date = @anchor_date.end_of_month
-    else
-      @start_date = @anchor_date
-      @end_date = @anchor_date
-    end
-  end
 
   def calculate_impact_ratios
     ratios = {}

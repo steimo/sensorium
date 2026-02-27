@@ -1,12 +1,11 @@
 class DashboardPresenter
-  attr_reader :senses, :impact_ratios, :activities, :extensions, :period, :start_date, :end_date, :anchor_date
+  attr_reader :senses, :impact_ratios, :activities, :extensions, :start_date, :end_date, :anchor_date
 
-  def initialize(senses:, impact_ratios:, activities:, extensions:, period: "today", start_date: nil, end_date: nil, anchor_date: nil)
+  def initialize(senses:, impact_ratios:, activities:, extensions:, start_date: nil, end_date: nil, anchor_date: nil)
     @senses = senses
     @impact_ratios = impact_ratios
     @activities = activities
     @extensions = extensions
-    @period = period
     @start_date = start_date
     @end_date = end_date
     @anchor_date = anchor_date || Date.today
@@ -34,7 +33,6 @@ class DashboardPresenter
         impact_ratio: impact_ratios[sense.id] || (1.0 / senses.size),
         activities: activities,
         extensions: extensions,
-        period: period,
         start_date: start_date,
         end_date: end_date
       )

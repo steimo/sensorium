@@ -47,8 +47,8 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     assert extensions.size <= 3
   end
 
-  test "handles unknown period gracefully" do
-    presenter = create_presenter(period: "quarter", activities: [])
+  test "handles activities with no duration gracefully" do
+    presenter = create_presenter(activities: [])
     assert_equal 0, presenter.total_duration
   end
 
@@ -61,7 +61,6 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     impact_ratio: 0.5,
     activities: [],
     extensions: [],
-    period: "today",
     start_date: nil,
     end_date: nil
   )
@@ -72,7 +71,6 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
       impact_ratio: impact_ratio,
       activities: activities,
       extensions: extensions,
-      period: period,
       start_date: start_date || @today,
       end_date: end_date || @today
     )

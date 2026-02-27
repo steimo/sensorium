@@ -1,8 +1,7 @@
 <div class="flex justify-between items-center mb-4 gap-2 px-4 sm:px-0"
      data-controller="date-nav"
-     data-date-nav-period-value="<%= @period %>"
      data-date-nav-base-path-value="<%= authenticated_root_path %>">
-  <% parts = date_nav_title_parts(@period, @presenter.anchor_date) %>
+  <% parts = date_nav_title_parts(@presenter.anchor_date) %>
   <h1 class="text-base sm:text-2xl font-bold">
     <%= parts[:before] %>
     <button type="button"
@@ -17,11 +16,4 @@
            data-action="change->date-nav#navigate">
     <%= parts[:after] %>
   </h1>
-  <div class="flex gap-1 sm:gap-4 items-center text-sm sm:text-base">
-    <div class="flex">
-      <%= period_link("Today", "today") %>
-      <%= period_link("Week", "week") %>
-      <%= period_link("Month", "month") %>
-    </div>
-  </div>
 </div>
