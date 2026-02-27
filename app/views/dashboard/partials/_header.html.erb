@@ -1,25 +1,21 @@
-<div class="flex justify-between items-center mb-4 gap-2 px-4 sm:px-0">
-  <h1 class="text-base sm:text-2xl font-bold"><%= "#{header_mapping[@period] || @period.humanize} balance" %></h1>
+<div class="flex justify-between items-center mb-4 gap-2 px-4 sm:px-0"
+     data-controller="date-nav"
+     data-date-nav-period-value="<%= @period %>"
+     data-date-nav-base-path-value="<%= authenticated_root_path %>">
+  <h1 class="text-base sm:text-2xl font-bold">
+    <button type="button"
+            class="font-bold cursor-pointer hover:underline decoration-2 underline-offset-4 transition-colors"
+            data-action="click->date-nav#pick">
+      <%= date_nav_label(@period, @presenter.anchor_date) %>
+    </button>
+    <input type="date"
+           class="sr-only"
+           value="<%= @presenter.anchor_date.to_s %>"
+           data-date-nav-target="input"
+           data-action="change->date-nav#navigate">
+    balance
+  </h1>
   <div class="flex gap-1 sm:gap-4 items-center text-sm sm:text-base">
-    <div class="flex items-center gap-1"
-         data-controller="date-nav"
-         data-date-nav-period-value="<%= @period %>"
-         data-date-nav-base-path-value="<%= authenticated_root_path %>">
-      <%= link_to "←", date_nav_prev_path(@period, @presenter.anchor_date),
-            class: "px-2 py-1 font-semibold transition-colors #{active_nav_classes(false)}" %>
-      <button type="button"
-              class="px-2 py-1 font-semibold transition-colors cursor-pointer <%= active_nav_classes(false) %>"
-              data-action="click->date-nav#pick">
-        <%= date_nav_label(@period, @presenter.anchor_date) %>
-      </button>
-      <input type="date"
-             class="sr-only"
-             value="<%= @presenter.anchor_date.to_s %>"
-             data-date-nav-target="input"
-             data-action="change->date-nav#navigate">
-      <%= link_to "→", date_nav_next_path(@period, @presenter.anchor_date),
-            class: "px-2 py-1 font-semibold transition-colors #{active_nav_classes(false)}" %>
-    </div>
     <div class="flex">
       <%= period_link("Today", "today") %>
       <%= period_link("Week", "week") %>
