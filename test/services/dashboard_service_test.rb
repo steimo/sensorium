@@ -56,7 +56,7 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "gets activities for the week when period is week" do
-    service = DashboardService.new(@user, period: "week")
+    service = DashboardService.new(@user, view: "week")
     activities = service.activities
     assert_not_nil activities
     activities.each do |activity|
@@ -66,7 +66,7 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "gets activities for the month when period is month" do
-    service = DashboardService.new(@user, period: "month")
+    service = DashboardService.new(@user, view: "month")
     activities = service.activities
     assert_not_nil activities
     activities.each do |activity|
@@ -76,21 +76,42 @@ class DashboardServiceTest < ActiveSupport::TestCase
   end
 
   test "calculates correct date range for today" do
-    service = DashboardService.new(@user, period: "today")
+    service = DashboardService.new(@user, view: "today")
     assert_equal Date.today, service.start_date
     assert_equal Date.today, service.end_date
   end
 
   test "calculates correct date range for week" do
-    service = DashboardService.new(@user, period: "week")
+    service = DashboardService.new(@user, view: "week")
     assert_equal Date.today.beginning_of_week, service.start_date
     assert_equal Date.today.end_of_week, service.end_date
   end
 
   test "calculates correct date range for month" do
-    service = DashboardService.new(@user, period: "month")
+    service = DashboardService.new(@user, view: "month")
     assert_equal Date.today.beginning_of_month, service.start_date
     assert_equal Date.today.end_of_month, service.end_date
+  end
+
+  test "calculates date range for an arbitrary date in week view" do
+    arbitrary_date = Date.new(2025, 3, 15)
+    service = DashboardService.new(@user, view: "week", date: arbitrary_date)
+    assert_equal arbitrary_date.beginning_of_week, service.start_date
+    assert_equal arbitrary_date.end_of_week, service.end_date
+  end
+
+  test "calculates date range for an arbitrary date in month view" do
+    arbitrary_date = Date.new(2025, 3, 15)
+    service = DashboardService.new(@user, view: "month", date: arbitrary_date)
+    assert_equal arbitrary_date.beginning_of_month, service.start_date
+    assert_equal arbitrary_date.end_of_month, service.end_date
+  end
+
+  test "calculates date range for an arbitrary day" do
+    arbitrary_date = Date.new(2025, 3, 15)
+    service = DashboardService.new(@user, view: "today", date: arbitrary_date)
+    assert_equal arbitrary_date, service.start_date
+    assert_equal arbitrary_date, service.end_date
   end
 
   test "gets user extensions with impacts" do

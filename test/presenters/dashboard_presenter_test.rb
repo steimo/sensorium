@@ -10,7 +10,8 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       impact_ratios: service.impact_ratios,
       activities: service.activities,
       extensions: service.extensions,
-      period: service.period,
+      view: service.view,
+      date: service.date,
       start_date: service.start_date,
       end_date: service.end_date
     )
@@ -23,7 +24,8 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       impact_ratios: {},
       activities: [],
       extensions: [],
-      period: "today",
+      view: "today",
+      date: Date.today,
       start_date: Date.today,
       end_date: Date.today
     )
@@ -35,7 +37,8 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       impact_ratios: {},
       activities: [],
       extensions: [],
-      period: "today",
+      view: "today",
+      date: Date.today,
       start_date: Date.today,
       end_date: Date.today
     )
@@ -63,20 +66,21 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       OpenStruct.new(occurred_on: today, id: 3, duration: 0),
       OpenStruct.new(occurred_on: today, id: 2, duration: 60)
     ]
-    presenter = build_presenter(activities: activities, period: "today", start_date: today, end_date: today)
+    presenter = build_presenter(activities: activities, view: "today", start_date: today, end_date: today)
     recent = presenter.recent_activities
     assert_equal [ 3, 2, 1 ], recent.map(&:id)
   end
 
   private
 
-  def build_presenter(activities:, period:, start_date:, end_date:, senses: [])
+  def build_presenter(activities:, view:, date: Date.today, start_date:, end_date:, senses: [])
     DashboardPresenter.new(
       senses: senses,
       impact_ratios: {},
       activities: activities,
       extensions: [],
-      period: period,
+      view: view,
+      date: date,
       start_date: start_date,
       end_date: end_date
     )

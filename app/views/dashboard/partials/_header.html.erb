@@ -1,10 +1,21 @@
 <div class="flex justify-between items-center mb-4 gap-2 px-4 sm:px-0">
-  <h1 class="text-base sm:text-2xl font-bold"><%= "#{header_mapping[@period] || @period.humanize} balance" %></h1>
+  <div data-controller="datepicker" data-datepicker-view-value="<%= @view %>" class="relative">
+    <h1 class="text-base sm:text-2xl font-bold">
+      <button type="button" data-action="click->datepicker#open" class="hover:opacity-70 cursor-pointer underline decoration-dotted underline-offset-4">
+        <%= balance_title(@view, @date) %>
+      </button>
+    </h1>
+    <input type="date"
+           data-datepicker-target="input"
+           data-action="change->datepicker#navigate"
+           value="<%= @date.to_s %>"
+           class="absolute opacity-0 w-0 h-0 pointer-events-none">
+  </div>
   <div class="flex gap-1 sm:gap-4 items-center text-sm sm:text-base">
     <div class="flex">
-      <%= period_link("Today", "today") %>
-      <%= period_link("Week", "week") %>
-      <%= period_link("Month", "month") %>
+      <%= view_link("Today", "today") %>
+      <%= view_link("Week", "week") %>
+      <%= view_link("Month", "month") %>
     </div>
   </div>
 </div>

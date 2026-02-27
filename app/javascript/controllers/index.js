@@ -21,3 +21,6 @@ application.register("flash", FlashController)
 
 import StopwatchController from "./stopwatch_controller"
 application.register("stopwatch", StopwatchController)
+
+import DatepickerController from "./datepicker_controller"
+application.register("datepicker", DatepickerController)
