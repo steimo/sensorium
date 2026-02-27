@@ -1,7 +1,7 @@
 class DashboardPresenter
-  attr_reader :senses, :impact_ratios, :activities, :extensions, :period, :start_date, :end_date
+  attr_reader :senses, :impact_ratios, :activities, :extensions, :period, :start_date, :end_date, :anchor_date
 
-  def initialize(senses:, impact_ratios:, activities:, extensions:, period: "today", start_date: nil, end_date: nil)
+  def initialize(senses:, impact_ratios:, activities:, extensions:, period: "today", start_date: nil, end_date: nil, anchor_date: nil)
     @senses = senses
     @impact_ratios = impact_ratios
     @activities = activities
@@ -9,6 +9,7 @@ class DashboardPresenter
     @period = period
     @start_date = start_date
     @end_date = end_date
+    @anchor_date = anchor_date || Date.today
   end
 
   def grid_classes
