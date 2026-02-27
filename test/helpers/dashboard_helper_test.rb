@@ -1,6 +1,33 @@
 require "test_helper"
 
 class DashboardHelperTest < ActionView::TestCase
+  include ApplicationHelper
+
+  # period_link
+
+  test "period_link is active when params date matches the target date" do
+    params[:date] = Date.today.to_s
+    link = period_link("Today", Date.today)
+    assert_includes link, "underline"
+  end
+
+  test "period_link is inactive when params date does not match the target date" do
+    params[:date] = Date.today.to_s
+    link = period_link("Week", Date.today.beginning_of_week - 7)
+    assert_not_includes link, "underline"
+  end
+
+  test "period_link is active for today when no date param is present" do
+    params.delete(:date)
+    link = period_link("Today", Date.today)
+    assert_includes link, "underline"
+  end
+
+  test "period_link links to date param with target date" do
+    link = period_link("Week", Date.today.beginning_of_week)
+    assert_includes link, "date=#{Date.today.beginning_of_week}"
+  end
+
   # date_nav_title_parts – current date
 
   test "date_nav_title_parts returns Today's Balance for today" do

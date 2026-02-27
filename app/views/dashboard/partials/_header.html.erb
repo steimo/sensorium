@@ -16,4 +16,11 @@
            data-action="change->date-nav#navigate">
     <%= parts[:after] %>
   </h1>
+  <div class="flex gap-1 sm:gap-4 items-center text-sm sm:text-base">
+    <div class="flex">
+      <%= period_link("Today", Date.today) %>
+      <%= period_link("Week", Date.today.beginning_of_week) %>
+      <%= period_link("Month", Date.today.beginning_of_month) %>
+    </div>
+  </div>
 </div>
