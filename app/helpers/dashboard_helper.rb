@@ -1,4 +1,6 @@
 module DashboardHelper
+  DATE_NAV_LABELS = {"today" => "Today's", "week" => "This Week's", "month" => "This Month's"}.freeze
+
   def period_link(label, value)
     active =
       params[:period] == value ||
@@ -22,16 +24,15 @@ module DashboardHelper
     end
   end
 
-  def date_nav_title(period, date)
-    today = Date.current
-    current_day   = date == today
-    current_week  = today.beginning_of_week == date.beginning_of_week
-    current_month = today.year == date.year && today.month == date.month
-
-    case period
-    when "week"  then current_week  ? "This Week's Balance" : "Balance for #{date_nav_label(period, date)}"
-    when "month" then current_month ? "This Month's Balance" : "Balance for #{date_nav_label(period, date)}"
-    else              current_day   ? "Today's Balance"      : "Balance for #{date_nav_label(period, date)}"
-    end
+  def date_nav_title_parts(period, date)
+    today   = Date.current
+    current = case period
+              when "week"  then today.beginning_of_week == date.beginning_of_week
+              when "month" then today.year == date.year && today.month == date.month
+              else              date == today
+              end
+    labels  = DATE_NAV_LABELS
+    current ? {before: "", label: labels.fetch(period, "Today's"), after: "Balance"}
+            : {before: "Balance for", label: date_nav_label(period, date), after: ""}
   end
 end
