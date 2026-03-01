@@ -2,3 +2,8 @@ impact1:
   extension: extension1
   sense: sense1
   primary: true
+
+impact2:
+  extension: extension1
+  sense: sense2
+  primary: false

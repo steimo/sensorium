@@ -26,7 +26,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not show extensions that do not impact the given sense" do
-    other_sense = senses(:sense2)
+    other_sense = senses(:sense3)
     get new_activity_url(sense_id: other_sense.id)
     assert_response :success
     assert_select "option", text: @extension.name, count: 0

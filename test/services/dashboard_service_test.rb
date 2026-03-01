@@ -64,4 +64,53 @@ class DashboardServiceTest < ActiveSupport::TestCase
     extensions = @service.extensions
     assert_not_nil extensions
   end
+
+  test "non-primary impact senses receive partial duration credit" do
+    user = users(:default_user)
+    sense_primary = senses(:sense1)
+    sense_secondary = senses(:sense2)
+    extension = extensions(:extension1)
+
+    # extension1 has sense1 as primary and sense2 as non-primary (see fixtures)
+    activity = user.activities.create!(
+      extension: extension,
+      sense: sense_primary,
+      duration: 1000,
+      occurred_on: Date.today
+    )
+
+    service = DashboardService.new(user)
+    durations = service.sense_durations
+
+    assert_equal 1000, durations[sense_primary.id]
+    assert_equal 500, durations[sense_secondary.id]
+  ensure
+    activity&.destroy
+  end
+
+  test "primary impact weight is higher than non-primary impact weight" do
+    user = users(:default_user)
+    sense_primary = senses(:sense1)
+    sense_secondary = senses(:sense2)
+    extension = extensions(:extension1)
+
+    activity = user.activities.create!(
+      extension: extension,
+      sense: sense_primary,
+      duration: 1000,
+      occurred_on: Date.today
+    )
+
+    service = DashboardService.new(user)
+    durations = service.sense_durations
+
+    assert durations[sense_primary.id] > durations[sense_secondary.id],
+      "Primary sense duration (#{durations[sense_primary.id]}) should be greater than non-primary sense duration (#{durations[sense_secondary.id]})"
+  ensure
+    activity&.destroy
+  end
+
+  test "non-primary weight constant is 0.5" do
+    assert_equal 0.5, DashboardService::NON_PRIMARY_WEIGHT
+  end
 end

@@ -1,4 +1,6 @@
 class DashboardService
+  NON_PRIMARY_WEIGHT = 0.5
+
   attr_reader :user, :start_date, :end_date
 
   def initialize(user)
@@ -12,8 +14,25 @@ class DashboardService
   end
 
   def sense_durations
-    @sense_durations ||= senses.each_with_object({}) do |sense, hash|
-      hash[sense.id] = sense.total_duration_for_period(start_date, end_date)
+    @sense_durations ||= begin
+      sense_ids = senses.map(&:id).to_set
+      durations = senses.each_with_object({}) { |s, h| h[s.id] = 0 }
+
+      period_activities.each do |activity|
+        next unless sense_ids.include?(activity.sense_id)
+
+        durations[activity.sense_id] += activity.duration
+
+        activity.extension.impacts.each do |impact|
+          next if impact.primary?
+          next if impact.sense_id == activity.sense_id
+          next unless sense_ids.include?(impact.sense_id)
+
+          durations[impact.sense_id] += activity.duration * NON_PRIMARY_WEIGHT
+        end
+      end
+
+      durations.transform_values(&:to_i)
     end
   end
 
@@ -26,7 +45,7 @@ class DashboardService
   end
 
   def activities
-    @activities ||= user.activities.where(occurred_on: start_date..end_date)
+    @activities ||= period_activities
   end
 
   def extensions
@@ -50,5 +69,9 @@ class DashboardService
     end
 
     ratios
+  end
+
+  def period_activities
+    @period_activities ||= user.activities.where(occurred_on: start_date..end_date).includes(extension: :impacts)
   end
 end
