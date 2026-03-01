@@ -35,7 +35,7 @@
 
             <!-- Impacts/Senses section -->
             <div class="px-4 pb-3 pt-2.5 border-t border-[var(--bg-container-hover)]">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--half-way-shade)] mb-2">Senses</p>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--half-way-shade)] mb-2">Impacts</p>
               <div class="flex flex-wrap items-center gap-2">
                 <% extension.impacts.each do |impact| %>
                   <% sense_color = impact.sense.color.presence || "var(--color-default)" %>
@@ -65,7 +65,7 @@
                   <%= form_with url: settings_impacts_path, scope: :impact, class: "inline-flex items-center gap-1.5" do |f| %>
                     <%= f.hidden_field :extension_id, value: extension.id %>
                     <%= f.select :sense_id, available_senses.map { |s| [s.name, s.id] },
-                                 { prompt: "+ Add sense" },
+                                 { prompt: "+ Add" },
                                  class: "h-7 pl-2 text-xs bg-[var(--bg-container-hover)] text-[var(--foreground-color)] rounded-[var(--border-radius)] border border-[var(--color-gray-600)] cursor-pointer focus:outline-none",
                                  onchange: "this.form.submit()" %>
                   <% end %>
