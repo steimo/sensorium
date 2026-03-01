@@ -9,10 +9,7 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       senses: service.senses,
       impact_ratios: service.impact_ratios,
       activities: service.activities,
-      extensions: service.extensions,
-      period: service.period,
-      start_date: service.start_date,
-      end_date: service.end_date
+      extensions: service.extensions
     )
   end
 
@@ -22,10 +19,7 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       senses: senses,
       impact_ratios: {},
       activities: [],
-      extensions: [],
-      period: "today",
-      start_date: Date.today,
-      end_date: Date.today
+      extensions: []
     )
     assert_equal "grid-cols-1", presenter.grid_classes
 
@@ -34,10 +28,7 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       senses: senses,
       impact_ratios: {},
       activities: [],
-      extensions: [],
-      period: "today",
-      start_date: Date.today,
-      end_date: Date.today
+      extensions: []
     )
     assert_equal "grid-cols-1 md:grid-cols-3", presenter.grid_classes
   end
@@ -63,22 +54,24 @@ class DashboardPresenterTest < ActiveSupport::TestCase
       OpenStruct.new(occurred_on: today, id: 3, duration: 0),
       OpenStruct.new(occurred_on: today, id: 2, duration: 60)
     ]
-    presenter = build_presenter(activities: activities, period: "today", start_date: today, end_date: today)
+    presenter = build_presenter(activities: activities)
     recent = presenter.recent_activities
     assert_equal [ 3, 2, 1 ], recent.map(&:id)
   end
 
+  test "balance_label returns current date followed by Balance" do
+    label = @presenter.balance_label
+    assert_equal "#{Date.today.strftime("%B %-d, %Y")} Balance", label
+  end
+
   private
 
-  def build_presenter(activities:, period:, start_date:, end_date:, senses: [])
+  def build_presenter(activities:, senses: [])
     DashboardPresenter.new(
       senses: senses,
       impact_ratios: {},
       activities: activities,
-      extensions: [],
-      period: period,
-      start_date: start_date,
-      end_date: end_date
+      extensions: []
     )
   end
 end

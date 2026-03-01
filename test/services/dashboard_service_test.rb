@@ -46,7 +46,7 @@ class DashboardServiceTest < ActiveSupport::TestCase
     assert_in_delta 0.5, ratios[sense2.id], 0.01
   end
 
-  test "gets activities for today by default" do
+  test "gets activities for today" do
     activities = @service.activities
     assert_not_nil activities
     activities.each do |activity|
@@ -55,42 +55,9 @@ class DashboardServiceTest < ActiveSupport::TestCase
     end
   end
 
-  test "gets activities for the week when period is week" do
-    service = DashboardService.new(@user, period: "week")
-    activities = service.activities
-    assert_not_nil activities
-    activities.each do |activity|
-      assert activity.occurred_on >= Date.today.beginning_of_week
-      assert activity.occurred_on <= Date.today.end_of_week
-    end
-  end
-
-  test "gets activities for the month when period is month" do
-    service = DashboardService.new(@user, period: "month")
-    activities = service.activities
-    assert_not_nil activities
-    activities.each do |activity|
-      assert activity.occurred_on >= Date.today.beginning_of_month
-      assert activity.occurred_on <= Date.today.end_of_month
-    end
-  end
-
-  test "calculates correct date range for today" do
-    service = DashboardService.new(@user, period: "today")
-    assert_equal Date.today, service.start_date
-    assert_equal Date.today, service.end_date
-  end
-
-  test "calculates correct date range for week" do
-    service = DashboardService.new(@user, period: "week")
-    assert_equal Date.today.beginning_of_week, service.start_date
-    assert_equal Date.today.end_of_week, service.end_date
-  end
-
-  test "calculates correct date range for month" do
-    service = DashboardService.new(@user, period: "month")
-    assert_equal Date.today.beginning_of_month, service.start_date
-    assert_equal Date.today.end_of_month, service.end_date
+  test "uses today as date range" do
+    assert_equal Date.today, @service.start_date
+    assert_equal Date.today, @service.end_date
   end
 
   test "gets user extensions with impacts" do
