@@ -3,7 +3,8 @@ class Settings::ImpactsController < Settings::BaseController
 
   def create
     extension = current_user.extensions.find(impact_params[:extension_id])
-    impact = extension.impacts.new(sense_id: impact_params[:sense_id])
+    primary = extension.impacts.empty?
+    impact = extension.impacts.new(sense_id: impact_params[:sense_id], primary: primary)
 
     if impact.save
       redirect_to settings_extensions_path, notice: "Impact added."
