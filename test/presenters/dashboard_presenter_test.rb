@@ -61,7 +61,7 @@ class DashboardPresenterTest < ActiveSupport::TestCase
 
   test "balance_label returns current date followed by Balance" do
     label = @presenter.balance_label
-    assert_equal "#{Date.today.strftime("%B %-d, %Y")} Balance", label
+    assert_equal "Today's balance - #{Date.today.strftime("%b %-d, %Y")}", label
   end
 
   private
