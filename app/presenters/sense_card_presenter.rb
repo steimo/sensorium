@@ -1,16 +1,13 @@
 class SenseCardPresenter
-  attr_reader :sense, :index, :total_senses, :impact_ratio, :activities, :extensions, :period, :start_date, :end_date
+  attr_reader :sense, :index, :total_senses, :impact_ratio, :activities, :extensions
 
-  def initialize(sense:, index:, total_senses:, impact_ratio:, activities:, extensions:, period: "today", start_date: nil, end_date: nil)
+  def initialize(sense:, index:, total_senses:, impact_ratio:, activities:, extensions:)
     @sense = sense
     @index = index
     @total_senses = total_senses
     @impact_ratio = impact_ratio
     @activities = activities
     @extensions = extensions
-    @period = period
-    @start_date = start_date
-    @end_date = end_date
   end
 
   def opacity
