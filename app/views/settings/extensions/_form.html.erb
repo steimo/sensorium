@@ -6,7 +6,7 @@
   <div class="mb-3">
     <%= f.label :name, class: "block text-xs font-medium mb-1.5 text-[var(--half-way-shade)] uppercase tracking-wide" %>
     <%= f.text_field :name,
-        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--bg-container-hover)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-600)]",
+        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-400)]",
         placeholder: "e.g. Reading" %>
     <% if extension.errors[:name].any? %>
       <p class="mt-1 text-xs text-[var(--color-error)]"><%= extension.errors[:name].first %></p>
@@ -16,7 +16,7 @@
   <div class="mb-4">
     <%= f.label :description, class: "block text-xs font-medium mb-1.5 text-[var(--half-way-shade)] uppercase tracking-wide" %>
     <%= f.text_area :description, rows: 2,
-        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--bg-container-hover)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm resize-none focus:outline-none focus:border-[var(--color-gray-600)]",
+        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm resize-none focus:outline-none focus:border-[var(--color-gray-400)]",
         placeholder: "Optional" %>
   </div>
 
