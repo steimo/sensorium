@@ -38,7 +38,8 @@
     </button>
 
     <select class="bg-transparent border-0 text-sm text-[var(--foreground-color)] cursor-pointer p-1 max-w-[14rem] truncate rounded-[var(--border-radius)] hover:bg-[var(--bg-container-hover)] transition-colors"
-            data-stopwatch-target="extensionSelect">
+            data-stopwatch-target="extensionSelect"
+            data-action="change->stopwatch#onSelectChange">
       <option value="">Track activity...</option>
       <% stopwatch_extensions.each do |extension| %>
         <option value="<%= extension.id %>" data-sense-id="<%= extension.primary_sense.id %>">

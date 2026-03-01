@@ -117,6 +117,18 @@ export default class extends Controller {
         this.timer = setInterval(() => this.updateDisplay(this.totalElapsedMs(state)), 1000)
     }
 
+    onSelectChange() {
+        const state = this.loadState()
+
+        if (state && (state.status === "running" || state.status === "paused")) {
+            this.discard()
+        }
+
+        if (this.extensionSelectTarget.value) {
+            this.start()
+        }
+    }
+
     updateDisplay(elapsedMs) {
         const totalSeconds = Math.floor(elapsedMs / 1000)
         const hours = Math.floor(totalSeconds / 3600)
