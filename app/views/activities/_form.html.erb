@@ -6,7 +6,7 @@
     <%= form.select :extension_id,
                     extensions.map { |e| [e.name, e.id] },
                     { prompt: "Select an extension..." },
-                    class: "w-full pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                    class: "w-full pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
     <% if activity.errors[:extension].any? %>
       <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:extension].first %></p>
     <% end %>
@@ -21,12 +21,12 @@
                             step: 1,
                             value: activity.persisted? ? activity.duration_display_value : 30,
                             data: { duration_target: "input" },
-                            class: "flex-1 px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
+                            class: "flex-1 px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
       <%= form.select :duration_unit,
                       [["sec", "seconds"], ["min", "minutes"], ["hr", "hours"]],
                       { selected: activity.persisted? ? activity.duration_display_unit : "minutes" },
                       data: { duration_target: "unit", action: "change->duration#switchUnit" },
-                      class: "pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                      class: "pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
     </div>
     <% if activity.errors[:duration].any? %>
       <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:duration].first %></p>
@@ -37,7 +37,7 @@
     <%= form.label :occurred_on, "Date", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
     <%= form.date_field :occurred_on,
                         value: activity.persisted? ? activity.occurred_on : Date.today,
-                        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer" %>
+                        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
     <% if activity.errors[:occurred_on].any? %>
       <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:occurred_on].first %></p>
     <% end %>
@@ -47,7 +47,7 @@
     <%= form.label :notes, "Notes (optional)", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
     <%= form.text_area :notes,
                        rows: 3,
-                       class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-400)] bg-[var(--bg-container)] text-[var(--foreground-color)]" %>
+                       class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
   </div>
 
   <div class="flex gap-3 justify-end">
