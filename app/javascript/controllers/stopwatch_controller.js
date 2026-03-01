@@ -118,6 +118,7 @@ export default class extends Controller {
     }
 
     onSelectChange() {
+        this.extensionSelectTarget.blur();
         const state = this.loadState()
 
         if (state && (state.status === "running" || state.status === "paused")) {
