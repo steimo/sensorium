@@ -38,11 +38,8 @@ class SenseCardPresenter
     @sense_activities ||= activities.select { |a| a.sense_id == sense.id }
   end
 
-  def top_extensions
-    @top_extensions ||= begin
-      extension_durations = sense_activities.group_by(&:extension_id).transform_values { |acts| acts.sum(&:duration) }
-      extension_durations.sort_by { |_, duration| -duration }.take(3)
-    end
+  def streak
+    @streak ||= sense.activity_streak
   end
 
   def total_duration

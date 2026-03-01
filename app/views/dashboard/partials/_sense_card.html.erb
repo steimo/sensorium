@@ -43,20 +43,16 @@
     </div>
 
     <div class="flex-1 overflow-y-auto mb-3">
-      <% if card.top_extensions.any? %>
-        <div class="text-xs font-semibold mb-2 opacity-75">Top activities:</div>
-        <div class="space-y-1">
-          <% card.top_extensions.each do |ext_id, duration| %>
-            <% extension = card.extensions.find { |e| e.id == ext_id } %>
-            <% next unless extension %>
-            <% activity = card.sense_activities.select { |a| a.extension_id == ext_id }.max_by(&:occurred_on) %>
-            <%= link_to edit_activity_path(activity), data: { turbo_frame: "modal" }, class: "group flex items-center justify-between w-full text-left px-2 py-1 rounded-[var(--border-radius)] text-sm hover:bg-[var(--bg-hover-overlay)] transition-colors" do %>
-              <span><%= extension.name %> (<%= format_duration(duration) %>)</span>
-            <% end %>
-          <% end %>
+      <% if card.streak > 0 %>
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🔥</span>
+          <div>
+            <div class="text-lg font-bold"><%= card.streak %></div>
+            <div class="text-xs opacity-75"><%= pluralize(card.streak, "day") %> streak</div>
+          </div>
         </div>
       <% else %>
-        <div class="text-xs opacity-50 italic">No activities yet</div>
+        <div class="text-xs opacity-50 italic">Start your streak today!</div>
       <% end %>
     </div>
 

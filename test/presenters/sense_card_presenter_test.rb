@@ -2,7 +2,7 @@ require "test_helper"
 
 class SenseCardPresenterTest < ActiveSupport::TestCase
   def setup
-    @sense = OpenStruct.new(id: 1, name: "Sight", color: "#FF0000")
+    @sense = OpenStruct.new(id: 1, name: "Sight", color: "#FF0000", activity_streak: 0)
   end
 
   test "calculates opacity correctly" do
@@ -39,11 +39,10 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     assert_equal 50, percentage
   end
 
-  test "returns top extensions" do
-    presenter = create_presenter
-    extensions = presenter.top_extensions
-    assert_kind_of Array, extensions
-    assert extensions.size <= 3
+  test "returns streak from sense" do
+    sense_with_streak = OpenStruct.new(id: 1, name: "Sight", color: "#FF0000", activity_streak: 5)
+    presenter = create_presenter(sense: sense_with_streak)
+    assert_equal 5, presenter.streak
   end
 
   test "handles activities correctly" do

@@ -18,6 +18,25 @@ class Sense < ApplicationRecord
     total_duration_for_period(Date.today)
   end
 
+  def activity_streak
+    dates = activities.where(occurred_on: ..Date.today).order(occurred_on: :desc).distinct.pluck(:occurred_on)
+    return 0 if dates.empty?
+
+    streak = 0
+    expected_date = dates.first
+
+    dates.each do |date|
+      if date == expected_date
+        streak += 1
+        expected_date -= 1
+      else
+        break
+      end
+    end
+
+    streak
+  end
+
   private
 
   def record_limit
