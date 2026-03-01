@@ -2,3 +2,7 @@ extension1:
   name: "Writing"
   description: "A writing extension"
   user: default_user
+extension2:
+  name: "Reading"
+  description: "A reading extension"
+  user: default_user
