@@ -68,6 +68,8 @@ export default class extends Controller {
     }
 
     discard() {
+        if (!confirm("Are you sure you want to discard this?")) return
+
         this.clearTimer()
         localStorage.removeItem(this.storageKeyValue)
         this.displayTarget.textContent = "00:00:00"
