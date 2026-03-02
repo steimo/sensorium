@@ -41,10 +41,14 @@
             data-stopwatch-target="extensionSelect"
             data-action="change->stopwatch#onSelectChange">
       <option value="">Track activity...</option>
-      <% stopwatch_extensions.each do |extension| %>
-        <option value="<%= extension.id %>" data-sense-id="<%= extension.primary_sense.id %>">
-          <%= extension.name %>
-        </option>
+      <% stopwatch_extensions.group_by(&:primary_sense).each do |sense, extensions| %>
+        <optgroup label="<%= sense.name %>">
+          <% extensions.each do |extension| %>
+            <option value="<%= extension.id %>" data-sense-id="<%= sense.id %>">
+              <%= extension.name %>
+            </option>
+          <% end %>
+        </optgroup>
       <% end %>
     </select>
 
