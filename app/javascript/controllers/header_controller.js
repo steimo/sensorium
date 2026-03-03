@@ -29,11 +29,21 @@ export default class extends Controller {
             this.applyMobileScrollEffect(scrolled)
         } else {
             if (scrolled) {
-                this.element.classList.remove('border-transparent')
-                this.element.classList.add('border-[var(--half-way-shade)]')
+                this.element.classList.remove('border-transparent', 'bg-transparent')
+                this.element.classList.add(
+                    'border-[var(--half-way-shade)]',
+                    'bg-[var(--bg-main)]/70',
+                    'backdrop-blur-md',
+                    'backdrop-saturate-150'
+                )
             } else {
-                this.element.classList.remove('border-[var(--half-way-shade)]')
-                this.element.classList.add('border-transparent')
+                this.element.classList.remove(
+                    'border-[var(--half-way-shade)]',
+                    'bg-[var(--bg-main)]/70',
+                    'backdrop-blur-md',
+                    'backdrop-saturate-150'
+                )
+                this.element.classList.add('border-transparent', 'bg-transparent')
             }
         }
     }

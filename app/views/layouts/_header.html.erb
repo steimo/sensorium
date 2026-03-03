@@ -1,14 +1,24 @@
+<% authenticated = local_assigns[:authenticated] %>
+
 <header
   data-controller="header"
-  class="fixed top-0 inset-x-0 mx-auto h-12 max-w-7xl px-4 z-50 shadow-xs border-b border-transparent transition-all duration-200"
-  style="backdrop-filter: blur(8px);">
+  class="fixed top-0 inset-x-0 mx-auto h-12 max-w-7xl px-4 z-50 bg-transparent shadow-xs border-b border-transparent <%= 'transition-all duration-200' if authenticated %>">
   <div class="h-full flex items-center justify-between">
     <h1 class="text-2xl font-bold">
-      <%= link_to "Sensorium", dashboard_path, class: "inline-block no-underline #{active_nav_classes(request.path == dashboard_path || request.path == authenticated_root_path)}" %>
+      <% root_path = authenticated ? dashboard_path : unauthenticated_root_path %>
+      <%= link_to "Sensorium", root_path, class: "inline-block no-underline #{authenticated ? active_nav_classes(request.path == dashboard_path || request.path == authenticated_root_path) : 'hover:text-[var(--foreground-color-titles)]'}" %>
     </h1>
-    <div class="flex items-center gap-4">
-      <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?("/settings"))}" %>
-      <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
-    </div>
+
+    <% if authenticated %>
+      <div class="flex items-center gap-4">
+        <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?('/settings'))}" %>
+        <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
+      </div>
+    <% else %>
+      <nav class="flex gap-4 text-sm">
+        <%= link_to "Sign in", new_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
+        <%= link_to "Sign up", new_user_registration_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
+      </nav>
+    <% end %>
   </div>
 </header>

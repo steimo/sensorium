@@ -3,18 +3,7 @@
 <%= render "layouts/head" %>
 
 <body>
-<header class="fixed top-0 inset-x-0 mx-auto h-12 max-w-7xl px-4 z-50 shadow-xs border-b border-transparent"
-        style="backdrop-filter: blur(8px);">
-  <div class="h-full flex items-center justify-between">
-    <h1 class="text-2xl font-bold">
-      <%= link_to "Sensorium", unauthenticated_root_path, class: "inline-block no-underline hover:text-[var(--foreground-color-titles)]" %>
-    </h1>
-    <nav class="flex gap-4 text-sm">
-      <%= link_to "Sign in", new_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
-      <%= link_to "Sign up", new_user_registration_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
-    </nav>
-  </div>
-</header>
+<%= render "layouts/header", authenticated: false %>
 <div class="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2 pointer-events-none" aria-live="polite">
   <%= render "shared/flash" %>
 </div>

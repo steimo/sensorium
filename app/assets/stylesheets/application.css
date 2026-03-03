@@ -47,13 +47,11 @@
     
     /* Noise patterns */
     --noise-bf90: url("noise-bf90.svg");
-    --noise-bf60: url("noise-bf60.svg");
-    --noise-bf40: url("noise-bf40.svg");
 }
 
 body {
     font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-    background-color: var(--bg-main);
+    background: url("noise-bg.svg") repeat, var(--bg-main);
     color: var(--foreground-color);
 }
 
