@@ -2,7 +2,7 @@
      style="--sense-color: <%= card.sense.color || 'var(--color-default)' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
   <div class="absolute inset-0 pointer-events-none opacity-30"
-       style="background: var(--noise-bf40); mix-blend-mode: overlay;"></div>
+       style="background: var(--noise-bf90); mix-blend-mode: overlay;"></div>
 
   <div class="absolute inset-0 pointer-events-none"
        style="background-color: var(--sense-color); opacity: var(--bg-opacity);">
@@ -10,7 +10,7 @@
     <% if card.has_overflow? %>
       <%
         overflow_base_style = "absolute pointer-events-none opacity-60"
-        overflow_bg_style = "background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf40);"
+        overflow_bg_style = "background: linear-gradient(to right, var(--sense-color), var(--sense-color)), var(--noise-bf90);"
         overflow_size_calc = "calc(var(--overflow-size) / 2)"
       %>
 
