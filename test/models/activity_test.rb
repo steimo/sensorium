@@ -6,11 +6,6 @@ class ActivityTest < ActiveSupport::TestCase
     assert_equal (activity.ended_at - activity.started_at).to_i, activity.duration
   end
 
-  test "duration is nil when ended_at is not set" do
-    activity = Activity.new(started_at: Time.current)
-    assert_nil activity.duration
-  end
-
   test "duration_in_hours converts seconds to hours" do
     activity = activities(:reading)
     assert_equal activity.duration / 3600.0, activity.duration_in_hours
@@ -38,14 +33,15 @@ class ActivityTest < ActiveSupport::TestCase
     assert_includes activity.errors[:ended_at], "must be greater than #{activity.started_at}"
   end
 
-  test "is valid without ended_at" do
+  test "is invalid without ended_at" do
     activity = Activity.new(
       user: users(:default_user),
       extension: extensions(:extension1),
       sense: senses(:sense1),
       started_at: Time.current
     )
-    assert activity.valid?
+    assert_not activity.valid?
+    assert_includes activity.errors[:ended_at], "can't be blank"
   end
 
   test "duration_display_unit returns hours when duration is divisible by 3600" do

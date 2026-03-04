@@ -4,7 +4,8 @@ class Activity < ApplicationRecord
   belongs_to :sense
 
   validates :started_at, presence: true
-  validates :ended_at, comparison: { greater_than: :started_at }, allow_nil: true, if: :started_at
+  validates :ended_at, presence: true
+  validates :ended_at, comparison: { greater_than: :started_at }, if: :started_at
 
   def duration
     return nil unless started_at && ended_at
