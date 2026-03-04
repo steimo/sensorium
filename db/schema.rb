@@ -10,10 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_04_115732) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_04_140000) do
   create_table "activities", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.datetime "ended_at"
+    t.datetime "ended_at", null: false
     t.integer "extension_id", null: false
     t.text "notes"
     t.integer "sense_id", null: false
