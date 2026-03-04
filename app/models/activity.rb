@@ -3,19 +3,24 @@ class Activity < ApplicationRecord
   belongs_to :extension
   belongs_to :sense
 
-  validates :duration, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 86400 }
   validates :started_at, presence: true
+  validates :ended_at, comparison: { greater_than: :started_at }, allow_nil: true, if: :started_at
+
+  def duration
+    return nil unless started_at && ended_at
+    (ended_at - started_at).to_i
+  end
 
   def duration_in_seconds
-    duration.to_i
+    duration&.to_i
   end
 
   def duration_in_minutes
-    duration / 60.0
+    duration && (duration / 60.0)
   end
 
   def duration_in_hours
-    duration / 3600.0
+    duration && (duration / 3600.0)
   end
 
   def duration_display_unit

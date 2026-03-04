@@ -56,8 +56,8 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       user: @user,
       extension: @extension,
       sense: @sense,
-      started_at: Time.current,
-      duration: 30
+      started_at: 30.minutes.ago,
+      ended_at: Time.current
     )
 
     assert_difference("Activity.count") do
@@ -93,7 +93,8 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       activity: {
         extension_id: @extension.id,
         sense_id: @sense.id,
-        duration: 90000
+        started_at: Time.current,
+        ended_at: 1.hour.ago
       }
     }
 
@@ -104,7 +105,6 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     post activities_url, params: {
       activity: {
         sense_id: @sense.id,
-        duration: 30,
         started_at: Time.current
       }
     }
@@ -125,14 +125,14 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
 
   test "should update activity" do
     patch activity_url(@activity), params: {
-      activity: { duration: 120 }
+      activity: { started_at: "2024-05-15T10:00", ended_at: "2024-05-15T12:00" }
     }
     assert_redirected_to dashboard_path
   end
 
   test "should not update activity with invalid params" do
     patch activity_url(@activity), params: {
-      activity: { duration: -5 }
+      activity: { started_at: "2024-05-15T12:00", ended_at: "2024-05-15T10:00" }
     }
     assert_response :unprocessable_entity
   end

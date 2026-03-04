@@ -12,27 +12,6 @@
     <% end %>
   </div>
 
-  <div class="mb-4" data-controller="duration">
-    <%= form.label :duration, "Duration", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
-    <div class="flex gap-2">
-      <%= form.number_field :duration,
-                            min: 0,
-                            max: 1440,
-                            step: 1,
-                            value: activity.persisted? ? activity.duration_display_value : 30,
-                            data: { duration_target: "input" },
-                            class: "flex-1 px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
-      <%= form.select :duration_unit,
-                      [["sec", "seconds"], ["min", "minutes"], ["hr", "hours"]],
-                      { selected: activity.persisted? ? activity.duration_display_unit : "minutes" },
-                      data: { duration_target: "unit", action: "change->duration#switchUnit" },
-                      class: "pl-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
-    </div>
-    <% if activity.errors[:duration].any? %>
-      <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:duration].first %></p>
-    <% end %>
-  </div>
-
   <div class="mb-4">
     <%= form.label :started_at, "Started at", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
     <%= form.datetime_field :started_at,
@@ -48,6 +27,9 @@
     <%= form.datetime_field :ended_at,
                             value: activity.persisted? ? activity.ended_at&.strftime("%Y-%m-%dT%H:%M") : nil,
                             class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
+    <% if activity.errors[:ended_at].any? %>
+      <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:ended_at].first %></p>
+    <% end %>
   </div>
 
   <div class="mb-4">

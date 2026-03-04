@@ -90,13 +90,7 @@ class ActivitiesController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def activity_params
-    permitted = params.require(:activity).permit(:duration, :duration_unit, :started_at, :ended_at, :extension_id, :sense_id, :notes)
-    permitted[:duration] = case permitted[:duration_unit]
-                           when "hours"   then (permitted[:duration].to_f * 3600).round
-                           when "minutes" then (permitted[:duration].to_f * 60).round
-                           else                permitted[:duration].to_i
-                           end
-    permitted.except(:duration_unit)
+    params.require(:activity).permit(:started_at, :ended_at, :extension_id, :sense_id, :notes)
   end
 
   def quick_add_activity
@@ -109,7 +103,6 @@ class ActivitiesController < ApplicationController
     current_user.activities.create!(
       extension: extension,
       sense: sense,
-      duration: params[:duration].to_i,
       started_at: now - params[:duration].to_i,
       ended_at: now
     )
