@@ -5,6 +5,7 @@ class Activity < ApplicationRecord
 
   validates :duration, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 86400 }
   validates :started_at, presence: true
+  validate :ended_at_after_started_at, if: -> { ended_at.present? && started_at.present? }
 
   def duration_in_seconds
     duration.to_i
@@ -35,5 +36,11 @@ class Activity < ApplicationRecord
     when "minutes" then duration / 60
     else                duration
     end
+  end
+
+  private
+
+  def ended_at_after_started_at
+    errors.add(:ended_at, "must be after started at") if ended_at <= started_at
   end
 end

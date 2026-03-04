@@ -68,4 +68,42 @@ class ActivityTest < ActiveSupport::TestCase
     activity = Activity.new(duration: 5430)
     assert_equal 5430, activity.duration_display_value
   end
+
+  test "validates ended_at is after started_at" do
+    activity = Activity.new(
+      user: users(:default_user),
+      extension: extensions(:extension1),
+      sense: senses(:sense1),
+      duration: 3600,
+      started_at: Time.current,
+      ended_at: Time.current - 1.hour
+    )
+    assert_not activity.valid?
+    assert_includes activity.errors[:ended_at], "must be after started at"
+  end
+
+  test "validates ended_at cannot equal started_at" do
+    now = Time.current
+    activity = Activity.new(
+      user: users(:default_user),
+      extension: extensions(:extension1),
+      sense: senses(:sense1),
+      duration: 0,
+      started_at: now,
+      ended_at: now
+    )
+    assert_not activity.valid?
+    assert_includes activity.errors[:ended_at], "must be after started at"
+  end
+
+  test "validates ended_at can be nil" do
+    activity = Activity.new(
+      user: users(:default_user),
+      extension: extensions(:extension1),
+      sense: senses(:sense1),
+      duration: 3600,
+      started_at: Time.current
+    )
+    assert activity.valid?
+  end
 end

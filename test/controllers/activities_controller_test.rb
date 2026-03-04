@@ -154,4 +154,41 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to dashboard_url
     assert_match /successfully destroyed/, flash[:notice]
   end
+
+  test "should compute duration from timestamps when ended_at is provided" do
+    started = Time.current
+    ended = started + 2.hours
+    assert_difference("Activity.count") do
+      post activities_url, params: {
+        activity: {
+          extension_id: @extension.id,
+          sense_id: @sense.id,
+          duration: 30,
+          duration_unit: "minutes",
+          started_at: started.strftime("%Y-%m-%dT%H:%M"),
+          ended_at: ended.strftime("%Y-%m-%dT%H:%M")
+        }
+      }
+    end
+    assert_redirected_to dashboard_path
+    assert_equal 7200, Activity.last.duration
+  end
+
+  test "should not create activity when ended_at is before started_at" do
+    started = Time.current
+    ended = started - 1.hour
+    assert_no_difference("Activity.count") do
+      post activities_url, params: {
+        activity: {
+          extension_id: @extension.id,
+          sense_id: @sense.id,
+          duration: 30,
+          duration_unit: "minutes",
+          started_at: started.strftime("%Y-%m-%dT%H:%M"),
+          ended_at: ended.strftime("%Y-%m-%dT%H:%M")
+        }
+      }
+    end
+    assert_response :unprocessable_entity
+  end
 end
