@@ -1,11 +1,12 @@
 class DashboardPresenter
-  attr_reader :senses, :impact_ratios, :activities, :extensions
+  attr_reader :senses, :impact_ratios, :activities, :extensions, :yearly_activity_dates
 
-  def initialize(senses:, impact_ratios:, activities:, extensions:)
+  def initialize(senses:, impact_ratios:, activities:, extensions:, yearly_activity_dates: [])
     @senses = senses
     @impact_ratios = impact_ratios
     @activities = activities
     @extensions = extensions
+    @yearly_activity_dates = yearly_activity_dates
   end
 
   def balance_label
