@@ -79,3 +79,8 @@ body {
     scrollbar-width: thin;
     scrollbar-color: var(--bg-container-hover) var(--bg-main);
 }
+
+/* Inverting color of default html date picker icon */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
