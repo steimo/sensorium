@@ -12,24 +12,26 @@
     <% end %>
   </div>
 
-  <div class="mb-4">
-    <%= form.label :started_at, "Started at", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
-    <%= form.datetime_field :started_at,
-                            value: activity.persisted? ? activity.started_at&.strftime("%Y-%m-%dT%H:%M") : Time.current.strftime("%Y-%m-%dT%H:%M"),
-                            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
-    <% if activity.errors[:started_at].any? %>
-      <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:started_at].first %></p>
-    <% end %>
-  </div>
+  <div class="mb-4 flex flex-col sm:flex-row gap-4">
+    <div class="flex-1">
+      <%= form.label :started_at, "Started at", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
+      <%= form.datetime_field :started_at,
+                              value: activity.persisted? ? activity.started_at&.strftime("%Y-%m-%dT%H:%M") : Time.current.strftime("%Y-%m-%dT%H:%M"),
+                              class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
+      <% if activity.errors[:started_at].any? %>
+        <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:started_at].first %></p>
+      <% end %>
+    </div>
 
-  <div class="mb-4">
-    <%= form.label :ended_at, "Ended at", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
-    <%= form.datetime_field :ended_at,
-                            value: activity.persisted? ? activity.ended_at&.strftime("%Y-%m-%dT%H:%M") : Time.current.strftime("%Y-%m-%dT%H:%M"),
-                            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
-    <% if activity.errors[:ended_at].any? %>
-      <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:ended_at].first %></p>
-    <% end %>
+    <div class="flex-1">
+      <%= form.label :ended_at, "Ended at", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
+      <%= form.datetime_field :ended_at,
+                              value: activity.persisted? ? activity.ended_at&.strftime("%Y-%m-%dT%H:%M") : Time.current.strftime("%Y-%m-%dT%H:%M"),
+                              class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] cursor-pointer focus:outline-none focus:border-[var(--color-gray-400)]" %>
+      <% if activity.errors[:ended_at].any? %>
+        <p class="mt-1 text-xs text-[var(--color-error)]"><%= activity.errors[:ended_at].first %></p>
+      <% end %>
+    </div>
   </div>
 
   <div class="mb-4">
