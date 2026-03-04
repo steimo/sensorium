@@ -11,9 +11,9 @@ class ReplaceOccurredOnWithStartedAtAndEndedAt < ActiveRecord::Migration[8.1]
 
     change_column_null :activities, :started_at, false
 
-    remove_index :activities, [ :user_id, :occurred_on ]
+    remove_index :activities, [:user_id, :occurred_on]
     remove_column :activities, :occurred_on, :date
 
-    add_index :activities, [ :user_id, :started_at ]
+    add_index :activities, [:user_id, :started_at]
   end
 end
