@@ -3,8 +3,6 @@ class Activity < ApplicationRecord
   belongs_to :extension
   belongs_to :sense
 
-  self.ignored_columns = [:duration]
-
   validates :started_at, presence: true
   validates :ended_at, comparison: { greater_than: :started_at }, allow_nil: true, if: :started_at
 
