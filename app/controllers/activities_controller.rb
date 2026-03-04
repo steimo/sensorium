@@ -102,12 +102,16 @@ class ActivitiesController < ApplicationController
   def quick_add_activity
     extension = current_user.extensions.find_by(id: params[:extension_id])
     sense = current_user.senses.find_by(id: params[:sense_id])
+    now = Time.current
 
     redirect_to(dashboard_path) and return unless extension && sense
 
     current_user.activities.create!(
-      extension: extension, sense: sense,
-      duration: params[:duration].to_i, started_at: Time.current
+      extension: extension,
+      sense: sense,
+      duration: params[:duration].to_i,
+      started_at: now - params[:duration].to_i,
+      ended_at: now
     )
     flash[:notice] = "Added time!"
 
