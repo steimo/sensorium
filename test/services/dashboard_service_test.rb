@@ -50,8 +50,8 @@ class DashboardServiceTest < ActiveSupport::TestCase
     activities = @service.activities
     assert_not_nil activities
     activities.each do |activity|
-      assert activity.occurred_on >= Date.today
-      assert activity.occurred_on <= Date.today
+      assert activity.started_at >= Date.today.beginning_of_day
+      assert activity.started_at <= Date.today.end_of_day
     end
   end
 

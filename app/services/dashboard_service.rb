@@ -26,7 +26,7 @@ class DashboardService
   end
 
   def activities
-    @activities ||= user.activities.where(occurred_on: start_date..end_date)
+    @activities ||= user.activities.where(started_at: start_date.beginning_of_day..end_date.end_of_day)
   end
 
   def extensions

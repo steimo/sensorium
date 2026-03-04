@@ -11,7 +11,7 @@ class Sense < ApplicationRecord
 
   def total_duration_for_period(start_date, end_date = nil)
     end_date ||= start_date
-    activities.where(occurred_on: start_date..end_date).sum(:duration)
+    activities.where(started_at: start_date.beginning_of_day..end_date.end_of_day).sum(:duration)
   end
 
   def total_duration_today

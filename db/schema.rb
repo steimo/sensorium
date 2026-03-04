@@ -10,19 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_13_162914) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_04_092427) do
   create_table "activities", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "duration", default: 0, null: false
+    t.datetime "ended_at"
     t.integer "extension_id", null: false
     t.text "notes"
-    t.date "occurred_on", null: false
     t.integer "sense_id", null: false
+    t.datetime "started_at", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["extension_id"], name: "index_activities_on_extension_id"
     t.index ["sense_id"], name: "index_activities_on_sense_id"
-    t.index ["user_id", "occurred_on"], name: "index_activities_on_user_id_and_occurred_on"
+    t.index ["user_id", "started_at"], name: "index_activities_on_user_id_and_started_at"
     t.index ["user_id"], name: "index_activities_on_user_id"
   end
 

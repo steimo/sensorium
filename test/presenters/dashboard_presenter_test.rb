@@ -47,12 +47,12 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert recent.size <= 5
   end
 
-  test "recent_activities orders by occurred_on then id descending for consistent tiebreaking" do
-    today = Date.today
+  test "recent_activities orders by started_at then id descending for consistent tiebreaking" do
+    now = Time.current
     activities = [
-      OpenStruct.new(occurred_on: today, id: 1, duration: 30),
-      OpenStruct.new(occurred_on: today, id: 3, duration: 0),
-      OpenStruct.new(occurred_on: today, id: 2, duration: 60)
+      OpenStruct.new(started_at: now, id: 1, duration: 30),
+      OpenStruct.new(started_at: now, id: 3, duration: 0),
+      OpenStruct.new(started_at: now, id: 2, duration: 60)
     ]
     presenter = build_presenter(activities: activities)
     recent = presenter.recent_activities

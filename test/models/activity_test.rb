@@ -22,7 +22,7 @@ class ActivityTest < ActiveSupport::TestCase
       extension: extensions(:extension1),
       sense: senses(:sense1),
       duration: 86401,
-      occurred_on: Date.today
+      started_at: Time.current
     )
     assert_not activity.valid?
     assert_includes activity.errors[:duration], "must be less than or equal to 86400"
@@ -34,7 +34,7 @@ class ActivityTest < ActiveSupport::TestCase
       extension: extensions(:extension1),
       sense: senses(:sense1),
       duration: 86400,
-      occurred_on: Date.today
+      started_at: Time.current
     )
     assert activity.valid?
   end

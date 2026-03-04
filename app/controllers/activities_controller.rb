@@ -7,7 +7,7 @@ class ActivitiesController < ApplicationController
     @current_page = (params[:page] || 1).to_i
     @current_page = 1 if @current_page < 1
     @activities = current_user.activities
-                               .order(occurred_on: :desc, id: :desc)
+                               .order(started_at: :desc, id: :desc)
                                .offset((@current_page - 1) * per_page)
                                .limit(per_page)
     @total_pages = (current_user.activities.count / per_page.to_f).ceil
@@ -90,7 +90,7 @@ class ActivitiesController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def activity_params
-    permitted = params.require(:activity).permit(:duration, :duration_unit, :occurred_on, :extension_id, :sense_id, :notes)
+    permitted = params.require(:activity).permit(:duration, :duration_unit, :started_at, :ended_at, :extension_id, :sense_id, :notes)
     permitted[:duration] = case permitted[:duration_unit]
                            when "hours"   then (permitted[:duration].to_f * 3600).round
                            when "minutes" then (permitted[:duration].to_f * 60).round
@@ -107,7 +107,7 @@ class ActivitiesController < ApplicationController
 
     current_user.activities.create!(
       extension: extension, sense: sense,
-      duration: params[:duration].to_i, occurred_on: Date.today
+      duration: params[:duration].to_i, started_at: Time.current
     )
     flash[:notice] = "Added time!"
 
