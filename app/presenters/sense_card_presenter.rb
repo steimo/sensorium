@@ -40,13 +40,13 @@ class SenseCardPresenter
 
   def top_extensions
     @top_extensions ||= begin
-      extension_durations = sense_activities.group_by(&:extension_id).transform_values { |acts| acts.sum(&:duration) }
+      extension_durations = sense_activities.group_by(&:extension_id).transform_values { |acts| acts.sum { |a| a.duration.to_i } }
       extension_durations.sort_by { |_, duration| -duration }.take(3)
     end
   end
 
   def total_duration
-    @total_duration ||= sense_activities.sum(&:duration)
+    @total_duration ||= sense_activities.sum { |a| a.duration.to_i }
   end
 
   def ratio_percentage
