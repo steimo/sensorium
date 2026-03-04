@@ -4,15 +4,24 @@
     <div class="flex items-center gap-2 text-sm">
       <span class="font-semibold text-[var(--foreground-color)]"><%= activity.extension&.name %></span>
       <span class="text-[var(--foreground-color)] opacity-60">→ <%= activity.sense&.name %></span>
-      <span class="text-[var(--foreground-color)] opacity-40">• <%= format_duration(activity.duration) %></span>
     </div>
     <% if activity.notes.present? %>
       <div class="text-xs text-[var(--foreground-color)] opacity-70 truncate" title="<%= activity.notes %>"><%= activity.notes %></div>
     <% end %>
-    <time class="text-xs text-[var(--foreground-color)] opacity-50"
-          title="<%= activity.created_at.strftime("%-d %b %Y, %H:%M") %>">
-      <%= activity.created_at > 7.days.ago ? time_ago_in_words(activity.created_at) + " ago" : activity.created_at.strftime("%-d %b %Y") %>
-    </time>
+    <div class="flex items-center gap-2 mt-0.5">
+      <% if activity.started_at && activity.ended_at %>
+        <span class="text-xs text-[var(--foreground-color)] opacity-50 tabular-nums">
+          <%= activity.started_at.strftime("%H:%M") %> → <%= activity.ended_at.strftime("%H:%M") %>
+        </span>
+        <span class="text-xs text-[var(--foreground-color)] opacity-30">•</span>
+        <span class="text-xs text-[var(--foreground-color)] opacity-50 font-medium tabular-nums"><%= format_duration(activity.duration) %></span>
+        <span class="text-xs text-[var(--foreground-color)] opacity-30">•</span>
+      <% end %>
+      <time class="text-xs text-[var(--foreground-color)] opacity-40"
+            title="<%= activity.created_at.strftime("%-d %b %Y, %H:%M") %>">
+        <%= activity.created_at > 7.days.ago ? time_ago_in_words(activity.created_at) + " ago" : activity.created_at.strftime("%-d %b %Y") %>
+      </time>
+    </div>
   </div>
   <div class="flex items-center gap-3 flex-shrink-0 opacity-0 group-hover:opacity-60 [@media(hover:none)]:opacity-60 transition-opacity mt-1">
     <%= link_to "Edit", edit_activity_path(activity), class: "text-xs text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors", data: { turbo_frame: "modal" } %>
