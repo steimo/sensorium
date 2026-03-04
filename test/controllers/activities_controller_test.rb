@@ -56,7 +56,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       user: @user,
       extension: @extension,
       sense: @sense,
-      occurred_on: Date.today,
+      started_at: Time.current,
       duration: 30
     )
 
@@ -105,7 +105,7 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       activity: {
         sense_id: @sense.id,
         duration: 30,
-        occurred_on: Date.today
+        started_at: Time.current
       }
     }
 

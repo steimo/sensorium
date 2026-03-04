@@ -4,7 +4,7 @@ class Activity < ApplicationRecord
   belongs_to :sense
 
   validates :duration, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 86400 }
-  validates :occurred_on, presence: true
+  validates :started_at, presence: true
 
   def duration_in_seconds
     duration.to_i

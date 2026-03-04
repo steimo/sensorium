@@ -71,11 +71,11 @@ class SenseCardPresenterTest < ActiveSupport::TestCase
     )
   end
 
-  def create_activity(sense_id: 1, duration: 60, occurred_on: Date.today, extension_id: 1)
+  def create_activity(sense_id: 1, duration: 60, started_at: Time.current, extension_id: 1)
     OpenStruct.new(
       sense_id: sense_id,
       duration: duration,
-      occurred_on: occurred_on,
+      started_at: started_at,
       extension_id: extension_id
     )
   end
