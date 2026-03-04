@@ -59,6 +59,29 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal [ 3, 2, 1 ], recent.map(&:id)
   end
 
+  test "yearly_activity_dates returns dates passed to presenter" do
+    today = Date.today
+    yesterday = today - 1
+    presenter = DashboardPresenter.new(
+      senses: [],
+      impact_ratios: {},
+      activities: [],
+      extensions: [],
+      yearly_activity_dates: [ today, yesterday ]
+    )
+    assert_equal [ today, yesterday ], presenter.yearly_activity_dates
+  end
+
+  test "yearly_activity_dates defaults to empty array" do
+    presenter = DashboardPresenter.new(
+      senses: [],
+      impact_ratios: {},
+      activities: [],
+      extensions: []
+    )
+    assert_equal [], presenter.yearly_activity_dates
+  end
+
   test "balance_label returns current date followed by Balance" do
     label = @presenter.balance_label
     assert_equal "Today's balance - #{Date.today.strftime("%b %-d, %Y")}", label
