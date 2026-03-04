@@ -1,4 +1,6 @@
 class DashboardService
+  TIMELINE_DAYS = 60
+
   attr_reader :user, :start_date, :end_date
 
   def initialize(user)
@@ -33,6 +35,10 @@ class DashboardService
     @extensions ||= user.extensions.includes(:impacts, primary_impact: :sense)
   end
 
+  def timeline_data
+    @timeline_data ||= build_timeline_data
+  end
+
   private
 
   def calculate_impact_ratios
@@ -50,5 +56,24 @@ class DashboardService
     end
 
     ratios
+  end
+
+  def build_timeline_data
+    timeline_start = Date.today - (TIMELINE_DAYS - 1).days
+
+    all_activities = user.activities
+      .where(started_at: timeline_start.beginning_of_day..Date.today.end_of_day)
+      .includes(:sense)
+
+    data = senses.each_with_object({}) { |sense, h| h[sense.id] = {} }
+
+    all_activities.each do |activity|
+      next unless activity.sense_id && data.key?(activity.sense_id)
+
+      date_key = activity.started_at.to_date.iso8601
+      data[activity.sense_id][date_key] = (data[activity.sense_id][date_key] || 0) + activity.duration.to_i
+    end
+
+    data
   end
 end

@@ -64,4 +64,60 @@ class DashboardServiceTest < ActiveSupport::TestCase
     extensions = @service.extensions
     assert_not_nil extensions
   end
+
+  test "timeline_data returns a hash keyed by sense id" do
+    data = @service.timeline_data
+    assert_kind_of Hash, data
+    @service.senses.each do |sense|
+      assert data.key?(sense.id), "Expected timeline_data to have key for sense #{sense.id}"
+      assert_kind_of Hash, data[sense.id]
+    end
+  end
+
+  test "timeline_data aggregates durations by date within TIMELINE_DAYS window" do
+    user = @user
+    sense = user.senses.first
+    extension = user.extensions.first
+    return unless sense && extension
+
+    today = Date.today
+    started = today.beginning_of_day + 10.hours
+    ended   = started + 1.hour
+
+    activity = user.activities.create!(
+      sense: sense,
+      extension: extension,
+      started_at: started,
+      ended_at: ended
+    )
+
+    service = DashboardService.new(user)
+    data = service.timeline_data
+
+    assert data[sense.id][today.iso8601].to_i >= 3600
+  ensure
+    activity&.destroy
+  end
+
+  test "timeline_data excludes activities older than TIMELINE_DAYS" do
+    user = @user
+    sense = user.senses.first
+    extension = user.extensions.first
+    return unless sense && extension
+
+    old_date = Date.today - (DashboardService::TIMELINE_DAYS + 1).days
+    activity = user.activities.create!(
+      sense: sense,
+      extension: extension,
+      started_at: old_date.beginning_of_day + 9.hours,
+      ended_at:   old_date.beginning_of_day + 10.hours
+    )
+
+    service = DashboardService.new(user)
+    data = service.timeline_data
+
+    refute data[sense.id].key?(old_date.iso8601), "Old activity should not appear in timeline"
+  ensure
+    activity&.destroy
+  end
 end

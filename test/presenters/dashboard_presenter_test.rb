@@ -64,6 +64,38 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal "Today's balance - #{Date.today.strftime("%b %-d, %Y")}", label
   end
 
+  test "timeline_data_for_js returns valid JSON with required keys" do
+    senses = [ OpenStruct.new(id: 1, name: "Sight", color: "#FF0000") ]
+    timeline_data = { 1 => { Date.today.iso8601 => 3600 } }
+    presenter = DashboardPresenter.new(
+      senses: senses,
+      impact_ratios: {},
+      activities: [],
+      extensions: [],
+      timeline_data: timeline_data
+    )
+
+    json = presenter.timeline_data_for_js
+    parsed = JSON.parse(json)
+
+    assert parsed.key?("senses"), "JSON must contain 'senses'"
+    assert parsed.key?("data"), "JSON must contain 'data'"
+    assert parsed.key?("today"), "JSON must contain 'today'"
+    assert parsed.key?("days"), "JSON must contain 'days'"
+    assert_equal Date.today.iso8601, parsed["today"]
+    assert_equal DashboardService::TIMELINE_DAYS, parsed["days"]
+    assert_equal 1, parsed["senses"].length
+    assert_equal "Sight", parsed["senses"].first["name"]
+    assert_equal "#FF0000", parsed["senses"].first["color"]
+  end
+
+  test "timeline_data_for_js defaults to empty hash when timeline_data not provided" do
+    presenter = build_presenter(activities: [])
+    json = presenter.timeline_data_for_js
+    parsed = JSON.parse(json)
+    assert_equal({}, parsed["data"])
+  end
+
   private
 
   def build_presenter(activities:, senses: [])

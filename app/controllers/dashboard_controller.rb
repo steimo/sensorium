@@ -6,7 +6,8 @@ class DashboardController < ApplicationController
       senses: service.senses,
       impact_ratios: service.impact_ratios,
       activities: service.activities,
-      extensions: service.extensions
+      extensions: service.extensions,
+      timeline_data: service.timeline_data
     )
   end
 end

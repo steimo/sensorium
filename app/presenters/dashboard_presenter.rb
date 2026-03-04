@@ -1,11 +1,12 @@
 class DashboardPresenter
-  attr_reader :senses, :impact_ratios, :activities, :extensions
+  attr_reader :senses, :impact_ratios, :activities, :extensions, :timeline_data
 
-  def initialize(senses:, impact_ratios:, activities:, extensions:)
+  def initialize(senses:, impact_ratios:, activities:, extensions:, timeline_data: {})
     @senses = senses
     @impact_ratios = impact_ratios
     @activities = activities
     @extensions = extensions
+    @timeline_data = timeline_data
   end
 
   def balance_label
@@ -40,5 +41,14 @@ class DashboardPresenter
 
   def recent_activities
     @recent_activities ||= activities.sort_by { |a| [ a.started_at, a.id ] }.reverse.take(5)
+  end
+
+  def timeline_data_for_js
+    {
+      senses: senses.map { |s| { id: s.id, name: s.name, color: s.color } },
+      data: timeline_data,
+      today: Date.today.iso8601,
+      days: DashboardService::TIMELINE_DAYS
+    }.to_json
   end
 end
