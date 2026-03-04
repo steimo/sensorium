@@ -1,7 +1,7 @@
 import {Controller} from "@hotwired/stimulus"
 
 export default class extends Controller {
-    static targets = ["display", "extensionSelect", "extensionInput", "senseInput", "durationInput", "startBtn", "pauseBtn", "resumeBtn", "stopBtn", "discardBtn", "form"]
+    static targets = ["display", "extensionSelect", "extensionInput", "senseInput", "startedAtInput", "endedAtInput", "startBtn", "pauseBtn", "resumeBtn", "stopBtn", "discardBtn", "form"]
     static values = {storageKey: {type: String, default: "sensorium_stopwatch"}}
 
     connect() {
@@ -54,7 +54,10 @@ export default class extends Controller {
         const state = this.loadState()
         if (!state) return
 
-        const elapsedSeconds = Math.max(1, Math.round(this.totalElapsedMs(state) / 1000))
+        const now = Date.now()
+        const elapsedMs = this.totalElapsedMs(state)
+        const startedAt = new Date(now - elapsedMs).toISOString()
+        const endedAt = new Date(now).toISOString()
 
         this.clearTimer()
         localStorage.removeItem(this.storageKeyValue)
@@ -63,7 +66,8 @@ export default class extends Controller {
 
         this.extensionInputTarget.value = state.extensionId
         this.senseInputTarget.value = state.senseId
-        this.durationInputTarget.value = elapsedSeconds
+        this.startedAtInputTarget.value = startedAt
+        this.endedAtInputTarget.value = endedAt
         this.formTarget.requestSubmit()
     }
 

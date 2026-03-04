@@ -57,6 +57,8 @@
     <%= form_with url: activities_path, data: { "stopwatch-target": "form" } do %>
       <input type="hidden" name="extension_id" data-stopwatch-target="extensionInput" value="">
       <input type="hidden" name="sense_id" data-stopwatch-target="senseInput" value="">
+      <input type="hidden" name="started_at" data-stopwatch-target="startedAtInput" value="">
+      <input type="hidden" name="ended_at" data-stopwatch-target="endedAtInput" value="">
     <% end %>
   </div>
 <% end %>

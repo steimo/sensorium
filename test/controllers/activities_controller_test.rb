@@ -39,11 +39,13 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create new activity" do
+    now = Time.current
     assert_difference("Activity.count") do
       post activities_url, params: {
         extension_id: @extension.id,
         sense_id: @sense.id,
-        duration: 15
+        started_at: (now - 15.minutes).iso8601,
+        ended_at: now.iso8601
       }
     end
 
@@ -60,11 +62,13 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
       ended_at: Time.current
     )
 
+    now = Time.current
     assert_difference("Activity.count") do
       post activities_url, params: {
         extension_id: @extension.id,
         sense_id: @sense.id,
-        duration: 15
+        started_at: (now - 15.minutes).iso8601,
+        ended_at: now.iso8601
       }
     end
 
@@ -73,19 +77,50 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should handle invalid extension_id" do
+    now = Time.current
     post activities_url, params: {
       extension_id: 99999,
       sense_id: @sense.id,
-      duration: 15
+      started_at: (now - 15.minutes).iso8601,
+      ended_at: now.iso8601
     }
+    assert_redirected_to dashboard_path
   end
 
   test "should handle invalid sense_id" do
+    now = Time.current
     post activities_url, params: {
       extension_id: @extension.id,
       sense_id: 99999,
-      duration: 15
+      started_at: (now - 15.minutes).iso8601,
+      ended_at: now.iso8601
     }
+    assert_redirected_to dashboard_path
+  end
+
+  test "should handle invalid timestamps in quick add" do
+    assert_no_difference("Activity.count") do
+      post activities_url, params: {
+        extension_id: @extension.id,
+        sense_id: @sense.id,
+        started_at: "not-a-date",
+        ended_at: "also-not-a-date"
+      }
+    end
+    assert_redirected_to dashboard_path
+  end
+
+  test "should handle reversed timestamps in quick add" do
+    now = Time.current
+    assert_no_difference("Activity.count") do
+      post activities_url, params: {
+        extension_id: @extension.id,
+        sense_id: @sense.id,
+        started_at: now.iso8601,
+        ended_at: (now - 15.minutes).iso8601
+      }
+    end
+    assert_redirected_to dashboard_path
   end
 
   test "should handle validation errors" do
