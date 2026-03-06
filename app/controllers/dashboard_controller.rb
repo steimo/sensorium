@@ -17,9 +17,8 @@ class DashboardController < ApplicationController
     year = params[:year].to_i
     year = Date.today.year if year.zero?
     selected_date = parse_date(params[:date])
-    active_dates = current_user.activities
-      .where(started_at: Date.new(year, 1, 1).beginning_of_day..Date.new(year, 12, 31).end_of_day)
-      .pluck(:started_at).map(&:to_date).to_set
+    service = DashboardService.new(current_user, date: Date.new(year, 1, 1))
+    active_dates = service.yearly_activity_dates.to_set
     render partial: "dashboard/partials/timeline_year",
            locals: { year:, today: Date.today, selected_date:, active_dates: }
   end
