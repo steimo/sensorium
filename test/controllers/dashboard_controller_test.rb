@@ -31,7 +31,7 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
   test "shows selected date in header when a past date is given" do
     get dashboard_path(date: "2024-01-01")
     assert_response :success
-    assert_select "h1", text: /Monday, Jan 1, 2024/
+    assert_select "h1", text: /1 Jan 2024, Monday/
   end
 
   test "renders a turbo-frame placeholder for the timeline" do

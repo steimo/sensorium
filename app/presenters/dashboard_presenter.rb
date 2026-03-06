@@ -11,9 +11,9 @@ class DashboardPresenter
 
   def balance_label
     if selected_date == Date.today
-      "Today's balance - #{selected_date.strftime("%A, %b %-d")}"
+      "Today's balance · #{selected_date.strftime("%b %-d")}"
     else
-      "#{selected_date.strftime("%A, %b %-d, %Y")}"
+      selected_date.strftime("%-d %b %Y, %A")
     end
   end
 
@@ -44,6 +44,6 @@ class DashboardPresenter
   end
 
   def recent_activities
-    @recent_activities ||= activities.sort_by { |a| [ a.started_at, a.id ] }.reverse.take(5)
+    @recent_activities ||= activities.sort_by { |a| [a.started_at, a.id] }.reverse.take(5)
   end
 end
