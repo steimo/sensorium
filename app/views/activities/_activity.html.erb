@@ -1,23 +1,23 @@
 <div id="<%= dom_id activity %>" class="group flex items-start gap-3 p-2 rounded-[var(--border-radius)] hover:bg-[var(--bg-hover-overlay)] transition-colors cursor-pointer">
   <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: <%= activity.sense&.color.presence || 'var(--color-default)' %>;"></div>
   <div class="flex-1 min-w-0">
-    <div class="flex items-center gap-2 text-sm">
-      <span class="font-semibold text-[var(--foreground-color)]"><%= activity.extension&.name %></span>
-      <span class="text-[var(--foreground-color)] opacity-60">→ <%= activity.sense&.name %></span>
+    <div class="flex items-center gap-2 text-sm min-w-0">
+      <span class="font-semibold text-[var(--foreground-color)] truncate"><%= activity.extension&.name %></span>
+      <span class="text-[var(--foreground-color)] opacity-60 truncate">→ <%= activity.sense&.name %></span>
     </div>
     <% if activity.notes.present? %>
       <div class="text-xs text-[var(--foreground-color)] opacity-70 truncate" title="<%= activity.notes %>"><%= activity.notes %></div>
     <% end %>
-    <div class="flex items-center gap-2 mt-0.5">
+    <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
       <% if activity.started_at && activity.ended_at %>
-        <span class="text-xs text-[var(--foreground-color)] opacity-50 tabular-nums">
+        <span class="text-xs text-[var(--foreground-color)] opacity-50 tabular-nums whitespace-nowrap">
           <%= activity.started_at.strftime("%H:%M") %> → <%= activity.ended_at.strftime("%H:%M") %>
         </span>
         <span class="text-xs text-[var(--foreground-color)] opacity-30">•</span>
-        <span class="text-xs text-[var(--foreground-color)] opacity-50 font-medium tabular-nums"><%= format_duration(activity.duration) %></span>
+        <span class="text-xs text-[var(--foreground-color)] opacity-50 font-medium tabular-nums whitespace-nowrap"><%= format_duration(activity.duration) %></span>
         <span class="text-xs text-[var(--foreground-color)] opacity-30">•</span>
       <% end %>
-      <time class="text-xs text-[var(--foreground-color)] opacity-40"
+      <time class="text-xs text-[var(--foreground-color)] opacity-40 whitespace-nowrap"
             title="<%= activity.created_at.strftime("%-d %b %Y, %H:%M") %>">
         <%= activity.created_at > 7.days.ago ? time_ago_in_words(activity.created_at) + " ago" : activity.created_at.strftime("%-d %b %Y") %>
       </time>
