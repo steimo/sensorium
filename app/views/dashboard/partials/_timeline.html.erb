@@ -1,5 +1,6 @@
-<% year = Date.today.year %>
+<% year = @presenter.selected_date.year %>
 <% today = Date.today %>
+<% selected_date = @presenter.selected_date %>
 <% active_dates = @presenter.yearly_activity_dates.to_set %>
 
 <div class="my-4 px-2" data-controller="timeline">
@@ -7,28 +8,33 @@
     <h2 class="font-bold text-[var(--foreground-color)]"><%= year %></h2>
     <h2 class="font-bold text-[var(--foreground-color)]"><%= year + 1 %></h2>
   </div>
-  <!--  <div class="overflow-x-auto scrollbar-hide" data-timeline-target="container">-->
   <div class="overflow-x-auto" style="-ms-overflow-style: none; scrollbar-width: none;" data-timeline-target="container">
     <div class="flex items-end min-w-max pb-1" data-timeline-target="track">
       <% (Date.new(year, 1, 1)..Date.new(year, 12, 31)).each do |date| %>
         <% is_today = date == today %>
+        <% is_selected = date == selected_date %>
         <% has_activity = active_dates.include?(date) %>
-        <div class="flex flex-col items-center w-7" <%= "data-timeline-today=\"true\"".html_safe if is_today %>>
+        <div class="flex flex-col items-center w-7"
+             <%= "data-timeline-selected=\"true\"".html_safe if is_selected %>
+             <%= "data-timeline-today=\"true\"".html_safe if is_today %>>
           <% if date.day == 1 %>
             <span class="text-[9px] text-[var(--half-way-shade)] mb-1 leading-none"><%= date.strftime("%b") %></span>
           <% else %>
             <span class="text-[9px] mb-1 leading-none opacity-0" aria-hidden="true">x</span>
           <% end %>
-          <div class="w-5 h-6 flex items-center justify-center rounded text-[10px] cursor-default transition-colors
-            <%= if is_today
-                                        "bg-[var(--foreground-color-titles)] text-[var(--bg-main)] font-bold"
-                elsif has_activity
-                  "bg-[var(--bg-container)] text-[var(--foreground-color)]"
-                else
-                  "text-[var(--half-way-shade)] hover:bg-[var(--bg-container-hover)]"
-                end %>">
+          <%= link_to dashboard_path(date: date.iso8601),
+                class: "w-5 h-6 flex items-center justify-center rounded text-[10px] transition-colors " +
+                  if is_selected
+                    "bg-[var(--foreground-color-titles)] text-[var(--bg-main)] font-bold"
+                  elsif is_today
+                    "ring-1 ring-[var(--foreground-color-titles)] text-[var(--foreground-color-titles)]"
+                  elsif has_activity
+                    "bg-[var(--bg-container)] text-[var(--foreground-color)]"
+                  else
+                    "text-[var(--half-way-shade)] hover:bg-[var(--bg-container-hover)]"
+                  end do %>
             <%= date.day %>
-          </div>
+          <% end %>
         </div>
       <% end %>
     </div>

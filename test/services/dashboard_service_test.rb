@@ -60,6 +60,23 @@ class DashboardServiceTest < ActiveSupport::TestCase
     assert_equal Date.today, @service.end_date
   end
 
+  test "accepts a custom date as date range" do
+    custom_date = Date.new(2024, 5, 15)
+    service = DashboardService.new(@user, date: custom_date)
+    assert_equal custom_date, service.start_date
+    assert_equal custom_date, service.end_date
+  end
+
+  test "gets activities for the custom date" do
+    custom_date = Date.new(2024, 5, 15)
+    service = DashboardService.new(@user, date: custom_date)
+    activities = service.activities
+    activities.each do |activity|
+      assert activity.started_at >= custom_date.beginning_of_day
+      assert activity.started_at <= custom_date.end_of_day
+    end
+  end
+
   test "gets user extensions with impacts" do
     extensions = @service.extensions
     assert_not_nil extensions

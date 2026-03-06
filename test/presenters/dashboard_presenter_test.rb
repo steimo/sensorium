@@ -82,19 +82,48 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal [], presenter.yearly_activity_dates
   end
 
-  test "balance_label returns current date followed by Balance" do
-    label = @presenter.balance_label
-    assert_equal "Today's balance - #{Date.today.strftime("%b %-d, %Y")}", label
+  test "balance_label returns today label when selected_date is today" do
+    presenter = build_presenter(activities: [], selected_date: Date.today)
+    assert_equal "Today's balance - #{Date.today.strftime("%A, %b %-d")}", presenter.balance_label
+  end
+
+  test "balance_label returns formatted date label when selected_date is not today" do
+    past_date = Date.new(2024, 1, 1)
+    presenter = build_presenter(activities: [], selected_date: past_date)
+    assert_equal past_date.strftime("%A, %b %-d, %Y"), presenter.balance_label
+  end
+
+  test "selected_date defaults to today" do
+    presenter = DashboardPresenter.new(
+      senses: [],
+      impact_ratios: {},
+      activities: [],
+      extensions: []
+    )
+    assert_equal Date.today, presenter.selected_date
+  end
+
+  test "selected_date reflects the passed date" do
+    past_date = Date.new(2024, 5, 15)
+    presenter = DashboardPresenter.new(
+      senses: [],
+      impact_ratios: {},
+      activities: [],
+      extensions: [],
+      selected_date: past_date
+    )
+    assert_equal past_date, presenter.selected_date
   end
 
   private
 
-  def build_presenter(activities:, senses: [])
+  def build_presenter(activities:, senses: [], selected_date: Date.today)
     DashboardPresenter.new(
       senses: senses,
       impact_ratios: {},
       activities: activities,
-      extensions: []
+      extensions: [],
+      selected_date: selected_date
     )
   end
 end
