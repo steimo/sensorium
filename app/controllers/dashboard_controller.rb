@@ -8,7 +8,6 @@ class DashboardController < ApplicationController
       impact_ratios: service.impact_ratios,
       activities: service.activities,
       extensions: service.extensions,
-      yearly_activity_dates: service.yearly_activity_dates,
       selected_date: selected_date
     )
   end

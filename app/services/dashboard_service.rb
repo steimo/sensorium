@@ -29,14 +29,6 @@ class DashboardService
     @activities ||= user.activities.where(started_at: start_date.beginning_of_day..end_date.end_of_day)
   end
 
-  def yearly_activity_dates
-    @yearly_activity_dates ||= user.activities
-      .where(started_at: Date.new(start_date.year, 1, 1).beginning_of_day..Date.new(start_date.year, 12, 31).end_of_day)
-      .pluck(:started_at)
-      .map(&:to_date)
-      .uniq
-  end
-
   def extensions
     @extensions ||= user.extensions.includes(:impacts, primary_impact: :sense)
   end
