@@ -17,8 +17,12 @@ class DashboardController < ApplicationController
     year = Date.today.year if year.zero?
     selected_date = parse_date(params[:date])
     active_dates = current_user.activities.active_dates_for_year(year)
-    render partial: "dashboard/partials/timeline_year",
-           locals: { year:, today: Date.today, selected_date:, active_dates: }
+    render json: {
+      year: year,
+      today: Date.today.iso8601,
+      selected_date: selected_date.iso8601,
+      active_dates: active_dates.map(&:iso8601)
+    }
   end
 
   private
