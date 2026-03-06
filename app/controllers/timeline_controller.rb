@@ -1,5 +1,7 @@
 class TimelineController < ApplicationController
   def index
+    redirect_to dashboard_path and return unless turbo_frame_request?
+
     @year = parse_year(params[:year])
     @date = parse_date(params[:date])
     service = TimelineService.new(current_user, year: @year)
