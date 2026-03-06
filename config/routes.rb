@@ -35,5 +35,6 @@ Rails.application.routes.draw do
 
   authenticate :user do
     get "dashboard" => "dashboard#index", as: :dashboard
+    get "dashboard/timeline" => "dashboard#timeline", as: :dashboard_timeline
   end
 end

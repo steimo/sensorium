@@ -1,10 +1,72 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-    static targets = ["container", "track"]
+    static targets = ["container", "track", "beforeSentinel", "afterSentinel"]
+    static values = { year: Number, url: String }
 
     connect() {
+        this.minYear = this.yearValue
+        this.maxYear = this.yearValue
+        this.setupObservers()
         this.centerOnFocus()
+    }
+
+    disconnect() {
+        this.observer?.disconnect()
+    }
+
+    setupObservers() {
+        this.observer = new IntersectionObserver(
+            (entries) => entries.forEach(e => this.handleSentinel(e)),
+            { root: this.containerTarget, threshold: 0 }
+        )
+        this.observer.observe(this.beforeSentinelTarget)
+        this.observer.observe(this.afterSentinelTarget)
+    }
+
+    async handleSentinel(entry) {
+        if (!entry.isIntersecting) return
+
+        const isBefore = entry.target === this.beforeSentinelTarget
+        const sentinel = isBefore ? this.beforeSentinelTarget : this.afterSentinelTarget
+
+        this.observer.unobserve(sentinel)
+
+        if (isBefore) {
+            const year = this.minYear - 1
+            if (await this.loadYear(year, "before")) this.minYear = year
+        } else {
+            const year = this.maxYear + 1
+            if (await this.loadYear(year, "after")) this.maxYear = year
+        }
+
+        this.observer.observe(sentinel)
+    }
+
+    async loadYear(year, position) {
+        const url = new URL(this.urlValue, window.location.origin)
+        url.searchParams.set("year", year)
+        const selectedDate = new URLSearchParams(window.location.search).get("date")
+        if (selectedDate) url.searchParams.set("date", selectedDate)
+
+        const response = await fetch(url, { headers: { Accept: "text/html" } })
+        if (!response.ok) return false
+
+        const html = await response.text()
+        const temp = document.createElement("div")
+        temp.innerHTML = html
+
+        if (position === "before") {
+            const container = this.containerTarget
+            const prevScrollLeft = container.scrollLeft
+            const prevScrollWidth = container.scrollWidth
+            this.beforeSentinelTarget.after(...temp.childNodes)
+            container.scrollLeft = prevScrollLeft + (container.scrollWidth - prevScrollWidth)
+        } else {
+            this.afterSentinelTarget.before(...temp.childNodes)
+        }
+
+        return true
     }
 
     centerOnFocus() {
