@@ -10,7 +10,7 @@ class DashboardPresenter
   end
 
   def balance_label
-    "Today's balance - #{Date.today.strftime("%b %-d, %Y")}"
+    "Today's balance - #{Date.today.strftime("%A, %b %-d")}"
   end
 
   def grid_classes
