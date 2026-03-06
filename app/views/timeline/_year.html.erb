@@ -15,6 +15,7 @@
         <span class="text-[9px] mb-1 leading-none opacity-0" aria-hidden="true">x</span>
       <% end %>
       <%= link_to dashboard_path(date: date.iso8601),
+            data: { turbo_frame: "_top" },
             class: "w-5 h-6 flex items-center justify-center rounded text-[10px] transition-colors " +
               if is_selected
                 "bg-[var(--foreground-color-titles)] text-[var(--bg-main)] font-bold"

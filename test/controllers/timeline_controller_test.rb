@@ -38,6 +38,19 @@ class TimelineControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-timeline-selected]"
   end
 
+  test "renders within a turbo-frame" do
+    get timeline_path(year: 2024)
+    assert_response :success
+    assert_select "turbo-frame[id='timeline']"
+  end
+
+  test "renders prev and next year navigation links" do
+    get timeline_path(year: 2024)
+    assert_response :success
+    assert_select "a[href*='year=2023']"
+    assert_select "a[href*='year=2025']"
+  end
+
   test "requires authentication" do
     sign_out @user
     get timeline_path(year: 2024)

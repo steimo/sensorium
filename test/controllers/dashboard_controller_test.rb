@@ -33,4 +33,10 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", text: /Monday, Jan 1, 2024/
   end
+
+  test "renders a turbo-frame placeholder for the timeline" do
+    get dashboard_path
+    assert_response :success
+    assert_select "turbo-frame[id='timeline']"
+  end
 end

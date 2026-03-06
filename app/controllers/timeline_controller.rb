@@ -1,14 +1,9 @@
 class TimelineController < ApplicationController
   def index
-    year = parse_year(params[:year])
-    date = parse_date(params[:date])
-    service = TimelineService.new(current_user, year: year)
-
-    render partial: "timeline/year", locals: {
-      year: year,
-      selected_date: date,
-      active_dates: service.activity_dates.to_set
-    }
+    @year = parse_year(params[:year])
+    @date = parse_date(params[:date])
+    service = TimelineService.new(current_user, year: @year)
+    @active_dates = service.activity_dates.to_set
   end
 
   private
