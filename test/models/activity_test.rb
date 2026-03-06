@@ -79,4 +79,23 @@ class ActivityTest < ActiveSupport::TestCase
     activity = Activity.new(started_at: started, ended_at: started + 5430)
     assert_equal 5430, activity.duration_display_value
   end
+
+  test "active_dates_for_year returns dates of activities in the given year" do
+    user = users(:default_user)
+    dates = Activity.where(user: user).active_dates_for_year(2024)
+    assert_kind_of Set, dates
+    assert dates.include?(Date.new(2024, 5, 15))
+  end
+
+  test "active_dates_for_year returns an empty set when no activities exist for the year" do
+    user = users(:default_user)
+    dates = Activity.where(user: user).active_dates_for_year(1900)
+    assert_empty dates
+  end
+
+  test "active_dates_for_year does not include activities outside the given year" do
+    user = users(:default_user)
+    dates = Activity.where(user: user).active_dates_for_year(2024)
+    dates.each { |d| assert_equal 2024, d.year }
+  end
 end

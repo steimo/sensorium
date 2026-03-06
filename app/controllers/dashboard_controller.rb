@@ -8,7 +8,6 @@ class DashboardController < ApplicationController
       impact_ratios: service.impact_ratios,
       activities: service.activities,
       extensions: service.extensions,
-      yearly_activity_dates: service.yearly_activity_dates,
       selected_date: selected_date
     )
   end
@@ -17,8 +16,7 @@ class DashboardController < ApplicationController
     year = params[:year].to_i
     year = Date.today.year if year.zero?
     selected_date = parse_date(params[:date])
-    service = DashboardService.new(current_user, date: Date.new(year, 1, 1))
-    active_dates = service.yearly_activity_dates.to_set
+    active_dates = current_user.activities.active_dates_for_year(year)
     render partial: "dashboard/partials/timeline_year",
            locals: { year:, today: Date.today, selected_date:, active_dates: }
   end

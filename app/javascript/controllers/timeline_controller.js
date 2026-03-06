@@ -4,9 +4,10 @@ export default class extends Controller {
     static targets = ["container", "track", "beforeSentinel", "afterSentinel"]
     static values = { year: Number, url: String }
 
-    connect() {
+    async connect() {
         this.minYear = this.yearValue
         this.maxYear = this.yearValue
+        await this.loadYear(this.yearValue, "after")
         this.setupObservers()
         this.centerOnFocus()
     }

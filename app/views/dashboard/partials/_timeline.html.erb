@@ -1,7 +1,4 @@
 <% year = @presenter.selected_date.year %>
-<% today = Date.today %>
-<% selected_date = @presenter.selected_date %>
-<% active_dates = @presenter.yearly_activity_dates.to_set %>
 
 <div class="my-4 px-2"
      data-controller="timeline"
@@ -10,7 +7,6 @@
   <div class="overflow-x-auto" style="-ms-overflow-style: none; scrollbar-width: none;" data-timeline-target="container">
     <div class="flex items-end min-w-max pb-1" data-timeline-target="track">
       <div class="w-px" data-timeline-target="beforeSentinel"></div>
-      <%= render "dashboard/partials/timeline_year", year: year, today: today, selected_date: selected_date, active_dates: active_dates %>
       <div class="w-px" data-timeline-target="afterSentinel"></div>
     </div>
   </div>

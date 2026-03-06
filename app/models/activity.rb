@@ -7,6 +7,11 @@ class Activity < ApplicationRecord
   validates :ended_at, presence: true
   validates :ended_at, comparison: { greater_than: :started_at }, if: :started_at
 
+  def self.active_dates_for_year(year)
+    where(started_at: Date.new(year, 1, 1).beginning_of_day..Date.new(year, 12, 31).end_of_day)
+      .pluck(:started_at).map(&:to_date).to_set
+  end
+
   def duration
     return nil unless started_at && ended_at
     (ended_at - started_at).to_i
