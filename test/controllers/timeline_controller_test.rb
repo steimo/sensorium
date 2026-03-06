@@ -78,7 +78,7 @@ class TimelineControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "requires authentication" do
-    sign_out @user
+    logout(:user)
     get timeline_path(year: 2024), headers: TURBO_FRAME_HEADERS
     assert_redirected_to new_user_session_path
   end
