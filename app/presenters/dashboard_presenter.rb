@@ -1,16 +1,21 @@
 class DashboardPresenter
-  attr_reader :senses, :impact_ratios, :activities, :extensions, :yearly_activity_dates
+  attr_reader :senses, :impact_ratios, :activities, :extensions, :yearly_activity_dates, :selected_date
 
-  def initialize(senses:, impact_ratios:, activities:, extensions:, yearly_activity_dates: [])
+  def initialize(senses:, impact_ratios:, activities:, extensions:, yearly_activity_dates: [], selected_date: Date.today)
     @senses = senses
     @impact_ratios = impact_ratios
     @activities = activities
     @extensions = extensions
     @yearly_activity_dates = yearly_activity_dates
+    @selected_date = selected_date
   end
 
   def balance_label
-    "Today's balance - #{Date.today.strftime("%A, %b %-d")}"
+    if selected_date == Date.today
+      "Today's balance - #{selected_date.strftime("%A, %b %-d")}"
+    else
+      "#{selected_date.strftime("%A, %b %-d, %Y")}"
+    end
   end
 
   def grid_classes

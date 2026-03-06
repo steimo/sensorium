@@ -1,10 +1,10 @@
 class DashboardService
   attr_reader :user, :start_date, :end_date
 
-  def initialize(user)
+  def initialize(user, date: Date.today)
     @user = user
-    @start_date = Date.today
-    @end_date = Date.today
+    @start_date = date
+    @end_date = date
   end
 
   def senses
@@ -31,7 +31,7 @@ class DashboardService
 
   def yearly_activity_dates
     @yearly_activity_dates ||= user.activities
-      .where(started_at: Date.new(Date.today.year, 1, 1).beginning_of_day..Date.new(Date.today.year, 12, 31).end_of_day)
+      .where(started_at: Date.new(start_date.year, 1, 1).beginning_of_day..Date.new(start_date.year, 12, 31).end_of_day)
       .pluck(:started_at)
       .map(&:to_date)
       .uniq
