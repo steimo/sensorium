@@ -1,17 +1,19 @@
 <%= turbo_frame_tag "timeline" do %>
-  <div class="my-4 px-1" data-controller="timeline">
-    <div class="overflow-x-auto" style="-ms-overflow-style: none; scrollbar-width: none;" data-timeline-target="container">
-      <div class="flex items-end min-w-max pb-1">
-        <div class="flex flex-col items-center w-7">
+  <div class="my-4 px-2 sm:px-1" data-controller="timeline">
+    <div class="overflow-x-auto rounded-[var(--border-radius)]"
+         style="-ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch;"
+         data-timeline-target="container">
+      <div class="flex items-end min-w-max pb-2 pt-1">
+        <div class="flex flex-col items-center w-8 sm:w-7 flex-shrink-0">
           <span class="text-[9px] text-[var(--half-way-shade)] mb-1 leading-none"><%= @year - 1 %></span>
           <%= link_to "←", timeline_path(year: @year - 1, date: @date&.iso8601),
-                class: "w-5 h-6 flex items-center justify-center rounded text-[10px] text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors" %>
+                      class: "w-5 h-6 flex items-center justify-center rounded text-[10px] text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors" %>
         </div>
         <%= render "year", year: @year, selected_date: @date, active_dates: @active_dates %>
         <div class="flex flex-col items-center w-7">
           <span class="text-[9px] text-[var(--half-way-shade)] mb-1 leading-none"><%= @year + 1 %></span>
           <%= link_to "→", timeline_path(year: @year + 1, date: @date&.iso8601),
-                class: "w-5 h-6 flex items-center justify-center rounded text-[10px] text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors" %>
+                      class: "w-5 h-6 flex items-center justify-center rounded text-[10px] text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors" %>
         </div>
       </div>
     </div>

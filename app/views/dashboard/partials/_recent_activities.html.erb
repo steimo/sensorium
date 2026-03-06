@@ -1,15 +1,15 @@
-<div class="my-4 max-h-100 overflow-y-auto">
-  <div class="flex justify-between items-center mb-3">
+<div class="my-4 max-h-100 overflow-y-auto px-1 sm:px-0">
+  <div class="flex justify-between items-center mb-3 px-1">
     <h2 class="font-bold text-[var(--foreground-color-titles)]">Recent activities</h2>
     <%= link_to "View all →", activities_path, class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" if defined?(activities_path) %>
   </div>
   <% if @presenter.recent_activities.any? %>
-    <div class="space-y-2">
+    <div class="space-y-1">
       <% @presenter.recent_activities.each do |activity| %>
         <%= render activity %>
       <% end %>
     </div>
   <% else %>
-    <div class="text-sm text-[var(--foreground-color)] opacity-60 italic">No activities on this day.</div>
+    <div class="text-sm text-[var(--foreground-color)] opacity-60 italic px-1">No activities on this day.</div>
   <% end %>
 </div>
