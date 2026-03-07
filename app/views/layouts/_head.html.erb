@@ -7,14 +7,6 @@
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 
-  <%# Apply saved theme before render to prevent flash of unstyled content %>
-  <script>
-    (function() {
-      var theme = localStorage.getItem("theme") || "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
-  </script>
-
   <%= yield :head %>
 
   <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
