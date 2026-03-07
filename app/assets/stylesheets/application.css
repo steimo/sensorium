@@ -47,11 +47,36 @@
     
     /* Noise patterns */
     --noise-bf90: url("noise-bf90.svg");
+    --noise-bg: url("noise-bg.svg");
+
+    /* Date picker icon filter */
+    --calendar-icon-filter: invert(1);
+}
+
+[data-theme="light"] {
+    /* Background colors */
+    --bg-main: #f3f4f6;
+    --bg-container: #ffffff;
+    --bg-container-hover: #e5e7eb;
+
+    /* Foreground/text colors */
+    --foreground-color: #374151;
+    --foreground-color-titles: #111827;
+    --half-way-shade: #6b7280;
+
+    /* Overlay colors */
+    --bg-hover-overlay: rgba(0, 0, 0, 0.05);
+
+    /* Noise patterns — disable noise in light mode */
+    --noise-bg: none;
+
+    /* Date picker icon filter — no inversion needed in light mode */
+    --calendar-icon-filter: none;
 }
 
 body {
     font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-    background: url("noise-bg.svg") repeat, var(--bg-main);
+    background: var(--noise-bg) repeat, var(--bg-main);
     color: var(--foreground-color);
 }
 
@@ -82,5 +107,5 @@ body {
 
 /* Inverting color of default html date picker icon */
 ::-webkit-calendar-picker-indicator {
-    filter: invert(1);
+    filter: var(--calendar-icon-filter);
 }

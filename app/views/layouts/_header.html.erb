@@ -11,11 +11,29 @@
 
     <% if authenticated %>
       <div class="flex items-center gap-4">
+        <button
+          type="button"
+          data-controller="theme"
+          data-action="click->theme#toggle"
+          data-theme-icon-target="icon"
+          aria-label="Toggle theme"
+          class="text-[var(--half-way-shade)] hover:text-[var(--foreground-color-titles)] transition-colors cursor-pointer">
+          ☀️
+        </button>
         <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?('/settings'))}" %>
         <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
       </div>
     <% else %>
-      <nav class="flex gap-4 text-sm">
+      <nav class="flex items-center gap-4 text-sm">
+        <button
+          type="button"
+          data-controller="theme"
+          data-action="click->theme#toggle"
+          data-theme-icon-target="icon"
+          aria-label="Toggle theme"
+          class="text-[var(--half-way-shade)] hover:text-[var(--foreground-color-titles)] transition-colors cursor-pointer">
+          ☀️
+        </button>
         <%= link_to "Sign in", new_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
         <%= link_to "Sign up", new_user_registration_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
       </nav>

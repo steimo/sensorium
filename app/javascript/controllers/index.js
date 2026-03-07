@@ -24,3 +24,6 @@ application.register("stopwatch", StopwatchController)
 
 import TimelineController from "./timeline_controller"
 application.register("timeline", TimelineController)
+
+import ThemeController from "./theme_controller"
+application.register("theme", ThemeController)
