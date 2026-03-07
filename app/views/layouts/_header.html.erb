@@ -11,7 +11,7 @@
 
     <% if authenticated %>
       <div class="flex items-center gap-4">
-        <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?('/settings'))}" %>
+        <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?('/settings'))} transition-colors" %>
         <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
       </div>
     <% else %>
