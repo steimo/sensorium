@@ -2,7 +2,7 @@
 
 <header
   data-controller="header"
-  class="fixed top-0 inset-x-0 mx-auto h-12 max-w-7xl px-4 z-50 bg-transparent shadow-xs border-b border-transparent <%= 'transition-all duration-200' if authenticated %>">
+  class="fixed top-0 inset-x-0 mx-auto h-12 max-w-7xl px-4 z-50 bg-transparent border-b border-transparent <%= 'transition-all duration-200' if authenticated %>">
   <div class="h-full flex items-center justify-between">
     <h1 class="text-2xl font-bold">
       <% root_path = authenticated ? dashboard_path : unauthenticated_root_path %>
