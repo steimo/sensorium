@@ -1,6 +1,6 @@
 <% stopwatch_extensions = @presenter.extensions.select { |e| e.primary_sense.present? } %>
 <% if stopwatch_extensions.any? %>
-  <div class="flex items-center gap-1 text-[var(--foreground-color)]" data-controller="stopwatch">
+  <div class="py-1 flex items-center gap-1 text-[var(--foreground-color)]" data-controller="stopwatch">
 
     <button type="button"
             class="shrink-0 size-8 flex items-center justify-center rounded-[var(--border-radius)] cursor-pointer hover:bg-[var(--bg-container-hover)] transition-colors"
