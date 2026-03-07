@@ -4,6 +4,7 @@
 
 <body>
 <%= render "layouts/header", authenticated: true %>
+<%= render "layouts/theme_toggle" %>
 <%= turbo_frame_tag "modal" %>
 <div class="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2 pointer-events-none" aria-live="polite">
   <%= render "shared/flash" %>
