@@ -106,3 +106,7 @@ body {
 ::-webkit-calendar-picker-indicator {
     filter: var(--calendar-icon-filter);
 }
+
+/* Theme toggle icon visibility */
+[data-theme="light"] .theme-icon-dark  { display: none; }
+[data-theme="dark"]  .theme-icon-light { display: none; }

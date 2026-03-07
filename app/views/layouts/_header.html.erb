@@ -9,31 +9,34 @@
       <%= link_to "Sensorium", root_path, class: "inline-block no-underline #{authenticated ? active_nav_classes(request.path == dashboard_path || request.path == authenticated_root_path) : 'hover:text-[var(--foreground-color-titles)]'}" %>
     </h1>
 
+    <% theme_toggle_button = capture do %>
+      <button
+        type="button"
+        data-controller="theme"
+        data-action="click->theme#toggle"
+        aria-label="Toggle theme"
+        class="flex items-center text-[var(--half-way-shade)] hover:text-[var(--foreground-color-titles)] transition-colors cursor-pointer">
+        <%# Sun icon — shown in dark mode (click to switch to light) %>
+        <svg class="theme-icon-dark w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <%# Moon icon — shown in light mode (click to switch to dark) %>
+        <svg class="theme-icon-light w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    <% end %>
+
     <% if authenticated %>
       <div class="flex items-center gap-4">
-        <button
-          type="button"
-          data-controller="theme"
-          data-action="click->theme#toggle"
-          data-theme-icon-target="icon"
-          aria-label="Toggle theme"
-          class="text-[var(--half-way-shade)] hover:text-[var(--foreground-color-titles)] transition-colors cursor-pointer">
-          ☀️
-        </button>
+        <%= theme_toggle_button %>
         <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?('/settings'))}" %>
         <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
       </div>
     <% else %>
       <nav class="flex items-center gap-4 text-sm">
-        <button
-          type="button"
-          data-controller="theme"
-          data-action="click->theme#toggle"
-          data-theme-icon-target="icon"
-          aria-label="Toggle theme"
-          class="text-[var(--half-way-shade)] hover:text-[var(--foreground-color-titles)] transition-colors cursor-pointer">
-          ☀️
-        </button>
+        <%= theme_toggle_button %>
         <%= link_to "Sign in", new_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
         <%= link_to "Sign up", new_user_registration_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors" %>
       </nav>
