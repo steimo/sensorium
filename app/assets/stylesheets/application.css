@@ -67,9 +67,6 @@
     /* Overlay colors */
     --bg-hover-overlay: rgba(0, 0, 0, 0.05);
 
-    /* Noise patterns — disable noise in light mode */
-    --noise-bg: none;
-
     /* Date picker icon filter — no inversion needed in light mode */
     --calendar-icon-filter: none;
 }
