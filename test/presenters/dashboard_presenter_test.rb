@@ -92,6 +92,17 @@ class DashboardPresenterTest < ActiveSupport::TestCase
     assert_equal past_date, presenter.selected_date
   end
 
+  test "no_senses? returns true when senses are empty" do
+    presenter = build_presenter(activities: [], senses: [])
+    assert presenter.no_senses?
+  end
+
+  test "no_senses? returns false when senses are present" do
+    senses = [ OpenStruct.new(id: 1) ]
+    presenter = build_presenter(activities: [], senses: senses)
+    assert_not presenter.no_senses?
+  end
+
   private
 
   def build_presenter(activities:, senses: [], selected_date: Date.today)

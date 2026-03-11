@@ -43,6 +43,10 @@ class DashboardPresenter
     end
   end
 
+  def no_senses?
+    senses.empty?
+  end
+
   def recent_activities
     @recent_activities ||= activities.sort_by { |a| [a.started_at, a.id] }.reverse.take(5)
   end
