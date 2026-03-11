@@ -2,28 +2,23 @@
 
   <%= render "dashboard/partials/header" %>
 
+  <%= render "dashboard/partials/stopwatch" %>
+
   <% if @presenter.no_senses? %>
-    <div class="mt-12 mb-8 text-center px-4">
-      <p class="text-lg font-semibold text-[var(--foreground-color-titles)] mb-2">No senses yet</p>
-      <p class="text-sm text-[var(--half-way-shade)] mb-4">
-        Senses are the core categories you use to track how you spend your time.
-        Create your first sense to start building your daily balance.
-      </p>
-      <%= link_to "Go to Settings →", settings_senses_path,
-            class: "inline-block px-4 py-2 rounded-[var(--border-radius)] text-sm font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-600)]" %>
+    <div class="text-sm text-[var(--half-way-shade)] px-2 sm:px-0 py-4">
+      No senses yet. <%= link_to "Configure in Settings →", settings_senses_path,
+            class: "text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
     </div>
   <% else %>
-    <%= render "dashboard/partials/stopwatch" %>
-
     <div class="grid <%= @presenter.grid_classes %> auto-rows-[18rem] gap-0">
 
       <% @presenter.sense_cards.each do |card| %>
         <%= render "dashboard/partials/sense_card", card: card %>
       <% end %>
     </div>
-
-    <%= render "dashboard/partials/recent_activities" %>
-
-    <%= render "dashboard/partials/timeline" %>
   <% end %>
+
+  <%= render "dashboard/partials/recent_activities" %>
+
+  <%= render "dashboard/partials/timeline" %>
 </div>
