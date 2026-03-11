@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
-  resources :activities
+  resources :activities, except: [:show]
   devise_for :users
 
   namespace :settings do
     root to: "extensions#index"
-    resources :senses, only: %i[index new create edit update destroy]
-    resources :extensions, only: %i[index new create edit update destroy]
+    resources :senses, only: %i[index create edit update destroy]
+    resources :extensions, only: %i[index create edit update destroy]
     resources :impacts, only: %i[create update destroy]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -29,7 +29,6 @@ Rails.application.routes.draw do
   namespace :public do
     resource :pages, only: [] do
       get :home
-      get :about
     end
   end
 

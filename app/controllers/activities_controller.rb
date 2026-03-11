@@ -1,5 +1,5 @@
 class ActivitiesController < ApplicationController
-  before_action :set_activity, only: %i[ show edit update destroy ]
+  before_action :set_activity, only: %i[ edit update destroy ]
 
   # GET /activities or /activities.json
   def index
@@ -11,10 +11,6 @@ class ActivitiesController < ApplicationController
                                .offset((@current_page - 1) * per_page)
                                .limit(per_page)
     @total_pages = (current_user.activities.count / per_page.to_f).ceil
-  end
-
-  # GET /activities/1 or /activities/1.json
-  def show
   end
 
   # GET /activities/new
@@ -74,11 +70,7 @@ class ActivitiesController < ApplicationController
   # DELETE /activities/1 or /activities/1.json
   def destroy
     @activity.destroy!
-
-    respond_to do |format|
-      format.html { redirect_back_or_to activities_path, notice: "Activity was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    end
+    redirect_back_or_to activities_path, notice: "Activity was successfully destroyed.", status: :see_other
   end
 
   private
