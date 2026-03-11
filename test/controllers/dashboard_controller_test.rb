@@ -39,4 +39,13 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "turbo-frame[id='timeline']"
   end
+
+  test "shows empty state when user has no senses" do
+    logout
+    login_as users(:user_without_senses)
+    get dashboard_path
+    assert_response :success
+    assert_select "p", text: "No senses yet"
+    assert_select "a[href='#{settings_senses_path}']", text: /Go to Settings/
+  end
 end

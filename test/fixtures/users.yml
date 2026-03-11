@@ -2,3 +2,8 @@ default_user:
   name: Test User
   email: test@example.com
   encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
+
+user_without_senses:
+  name: Empty User
+  email: empty@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
