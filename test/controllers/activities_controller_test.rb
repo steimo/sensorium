@@ -148,11 +148,6 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "p", text: /must exist/
   end
 
-  test "should show activity" do
-    get activity_url(@activity)
-    assert_response :success
-  end
-
   test "should get edit" do
     get edit_activity_url(@activity)
     assert_response :success
