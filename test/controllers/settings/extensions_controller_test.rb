@@ -48,4 +48,39 @@ class Settings::ExtensionsControllerTest < ActionDispatch::IntegrationTest
     end
     assert_redirected_to settings_extensions_url
   end
+
+  test "should create extension with temperature" do
+    assert_difference("Extension.count") do
+      post settings_extensions_url, params: { extension: { name: "Podcast", temperature: "hot" } }
+    end
+    assert_equal "hot", Extension.last.temperature
+  end
+
+  test "should update extension with tetrad fields" do
+    patch settings_extension_url(@extension), params: {
+      extension: {
+        enhances: "Visual acuity",
+        obsolesces: "Oral tradition",
+        retrieves: "Private contemplation",
+        reverses: "Information overload"
+      }
+    }
+    assert_redirected_to settings_extensions_url
+    @extension.reload
+    assert_equal "Visual acuity", @extension.enhances
+    assert_equal "Oral tradition", @extension.obsolesces
+    assert_equal "Private contemplation", @extension.retrieves
+    assert_equal "Information overload", @extension.reverses
+  end
+
+  test "should update extension temperature" do
+    patch settings_extension_url(@extension), params: { extension: { temperature: "cool" } }
+    assert_redirected_to settings_extensions_url
+    assert_equal "cool", @extension.reload.temperature
+  end
+
+  test "should reject invalid temperature" do
+    patch settings_extension_url(@extension), params: { extension: { temperature: "warm" } }
+    assert_response :unprocessable_entity
+  end
 end
