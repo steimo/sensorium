@@ -81,4 +81,77 @@ class DashboardServiceTest < ActiveSupport::TestCase
     extensions = @service.extensions
     assert_not_nil extensions
   end
+
+  test "includes secondary impact durations in sense_durations" do
+    user = User.create!(email: "secondary@example.com", password: "password")
+    sight = user.senses.create!(name: "Sight", color: "#FF0000")
+    sound = user.senses.create!(name: "Sound", color: "#00FF00")
+    touch = user.senses.create!(name: "Touch", color: "#0000FF")
+
+    meditation = user.extensions.create!(name: "Meditation")
+    meditation.impacts.create!(sense: sound, primary: true)
+    meditation.impacts.create!(sense: touch, primary: false)
+
+    activity_date = Date.new(2024, 6, 1)
+    user.activities.create!(
+      extension: meditation,
+      sense: sound,
+      started_at: activity_date.beginning_of_day + 8.hours,
+      ended_at: activity_date.beginning_of_day + 9.hours
+    )
+
+    service = DashboardService.new(user, date: activity_date)
+    durations = service.sense_durations
+
+    assert_equal 3600, durations[sound.id], "Primary sense should have the full duration"
+    assert_equal 3600, durations[touch.id], "Secondary sense should also have the full duration"
+    assert_equal 0, durations[sight.id], "Unimpacted sense should have zero duration"
+  end
+
+  test "impact_ratios reflect secondary impacts" do
+    user = User.create!(email: "ratios@example.com", password: "password")
+    sight = user.senses.create!(name: "Sight", color: "#FF0000")
+    sound = user.senses.create!(name: "Sound", color: "#00FF00")
+
+    reading = user.extensions.create!(name: "Reading")
+    reading.impacts.create!(sense: sight, primary: true)
+    reading.impacts.create!(sense: sound, primary: false)
+
+    activity_date = Date.new(2024, 6, 1)
+    user.activities.create!(
+      extension: reading,
+      sense: sight,
+      started_at: activity_date.beginning_of_day + 10.hours,
+      ended_at: activity_date.beginning_of_day + 12.hours
+    )
+
+    service = DashboardService.new(user, date: activity_date)
+    ratios = service.impact_ratios
+
+    assert_in_delta 0.5, ratios[sight.id], 0.01, "Both senses should share equal ratio"
+    assert_in_delta 0.5, ratios[sound.id], 0.01, "Both senses should share equal ratio"
+  end
+
+  test "sense_durations without secondary impacts only counts primary" do
+    user = User.create!(email: "nosecondary@example.com", password: "password")
+    sight = user.senses.create!(name: "Sight", color: "#FF0000")
+    sound = user.senses.create!(name: "Sound", color: "#00FF00")
+
+    reading = user.extensions.create!(name: "Reading")
+    reading.impacts.create!(sense: sight, primary: true)
+
+    activity_date = Date.new(2024, 6, 1)
+    user.activities.create!(
+      extension: reading,
+      sense: sight,
+      started_at: activity_date.beginning_of_day + 10.hours,
+      ended_at: activity_date.beginning_of_day + 12.hours
+    )
+
+    service = DashboardService.new(user, date: activity_date)
+    durations = service.sense_durations
+
+    assert_equal 7200, durations[sight.id], "Primary sense should have the full duration"
+    assert_equal 0, durations[sound.id], "Unimpacted sense should have zero duration"
+  end
 end

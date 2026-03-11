@@ -12,9 +12,7 @@ class DashboardService
   end
 
   def sense_durations
-    @sense_durations ||= senses.each_with_object({}) do |sense, hash|
-      hash[sense.id] = sense.total_duration_for_period(start_date, end_date)
-    end
+    @sense_durations ||= calculate_sense_durations
   end
 
   def total_duration
@@ -50,5 +48,26 @@ class DashboardService
     end
 
     ratios
+  end
+
+  def calculate_sense_durations
+    durations = senses.each_with_object({}) { |sense, hash| hash[sense.id] = 0 }
+    sense_ids = Set.new(durations.keys)
+
+    extension_impacts = extensions.each_with_object({}) do |ext, map|
+      map[ext.id] = ext.impacts.map(&:sense_id).to_set
+    end
+
+    activities.each do |activity|
+      duration = activity.duration.to_i
+      impacted = extension_impacts[activity.extension_id] || Set.new
+      all_senses = impacted | Set[activity.sense_id]
+
+      all_senses.each do |sid|
+        durations[sid] += duration if sense_ids.include?(sid)
+      end
+    end
+
+    durations
   end
 end
