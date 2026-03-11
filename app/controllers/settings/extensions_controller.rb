@@ -43,6 +43,6 @@ class Settings::ExtensionsController < Settings::BaseController
   end
 
   def extension_params
-    params.require(:extension).permit(:name, :description)
+    params.require(:extension).permit(:name, :description, :temperature, :enhances, :obsolesces, :retrieves, :reverses)
   end
 end

@@ -1,0 +1,35 @@
+<% if @presenter.media_environment&.has_insights? %>
+  <div class="my-4 px-1 sm:px-0">
+    <h2 class="font-bold text-[var(--foreground-color-titles)] mb-3 px-1">Media environment</h2>
+
+    <div class="bg-[var(--bg-container)] rounded-[var(--border-radius)] p-4 space-y-4">
+
+      <% if @presenter.media_environment.environment_message %>
+        <p class="text-sm text-[var(--foreground-color)]"><%= @presenter.media_environment.environment_message %></p>
+      <% end %>
+
+      <% if @presenter.media_environment.hot_percentage > 0 || @presenter.media_environment.cool_percentage > 0 %>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--half-way-shade)] mb-2">Temperature balance</p>
+          <div class="flex h-2 rounded-full overflow-hidden bg-[var(--bg-container-hover)]">
+            <% if @presenter.media_environment.hot_percentage > 0 %>
+              <div class="bg-[#ef4444] transition-all" style="width: <%= @presenter.media_environment.hot_percentage %>%"></div>
+            <% end %>
+            <% if @presenter.media_environment.cool_percentage > 0 %>
+              <div class="bg-[#3b82f6] transition-all" style="width: <%= @presenter.media_environment.cool_percentage %>%"></div>
+            <% end %>
+          </div>
+          <div class="flex justify-between mt-1.5">
+            <span class="text-xs text-[#ef4444]">🔥 Hot <%= @presenter.media_environment.hot_percentage %>%</span>
+            <span class="text-xs text-[#3b82f6]">❄️ Cool <%= @presenter.media_environment.cool_percentage %>%</span>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @presenter.media_environment.sense_ratio_insight %>
+        <p class="text-xs text-[var(--half-way-shade)] italic"><%= @presenter.media_environment.sense_ratio_insight %></p>
+      <% end %>
+
+    </div>
+  </div>
+<% end %>

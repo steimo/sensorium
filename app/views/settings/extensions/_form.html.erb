@@ -20,6 +20,52 @@
         placeholder: "Optional" %>
   </div>
 
+  <div class="mb-4">
+    <%= f.label :temperature, "Media temperature", class: "block text-xs font-medium mb-1.5 text-[var(--half-way-shade)] uppercase tracking-wide" %>
+    <%= f.select :temperature,
+        options_for_select([["— Unclassified —", ""], ["Hot — high definition, low participation", "hot"], ["Cool — low definition, high participation", "cool"]], extension.temperature),
+        {},
+        class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-400)]" %>
+    <% if extension.errors[:temperature].any? %>
+      <p class="mt-1 text-xs text-[var(--color-error)]"><%= extension.errors[:temperature].first %></p>
+    <% end %>
+  </div>
+
+  <% if extension.persisted? %>
+    <fieldset class="mb-4 border border-[var(--color-gray-600)] rounded-[var(--border-radius)] p-3">
+      <legend class="text-xs font-medium text-[var(--half-way-shade)] uppercase tracking-wide px-1">Tetrad — Laws of Media</legend>
+      <p class="text-[11px] text-[var(--half-way-shade)] mb-3">What does this medium enhance, obsolesce, retrieve, and reverse into?</p>
+
+      <div class="mb-2">
+        <%= f.label :enhances, "Enhances", class: "block text-xs font-medium mb-1 text-[var(--half-way-shade)]" %>
+        <%= f.text_field :enhances,
+            class: "w-full px-3 py-1.5 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-400)]",
+            placeholder: "What does it amplify or intensify?" %>
+      </div>
+
+      <div class="mb-2">
+        <%= f.label :obsolesces, "Obsolesces", class: "block text-xs font-medium mb-1 text-[var(--half-way-shade)]" %>
+        <%= f.text_field :obsolesces,
+            class: "w-full px-3 py-1.5 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-400)]",
+            placeholder: "What does it push aside or make obsolete?" %>
+      </div>
+
+      <div class="mb-2">
+        <%= f.label :retrieves, "Retrieves", class: "block text-xs font-medium mb-1 text-[var(--half-way-shade)]" %>
+        <%= f.text_field :retrieves,
+            class: "w-full px-3 py-1.5 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-400)]",
+            placeholder: "What does it bring back from the past?" %>
+      </div>
+
+      <div class="mb-1">
+        <%= f.label :reverses, "Reverses into", class: "block text-xs font-medium mb-1 text-[var(--half-way-shade)]" %>
+        <%= f.text_field :reverses,
+            class: "w-full px-3 py-1.5 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-main)] text-[var(--foreground-color)] text-sm focus:outline-none focus:border-[var(--color-gray-400)]",
+            placeholder: "What does it flip into when pushed to an extreme?" %>
+      </div>
+    </fieldset>
+  <% end %>
+
   <div class="<%= local_assigns[:full_width_submit] ? "" : "flex gap-3 justify-end" %>">
     <% if local_assigns[:show_cancel] %>
       <button type="button" data-action="modal#close"

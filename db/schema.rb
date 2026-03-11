@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_04_115732) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_11_123251) do
   create_table "activities", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "ended_at", null: false
@@ -29,7 +29,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_04_115732) do
   create_table "extensions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
+    t.text "enhances"
     t.string "name", null: false
+    t.text "obsolesces"
+    t.text "retrieves"
+    t.text "reverses"
+    t.string "temperature"
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_extensions_on_user_id"
