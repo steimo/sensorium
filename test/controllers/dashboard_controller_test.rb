@@ -45,8 +45,8 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     login_as users(:user_without_senses)
     get dashboard_path
     assert_response :success
-    assert_select "div", text: /No senses yet/
-    assert_select "a[href='#{settings_senses_path}']", text: /Configure in Settings/
+    assert_select "div", text: /No senses added yet/
+    assert_select "a[href='#{settings_senses_path}']", text: /Add one in Settings/
     assert_select "turbo-frame[id='timeline']"
   end
 end
