@@ -19,7 +19,7 @@
                   <p class="font-medium text-[var(--foreground-color-titles)]"><%= extension.name %></p>
                   <% if extension.temperature.present? %>
                     <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium
-                                 <%= extension.hot? ? 'bg-[#ef4444]/15 text-[#ef4444]' : 'bg-[#3b82f6]/15 text-[#3b82f6]' %>">
+                                 <%= extension.hot? ? 'bg-[var(--color-hot)]/15 text-[var(--color-hot)]' : 'bg-[var(--color-cool)]/15 text-[var(--color-cool)]' %>">
                       <%= extension.hot? ? "🔥 Hot" : "❄️ Cool" %>
                     </span>
                   <% end %>

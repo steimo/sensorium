@@ -36,6 +36,10 @@
     --color-warning: #f59e0b;
     --color-info: #3b82f6;
 
+    /* Media temperature colors */
+    --color-hot: #ef4444;
+    --color-cool: #3b82f6;
+
     /* Default/fallback colors */
     --color-default: #c7c7cc;
 

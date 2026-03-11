@@ -13,15 +13,15 @@
           <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--half-way-shade)] mb-2">Temperature balance</p>
           <div class="flex h-2 rounded-full overflow-hidden bg-[var(--bg-container-hover)]">
             <% if @presenter.media_environment.hot_percentage > 0 %>
-              <div class="bg-[#ef4444] transition-all" style="width: <%= @presenter.media_environment.hot_percentage %>%"></div>
+              <div class="bg-[var(--color-hot)] transition-all" style="width: <%= @presenter.media_environment.hot_percentage %>%"></div>
             <% end %>
             <% if @presenter.media_environment.cool_percentage > 0 %>
-              <div class="bg-[#3b82f6] transition-all" style="width: <%= @presenter.media_environment.cool_percentage %>%"></div>
+              <div class="bg-[var(--color-cool)] transition-all" style="width: <%= @presenter.media_environment.cool_percentage %>%"></div>
             <% end %>
           </div>
           <div class="flex justify-between mt-1.5">
-            <span class="text-xs text-[#ef4444]">🔥 Hot <%= @presenter.media_environment.hot_percentage %>%</span>
-            <span class="text-xs text-[#3b82f6]">❄️ Cool <%= @presenter.media_environment.cool_percentage %>%</span>
+            <span class="text-xs text-[var(--color-hot)]">🔥 Hot <%= @presenter.media_environment.hot_percentage %>%</span>
+            <span class="text-xs text-[var(--color-cool)]">❄️ Cool <%= @presenter.media_environment.cool_percentage %>%</span>
           </div>
         </div>
       <% end %>
