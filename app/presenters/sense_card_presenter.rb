@@ -35,7 +35,16 @@ class SenseCardPresenter
   end
 
   def sense_activities
-    @sense_activities ||= activities.select { |a| a.sense_id == sense.id }
+    @sense_activities ||= begin
+      impacting_extension_ids = extensions
+        .select { |e| e.respond_to?(:impacts) && e.impacts.any? { |i| i.sense_id == sense.id } }
+        .map(&:id)
+        .to_set
+
+      activities.select { |a|
+        a.sense_id == sense.id || impacting_extension_ids.include?(a.extension_id)
+      }
+    end
   end
 
   def top_extensions
