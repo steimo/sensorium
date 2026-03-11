@@ -6,8 +6,8 @@
 
   <% if @presenter.no_senses? %>
     <div class="text-sm text-[var(--half-way-shade)] px-2 sm:px-0 py-4">
-      No senses yet. <%= link_to "Configure in Settings →", settings_senses_path,
-            class: "text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
+      No senses added yet. <%= link_to "Add one in Settings", settings_senses_path,
+                                       class: "text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
     </div>
   <% else %>
     <div class="grid <%= @presenter.grid_classes %> auto-rows-[18rem] gap-0">
