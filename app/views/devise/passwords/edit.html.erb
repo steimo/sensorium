@@ -11,7 +11,7 @@
           <span class="text-xs text-[var(--half-way-shade)]">(<%= @minimum_password_length %> characters minimum)</span>
         <% end %>
         <%= f.password_field :password, autofocus: true, autocomplete: "new-password",
-            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
+            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] transition-colors focus:outline-none focus:border-[var(--color-gray-400)]" %>
         <% if resource.errors[:password].any? %>
           <p class="mt-1 text-xs text-[var(--color-error)]"><%= resource.errors[:password].first %></p>
         <% end %>
@@ -20,7 +20,7 @@
       <div class="mb-6">
         <%= f.label :password_confirmation, "Confirm new password", class: "block text-sm font-semibold mb-1 text-[var(--foreground-color)]" %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password",
-            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] focus:outline-none focus:border-[var(--color-gray-400)]" %>
+            class: "w-full px-3 py-2 rounded-[var(--border-radius)] border border-[var(--color-gray-600)] bg-[var(--bg-container)] text-[var(--foreground-color)] transition-colors focus:outline-none focus:border-[var(--color-gray-400)]" %>
         <% if resource.errors[:password_confirmation].any? %>
           <p class="mt-1 text-xs text-[var(--color-error)]"><%= resource.errors[:password_confirmation].first %></p>
         <% end %>

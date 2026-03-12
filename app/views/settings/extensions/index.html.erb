@@ -7,10 +7,10 @@
     <!-- Extensions list -->
     <div class="lg:col-span-2 flex flex-col gap-3">
       <% if @extensions.empty? %>
-        <p class="text-[var(--half-way-shade)] text-sm">No extensions yet.</p>
+        <p class="text-[var(--half-way-shade)] text-sm py-4 text-center italic">No extensions yet.</p>
       <% else %>
         <% @extensions.each do |extension| %>
-          <div class="bg-[var(--bg-container)] rounded-[var(--border-radius)]">
+          <div class="bg-[var(--bg-container)] rounded-[var(--border-radius)] transition-colors hover:bg-[var(--bg-container-hover)]/50">
 
             <!-- Card header -->
             <div class="flex items-start justify-between gap-3 px-4 py-3">
@@ -23,13 +23,13 @@
               <div class="flex items-center gap-3 shrink-0 mt-0.5">
                 <%= link_to "Edit", edit_settings_extension_path(extension),
                             data: { turbo_frame: "modal" },
-                            class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
+                            class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
                 <%= link_to "Delete", settings_extension_path(extension),
                             data: {
                               turbo_method: :delete,
                               turbo_confirm: "Delete #{extension.name}? This will also remove related activities."
                             },
-                            class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)]" %>
+                            class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)] transition-colors" %>
               </div>
             </div>
 

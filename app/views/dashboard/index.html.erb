@@ -5,9 +5,10 @@
   <%= render "dashboard/partials/stopwatch" %>
 
   <% if @presenter.no_senses? %>
-    <div class="text-sm text-[var(--half-way-shade)] px-2 sm:px-0 py-4">
-      No senses added yet. <%= link_to "Add one in Settings", settings_senses_path,
-                                       class: "text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
+    <div class="text-sm text-[var(--half-way-shade)] px-2 sm:px-0 py-8 text-center">
+      <p class="text-2xl mb-2" aria-hidden="true">🎯</p>
+      <p>No senses added yet. <%= link_to "Add one in Settings", settings_senses_path,
+                                       class: "text-[var(--half-way-shade)] underline underline-offset-2 hover:text-[var(--foreground-color)] transition-colors" %></p>
     </div>
   <% else %>
     <div class="grid <%= @presenter.grid_classes %> auto-rows-[18rem] gap-0">

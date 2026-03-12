@@ -12,7 +12,7 @@
     <% if authenticated %>
       <div class="flex items-center gap-4 text-sm">
         <%= link_to "Settings", settings_root_path, class: "inline-block #{active_nav_classes(request.path.start_with?('/settings'))} transition-colors" %>
-        <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)]", data: { "turbo-method": :delete } %>
+        <%= link_to "Sign out", destroy_user_session_path, class: "inline-block hover:text-[var(--foreground-color-titles)] transition-colors", data: { "turbo-method": :delete } %>
         <%= render "layouts/theme_toggle" %>
       </div>
     <% else %>

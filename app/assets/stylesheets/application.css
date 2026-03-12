@@ -120,3 +120,58 @@ body {
 [data-theme="dark"] .theme-icon-light {
     display: none;
 }
+
+/* Flash message animations */
+@keyframes flash-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(1rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes flash-fade-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(1rem);
+    }
+}
+
+.flash-enter {
+    animation: flash-slide-in 0.3s ease-out both;
+}
+
+.flash-exit {
+    animation: flash-fade-out 0.2s ease-in both;
+}
+
+/* Turbo frame loading indicator */
+turbo-frame[busy] {
+    position: relative;
+    min-height: 2rem;
+}
+
+turbo-frame[busy]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-main);
+    opacity: 0.6;
+    border-radius: var(--border-radius);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}

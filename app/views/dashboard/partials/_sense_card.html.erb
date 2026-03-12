@@ -1,6 +1,7 @@
 <div class="relative min-w-0 border-[0.5px] border-[var(--color-gray-600)]
             [&:not(:first-child)]:border-l-0 [&:not(:first-child)]:md:border-t-[0.5px]
-            max-md:[&:not(:first-child)]:border-t-0"
+            max-md:[&:not(:first-child)]:border-t-0
+            transition-shadow duration-200 hover:shadow-lg hover:shadow-black/20"
      style="--sense-color: <%= card.sense.color || 'var(--color-default)' %>; --bg-opacity: <%= card.opacity %>; --overflow-size: <%= card.overflow_size %>%;">
 
   <div class="absolute inset-0 pointer-events-none opacity-30"
@@ -61,7 +62,7 @@
       <% end %>
     </div>
 
-    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded-[var(--border-radius)] text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-colors border border-[var(--color-gray-600)]" do %>
+    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded-[var(--border-radius)] text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-all active:scale-[0.98] border border-[var(--color-gray-600)]" do %>
       + Add
     <% end %>
   </div>

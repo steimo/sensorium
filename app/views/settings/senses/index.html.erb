@@ -7,10 +7,10 @@
     <!-- Senses list -->
     <div class="lg:col-span-2 flex flex-col gap-3">
       <% if @senses.empty? %>
-        <p class="text-[var(--half-way-shade)] text-sm">No senses yet.</p>
+        <p class="text-[var(--half-way-shade)] text-sm py-4 text-center italic">No senses yet.</p>
       <% else %>
         <% @senses.each do |sense| %>
-          <div class="flex items-center gap-4 px-4 py-3 bg-[var(--bg-container)] rounded-[var(--border-radius)]">
+          <div class="flex items-center gap-4 px-4 py-3 bg-[var(--bg-container)] rounded-[var(--border-radius)] transition-colors hover:bg-[var(--bg-container-hover)]">
             <div class="w-3.5 h-3.5 rounded-full shrink-0"
                  style="background-color: <%= sense.color.presence || 'var(--color-default)' %>"></div>
             <div class="flex-1 min-w-0">
@@ -22,13 +22,13 @@
             <div class="flex items-center gap-3 shrink-0">
               <%= link_to "Edit", edit_settings_sense_path(sense),
                           data: { turbo_frame: "modal" },
-                          class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)]" %>
+                          class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--foreground-color)] transition-colors" %>
               <%= link_to "Delete", settings_sense_path(sense),
                           data: {
                             turbo_method: :delete,
                             turbo_confirm: "Delete #{sense.name}? This will also remove related activities and impacts."
                           },
-                          class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)] cursor-pointer" %>
+                          class: "text-xs text-[var(--half-way-shade)] hover:text-[var(--color-error)] transition-colors cursor-pointer" %>
             </div>
           </div>
         <% end %>
