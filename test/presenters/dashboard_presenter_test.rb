@@ -66,7 +66,7 @@ class DashboardPresenterTest < ActiveSupport::TestCase
 
   test "balance_date_hint returns formatted date when selected_date is today" do
     presenter = build_presenter(activities: [], selected_date: Date.today)
-    assert_equal Date.today.strftime("%b %-d"), presenter.balance_date_hint
+    assert_equal Date.today.strftime("%a, %b %-d"), presenter.balance_date_hint
   end
 
   test "balance_label returns formatted date label when selected_date is not today" do

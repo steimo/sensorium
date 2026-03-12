@@ -2,8 +2,8 @@
   <h1 class="text-base text-[var(--foreground-color-titles)] sm:text-2xl font-bold inline-flex items-center gap-2">
     <%= @presenter.balance_label %>
     <% if @presenter.balance_date_hint %>
-      <span class="opacity-30 font-normal">·</span>
-      <span class="font-normal"><%= @presenter.balance_date_hint %></span>
+      <span class="opacity-30 font-normal leading-none translate-y-px">·</span>
+      <span><%= @presenter.balance_date_hint %></span>
     <% end %>
   </h1>
 </div>
