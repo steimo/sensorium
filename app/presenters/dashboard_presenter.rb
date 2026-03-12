@@ -11,10 +11,14 @@ class DashboardPresenter
 
   def balance_label
     if selected_date == Date.today
-      "Today's balance · #{selected_date.strftime("%b %-d")}"
+      "Today's balance"
     else
       selected_date.strftime("%-d %b %Y, %A")
     end
+  end
+
+  def balance_date_hint
+    selected_date.strftime("%b %-d") if selected_date == Date.today
   end
 
   def grid_classes

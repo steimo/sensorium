@@ -61,13 +61,24 @@ class DashboardPresenterTest < ActiveSupport::TestCase
 
   test "balance_label returns today label when selected_date is today" do
     presenter = build_presenter(activities: [], selected_date: Date.today)
-    assert_equal "Today's balance · #{Date.today.strftime("%b %-d")}", presenter.balance_label
+    assert_equal "Today's balance", presenter.balance_label
+  end
+
+  test "balance_date_hint returns formatted date when selected_date is today" do
+    presenter = build_presenter(activities: [], selected_date: Date.today)
+    assert_equal Date.today.strftime("%b %-d"), presenter.balance_date_hint
   end
 
   test "balance_label returns formatted date label when selected_date is not today" do
     past_date = Date.new(2024, 1, 1)
     presenter = build_presenter(activities: [], selected_date: past_date)
     assert_equal past_date.strftime("%-d %b %Y, %A"), presenter.balance_label
+  end
+
+  test "balance_date_hint returns nil when selected_date is not today" do
+    past_date = Date.new(2024, 1, 1)
+    presenter = build_presenter(activities: [], selected_date: past_date)
+    assert_nil presenter.balance_date_hint
   end
 
   test "selected_date defaults to today" do
