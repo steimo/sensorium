@@ -62,7 +62,7 @@
       <% end %>
     </div>
 
-    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded-[var(--border-radius)] text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-all active:scale-[0.98] border border-[var(--color-gray-600)]" do %>
+    <%= link_to new_activity_path(sense_id: card.sense.id), data: { turbo_frame: "modal" }, class: "w-full py-2 px-3 rounded-[var(--border-radius)] text-sm text-center font-semibold bg-[var(--bg-container)] text-[var(--foreground-color)] hover:bg-[var(--bg-container-hover)] transition-[background-color,transform] active:scale-[0.98] border border-[var(--color-gray-600)]" do %>
       + Add
     <% end %>
   </div>
