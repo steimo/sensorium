@@ -120,3 +120,79 @@ body {
 [data-theme="dark"] .theme-icon-light {
     display: none;
 }
+
+/* ── Animations ───────────────────────────────────────────── */
+
+/* Page content fade-in on Turbo navigation */
+@keyframes page-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+main {
+    animation: page-fade-in 0.25s ease-out;
+}
+
+/* Flash message slide-in / fade-out */
+@keyframes flash-slide-in {
+    from { opacity: 0; transform: translateX(2rem); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes flash-fade-out {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(2rem); }
+}
+
+[data-controller="flash"] {
+    animation: flash-slide-in 0.3s ease-out both;
+}
+
+[data-controller="flash"].flash-dismiss {
+    animation: flash-fade-out 0.25s ease-in forwards;
+}
+
+/* Modal dialog open / close */
+@keyframes modal-backdrop-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes modal-scale-in {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+dialog[data-controller="modal"] {
+    animation: modal-scale-in 0.2s ease-out both;
+}
+
+dialog[data-controller="modal"]::backdrop {
+    animation: modal-backdrop-in 0.2s ease-out both;
+}
+
+dialog[data-controller="modal"].modal-closing {
+    animation: modal-scale-in 0.15s ease-in reverse forwards;
+}
+
+dialog[data-controller="modal"].modal-closing::backdrop {
+    animation: modal-backdrop-in 0.15s ease-in reverse forwards;
+}
+
+/* Theme toggle rotation */
+[data-controller="theme"] svg {
+    transition: transform 0.3s ease;
+}
+
+[data-controller="theme"]:active svg {
+    transform: rotate(25deg);
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+    }
+}

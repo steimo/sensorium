@@ -14,6 +14,7 @@ export default class extends Controller {
     }
 
     dismiss() {
-        this.element.remove()
+        this.element.classList.add("flash-dismiss")
+        this.element.addEventListener("animationend", () => this.element.remove(), {once: true})
     }
 }
