@@ -9,6 +9,8 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
+/* ── 1. Custom Properties — Dark (default) ────────────────── */
+
 :root {
     /* Background colors */
     --bg-main: #161618;
@@ -53,22 +55,29 @@
     --calendar-icon-filter: invert(1);
 }
 
+/* ── 2. Custom Properties — Light override ────────────────── */
+
 [data-theme="light"] {
-    /* Background colors */
     --bg-main: #f2f2f7;
     --bg-container: #ffffff;
     --bg-container-hover: #e5e5ea;
 
-    /* Foreground/text colors */
     --foreground-color: #3a3a3c;
     --foreground-color-titles: #1c1c1e;
     --half-way-shade: #6e6e73;
 
-    /* Overlay colors */
     --bg-hover-overlay: rgba(0, 0, 0, 0.04);
 
-    /* Date picker icon filter — no inversion needed in light mode */
     --calendar-icon-filter: none;
+}
+
+/* ── 3. Base / Global ─────────────────────────────────────── */
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    box-sizing: border-box;
 }
 
 body {
@@ -77,7 +86,9 @@ body {
     color: var(--foreground-color);
 }
 
-/* Custom scrollbar — WebKit (Chrome, Safari, Edge) */
+/* ── 4. Scrollbars ────────────────────────────────────────── */
+
+/* WebKit (Chrome, Safari, Edge) */
 ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -96,23 +107,20 @@ body {
     background: var(--half-way-shade);
 }
 
-/* Custom scrollbar — Firefox */
+/* Firefox */
 * {
     scrollbar-width: thin;
     scrollbar-color: var(--bg-container-hover) var(--bg-main);
-
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    box-sizing: border-box;
 }
 
-/* Inverting color of default html date picker icon */
+/* ── 5. Form controls ────────────────────────────────────── */
+
 ::-webkit-calendar-picker-indicator {
     filter: var(--calendar-icon-filter);
 }
 
-/* Theme toggle icon visibility */
+/* ── 6. Theme toggle ─────────────────────────────────────── */
+
 [data-theme="light"] .theme-icon-dark {
     display: none;
 }
@@ -121,19 +129,16 @@ body {
     display: none;
 }
 
-/* ── Animations ───────────────────────────────────────────── */
-
-/* Page content fade-in on Turbo navigation */
-@keyframes page-fade-in {
-    from { opacity: 0; transform: translateY(4px); }
-    to   { opacity: 1; transform: translateY(0); }
+[data-controller="theme"] svg {
+    transition: transform 0.3s ease;
 }
 
-main {
-    animation: page-fade-in 0.25s ease-out;
+[data-controller="theme"]:active svg {
+    transform: rotate(25deg);
 }
 
-/* Flash message slide-in / fade-out */
+/* ── 7. Flash messages ────────────────────────────────────── */
+
 @keyframes flash-slide-in {
     from { opacity: 0; transform: translateX(2rem); }
     to   { opacity: 1; transform: translateX(0); }
@@ -152,15 +157,26 @@ main {
     animation: flash-fade-out 0.25s ease-in forwards;
 }
 
-/* Modal dialog open / close */
+/* ── 8. Modal dialog ──────────────────────────────────────── */
+
+@keyframes modal-scale-in {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes modal-scale-out {
+    from { opacity: 1; transform: scale(1) translateY(0); }
+    to   { opacity: 0; transform: scale(0.96) translateY(8px); }
+}
+
 @keyframes modal-backdrop-in {
     from { opacity: 0; }
     to   { opacity: 1; }
 }
 
-@keyframes modal-scale-in {
-    from { opacity: 0; transform: scale(0.96) translateY(8px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes modal-backdrop-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
 }
 
 dialog[data-controller="modal"] {
@@ -172,23 +188,26 @@ dialog[data-controller="modal"]::backdrop {
 }
 
 dialog[data-controller="modal"].modal-closing {
-    animation: modal-scale-in 0.15s ease-in reverse forwards;
+    animation: modal-scale-out 0.15s ease-in forwards;
 }
 
 dialog[data-controller="modal"].modal-closing::backdrop {
-    animation: modal-backdrop-in 0.15s ease-in reverse forwards;
+    animation: modal-backdrop-out 0.15s ease-in forwards;
 }
 
-/* Theme toggle rotation */
-[data-controller="theme"] svg {
-    transition: transform 0.3s ease;
+/* ── 9. Page transitions ──────────────────────────────────── */
+
+@keyframes page-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-[data-controller="theme"]:active svg {
-    transform: rotate(25deg);
+main {
+    animation: page-fade-in 0.25s ease-out;
 }
 
-/* Respect user preference for reduced motion */
+/* ── 10. Accessibility ────────────────────────────────────── */
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0s !important;
