@@ -1,11 +1,11 @@
 <% if total_pages > 1 %>
   <div class="flex items-center justify-center gap-2 mt-4">
     <% if current_page > 1 %>
-      <%= link_to "← Prev", url_for(request.query_parameters.merge(page: current_page - 1)), class: "px-3 py-1 text-sm rounded-[var(--border-radius)] border border-[var(--color-gray-600)] text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors" %>
+      <%= link_to "← Prev", url_for(request.query_parameters.merge(page: current_page - 1)), class: "px-3 py-2 text-sm rounded-[var(--border-radius)] border border-[var(--color-gray-600)] text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors" %>
     <% end %>
     <span class="text-sm text-[var(--foreground-color)] opacity-60">Page <%= current_page %> of <%= total_pages %></span>
     <% if current_page < total_pages %>
-      <%= link_to "Next →", url_for(request.query_parameters.merge(page: current_page + 1)), class: "px-3 py-1 text-sm rounded-[var(--border-radius)] border border-[var(--color-gray-600)] text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors" %>
+      <%= link_to "Next →", url_for(request.query_parameters.merge(page: current_page + 1)), class: "px-3 py-2 text-sm rounded-[var(--border-radius)] border border-[var(--color-gray-600)] text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors" %>
     <% end %>
   </div>
 <% end %>

@@ -23,8 +23,8 @@
       </time>
     </div>
   </div>
-  <div class="flex items-center gap-3 flex-shrink-0 opacity-0 group-hover:opacity-60 [@media(hover:none)]:opacity-60 transition-opacity mt-1">
-    <%= link_to "Edit", edit_activity_path(activity), class: "text-xs text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] transition-colors", data: { turbo_frame: "modal" } %>
-    <%= link_to "Delete", activity_path(activity), data: { turbo_method: :delete, turbo_confirm: "Delete this activity?" }, class: "text-xs text-[var(--foreground-color)] hover:text-[var(--color-error)] transition-colors" %>
+  <div class="flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-60 [@media(hover:none)]:opacity-60 transition-opacity mt-1">
+    <%= link_to "Edit", edit_activity_path(activity), class: "text-xs py-1 px-2 rounded-[var(--border-radius)] text-[var(--foreground-color)] hover:text-[var(--foreground-color-titles)] hover:bg-[var(--bg-container-hover)] transition-colors", data: { turbo_frame: "modal" } %>
+    <%= link_to "Delete", activity_path(activity), data: { turbo_method: :delete, turbo_confirm: "Delete this activity?" }, class: "text-xs py-1 px-2 rounded-[var(--border-radius)] text-[var(--foreground-color)] hover:text-[var(--color-error)] hover:bg-[var(--bg-container-hover)] transition-colors" %>
   </div>
 </div>
